@@ -1,0 +1,107 @@
+[
+  {
+    "source": "IMG_6576.HEIC",
+    "slug": "dormitory-01",
+    "section": "rooms",
+    "group": "Dormitory",
+    "alt": "Curtained wooden bunks line two walls above a tiled floor."
+  },
+  {
+    "source": "IMG_6578.HEIC",
+    "slug": "dormitory-02",
+    "section": "rooms",
+    "group": "Dormitory",
+    "alt": "Wooden bunks and metal ladders face the open centre of the room."
+  },
+  {
+    "source": "IMG_6582.HEIC",
+    "slug": "dormitory-03",
+    "section": "rooms",
+    "group": "Dormitory",
+    "alt": "A close view shows the corner bunks, curtains and a small window."
+  },
+  {
+    "source": "IMG_6583.HEIC",
+    "slug": "double-room-01",
+    "section": "rooms",
+    "group": "Double Room",
+    "alt": "A double bed with white linen sits beside a window and a wooden door."
+  },
+  {
+    "source": "IMG_6589.HEIC",
+    "slug": "double-room-02",
+    "section": "rooms",
+    "group": "Double Room",
+    "alt": "A double bed faces a wall-mounted television beside two windows."
+  },
+  {
+    "source": "IMG_6592.HEIC",
+    "slug": "double-room-03",
+    "section": "rooms",
+    "group": "Double Room",
+    "alt": "A double bed sits beneath a ceiling fan in a room with a wall-mounted television."
+  },
+  {
+    "source": "IMG_6594.HEIC",
+    "slug": "double-room-04",
+    "section": "rooms",
+    "group": "Double Room",
+    "alt": "A double bed with a tan runner sits against a dark headboard."
+  },
+  {
+    "source": "IMG_6601.HEIC",
+    "slug": "double-room-05",
+    "section": "rooms",
+    "group": "Double Room",
+    "alt": "A double bed sits beside a curtained window in a room with wood-patterned flooring."
+  },
+  {
+    "source": "IMG_6607.HEIC",
+    "slug": "double-room-06",
+    "section": "rooms",
+    "group": "Double Room",
+    "alt": "A double bed with folded towels stands beside a window with dark horizontal bars."
+  },
+  {
+    "source": "IMG_6618.HEIC",
+    "slug": "double-room-07",
+    "section": "rooms",
+    "group": "Double Room",
+    "alt": "A double bed with rolled towels sits near a curtained window."
+  },
+  {
+    "source": "IMG_6586.HEIC",
+    "slug": "bathroom-01",
+    "section": "gallery",
+    "group": "Bathroom",
+    "alt": "A wall-mounted basin and toilet sit beside a tiled shower area."
+  },
+  {
+    "source": "IMG_6596.HEIC",
+    "slug": "bathroom-02",
+    "section": "gallery",
+    "group": "Bathroom",
+    "alt": "Patterned blue wall tiles border a bathroom with a toilet and basin."
+  },
+  {
+    "source": "IMG_6612.HEIC",
+    "slug": "bathroom-03",
+    "section": "gallery",
+    "group": "Bathroom",
+    "alt": "A shower fitting and toilet sit against beige wall tiles."
+  },
+  {
+    "source": "IMG_6620.HEIC",
+    "slug": "bathroom-04",
+    "section": "gallery",
+    "group": "Bathroom",
+    "alt": "A basin and toilet stand above a patterned tile floor."
+  },
+  {
+    "source": "IMG_6623.HEIC",
+    "slug": "sitting-area-01",
+    "section": "gallery",
+    "group": "More photos",
+    "alt": "Two sofas and a small table furnish an indoor sitting area."
+  }
+]

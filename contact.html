@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Amani Beach Resort</title>
+  <meta name="description" content="Contact Amani Beach Resort and send an enquiry about room availability.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact Us | Amani Beach Resort">
+  <meta property="og:description" content="Contact Amani Beach Resort and send an enquiry about room availability.">
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="stylesheet" href="assets/site.css">
+  <script id="hotel-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Amani Beach Resort"}</script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body data-page="contact.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="site-header"></header>
+  <p class="wrap todo" id="load-error" role="alert" hidden>Site details could not load. Open the site through a local or hosted HTTP server.</p>
+  <main id="main" tabindex="-1">
+<section class="title-block soft"><div class="wrap"><h1>Contact Us</h1><p>Send your dates and guest details to enquire about a stay.</p></div></section>
+<section class="section"><div class="wrap split">
+  <div><h2>Resort details</h2><dl class="contact-list" id="contact-facts"></dl></div>
+  <section id="enquiry"><h2>Stay enquiry</h2><p>The resort team confirms availability after receiving your enquiry.</p><div id="contact-form"></div></section>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-heading"><h2>Frequently Asked Questions</h2></div>
+  <details><summary>How do I check availability?</summary><p>Send your dates and number of guests. The team will confirm available rooms.</p></details>
+  <details><summary>What are the check-in and check-out times?</summary><p id="faq-times"></p></details>
+</div></section>
+  </main>
+  <footer class="footer" id="site-footer"></footer>
+  <aside class="float-book" id="floating" aria-label="Booking shortcut"></aside>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <div class="dialog-head"><h2 id="booking-title">Check Availability</h2><button class="icon" data-close type="button" aria-label="Close enquiry" autofocus>×</button></div>
+    <p>The resort team confirms availability after receiving your enquiry.</p><div data-form></div>
+  </dialog>
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="dialog-head"><h2 id="lightbox-title">Photo viewer</h2><button class="icon" data-close type="button" aria-label="Close photo viewer" autofocus>×</button></div>
+    <figure><div data-light-image></div><figcaption></figcaption></figure>
+    <div class="lightbox-actions"><button class="btn" data-prev type="button">Previous</button><span data-count aria-live="polite"></span><button class="btn" data-next type="button">Next</button></div>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog-head"><h2 id="privacy-title">Privacy</h2><button class="icon" data-close type="button" aria-label="Close privacy details" autofocus>×</button></div>
+    <p id="privacy-copy"></p>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Amani Beach Resort
+
+This static site includes Home, Rooms, Property, Gallery and Contact Us. It uses an availability enquiry dialog and a photo gallery with keyboard controls.
+
+## Run locally
+
+From the project folder, run `python -m http.server 8000`, then open [http://localhost:8000](http://localhost:8000). The site reads its photo catalogue and editable details over HTTP.
+
+## Edit resort details and colours
+
+- Edit `site.config.json` for the confirmed URL, tagline, story, address, directions, map link, contacts, check-in and check-out times, social links and booking settings.
+- Set WhatsApp to an international number with the country code. The forms use WhatsApp first, with email as the fallback. A populated `bookingLink` sends availability buttons directly to the booking engine.
+- Optional room prices use an object whose keys match the room group names and whose values are strings. Set `bestPriceOffer` only after the resort confirms the wording.
+- Edit static page copy in the HTML files. Colours and font stacks live in the `:root` block of `assets/site.css`.
+
+## Add photos
+
+1. Drop originals into `source-photos/` and review them for sharpness, orientation, duplicates and identifiable guests.
+2. Run `python scripts/photos.py` from an interactive terminal. For each new image, choose a section and group, give it a unique filename stem, and enter one sentence describing what it shows. Choose `skip` to record an exclusion, or press Enter to defer. The gallery and room tabs read the resulting catalogue automatically.
+
+Install Pillow if needed with `python -m pip install Pillow`. HEIC/HEIF conversion uses `heif-convert` from libheif. Each selected image is exported at up to 640, 1200 and 2000 pixels wide as WebP and progressive JPEG, with image metadata removed. The script preserves the original files.
+
+To review a folder as contact sheets, run `python scripts/photos.py review`. For unattended export, update `scripts/photo-selections.json` first and run the default command. Keep original photos and review files private when deploying.
+
+## Deploy
+
+Upload the five public HTML files, `site.config.json` and the complete `assets/` folder to a static host. Once the owner confirms the correct production URL and supplies a hero photo, the site can use the hero for its social image. The development copy includes owner TODOs and should be completed before public launch.
+
+See `MISSING_PHOTOS.md`, `PHOTO_REVIEW.csv`, `IMAGE_CREDITS.md` and `CLEANUP_LOG.md` for this build’s photo records.

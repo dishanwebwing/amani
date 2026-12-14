@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amani Beach Resort</title>
+  <meta name="description" content="Explore the rooms and photo gallery at Amani Beach Resort and send an availability enquiry.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Home | Amani Beach Resort">
+  <meta property="og:description" content="Explore the rooms and photo gallery at Amani Beach Resort and send an availability enquiry.">
+  <meta name="theme-color" content="#0f4c5c">
+  <link rel="stylesheet" href="assets/site.css">
+  <script id="hotel-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Amani Beach Resort"}</script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body data-page="index.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="site-header"></header>
+  <p class="wrap todo" id="load-error" role="alert" hidden>Site details could not load. Open the site through a local or hosted HTTP server.</p>
+  <main id="main" tabindex="-1">
+<section class="hero">
+  <div id="hero-photo"></div>
+  <div class="title-block"><div class="wrap">
+    <div class="hero-rule" aria-hidden="true"></div>
+    <h1>Amani Beach Resort</h1>
+    <p id="tagline" hidden></p>
+    <a class="btn" data-book href="contact.html#enquiry">Check Availability</a>
+  </div></div>
+</section>
+<section class="section story"><div class="wrap narrow">
+  <h2>Our Story</h2>
+  <p>Welcome to Amani Beach Resort. Explore the rooms, browse the resort’s photo collection and get in touch to plan your stay.</p>
+  <p id="story-confirmation" class="todo">Add the resort’s story and tagline.</p>
+</div></section>
+<section class="section" id="rooms-preview" hidden><div class="wrap">
+  <div class="section-heading"><h2>Rooms at a glance</h2><a href="rooms.html">All rooms</a></div>
+  <div class="tiles" id="room-tiles"></div>
+</div></section>
+<section class="section soft" aria-labelledby="room-heading"><div class="wrap">
+  <div class="section-heading"><h2 id="room-heading">Explore the rooms</h2></div>
+  <div class="tabs" id="room-tabs" role="tablist" aria-label="Room groups"></div>
+  <div id="room-panels"></div>
+</div></section>
+<section class="section" id="property-preview" hidden><div class="wrap feature">
+  <div id="property-preview-photo"></div><div><h2>The Property</h2><a href="property.html">Explore the property</a></div>
+</div></section>
+<section class="section" id="home-gallery-section" hidden><div class="wrap">
+  <div class="section-heading"><h2>Gallery</h2><a href="gallery.html">View all photos</a></div>
+  <div class="photo-grid" id="home-gallery" data-photo-set></div>
+</div></section>
+<section class="section"><div class="wrap split">
+  <div><h2>Find us</h2><a href="contact.html">Contact Us</a></div>
+  <div id="find-us"></div>
+</div></section>
+<section class="section end-cta"><div class="wrap">
+  <h2>Plan your stay</h2><a class="btn" data-book href="contact.html#enquiry">Check Availability</a>
+</div></section>
+  </main>
+  <footer class="footer" id="site-footer"></footer>
+  <aside class="float-book" id="floating" aria-label="Booking shortcut"></aside>
+  <dialog id="booking" aria-labelledby="booking-title">
+    <div class="dialog-head"><h2 id="booking-title">Check Availability</h2><button class="icon" data-close type="button" aria-label="Close enquiry" autofocus>×</button></div>
+    <p>The resort team confirms availability after receiving your enquiry.</p><div data-form></div>
+  </dialog>
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="dialog-head"><h2 id="lightbox-title">Photo viewer</h2><button class="icon" data-close type="button" aria-label="Close photo viewer" autofocus>×</button></div>
+    <figure><div data-light-image></div><figcaption></figcaption></figure>
+    <div class="lightbox-actions"><button class="btn" data-prev type="button">Previous</button><span data-count aria-live="polite"></span><button class="btn" data-next type="button">Next</button></div>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <div class="dialog-head"><h2 id="privacy-title">Privacy</h2><button class="icon" data-close type="button" aria-label="Close privacy details" autofocus>×</button></div>
+    <p id="privacy-copy"></p>
+  </dialog>
+</body>
+</html>

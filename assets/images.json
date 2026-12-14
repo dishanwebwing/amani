@@ -1,0 +1,437 @@
+[
+  {
+    "file": "assets/img/dormitory-01-2000.webp",
+    "alt": "Curtained wooden bunks line two walls above a tiled floor.",
+    "section": "rooms",
+    "group": "Dormitory",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/dormitory-01-640.webp",
+        "jpeg": "assets/img/dormitory-01-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/dormitory-01-1200.webp",
+        "jpeg": "assets/img/dormitory-01-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/dormitory-01-2000.webp",
+        "jpeg": "assets/img/dormitory-01-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/dormitory-02-2000.webp",
+    "alt": "Wooden bunks and metal ladders face the open centre of the room.",
+    "section": "rooms",
+    "group": "Dormitory",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/dormitory-02-640.webp",
+        "jpeg": "assets/img/dormitory-02-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/dormitory-02-1200.webp",
+        "jpeg": "assets/img/dormitory-02-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/dormitory-02-2000.webp",
+        "jpeg": "assets/img/dormitory-02-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/dormitory-03-2000.webp",
+    "alt": "A close view shows the corner bunks, curtains and a small window.",
+    "section": "rooms",
+    "group": "Dormitory",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/dormitory-03-640.webp",
+        "jpeg": "assets/img/dormitory-03-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/dormitory-03-1200.webp",
+        "jpeg": "assets/img/dormitory-03-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/dormitory-03-2000.webp",
+        "jpeg": "assets/img/dormitory-03-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/double-room-01-2000.webp",
+    "alt": "A double bed with white linen sits beside a window and a wooden door.",
+    "section": "rooms",
+    "group": "Double Room",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/double-room-01-640.webp",
+        "jpeg": "assets/img/double-room-01-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/double-room-01-1200.webp",
+        "jpeg": "assets/img/double-room-01-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/double-room-01-2000.webp",
+        "jpeg": "assets/img/double-room-01-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/double-room-02-2000.webp",
+    "alt": "A double bed faces a wall-mounted television beside two windows.",
+    "section": "rooms",
+    "group": "Double Room",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/double-room-02-640.webp",
+        "jpeg": "assets/img/double-room-02-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/double-room-02-1200.webp",
+        "jpeg": "assets/img/double-room-02-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/double-room-02-2000.webp",
+        "jpeg": "assets/img/double-room-02-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/double-room-03-2000.webp",
+    "alt": "A double bed sits beneath a ceiling fan in a room with a wall-mounted television.",
+    "section": "rooms",
+    "group": "Double Room",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/double-room-03-640.webp",
+        "jpeg": "assets/img/double-room-03-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/double-room-03-1200.webp",
+        "jpeg": "assets/img/double-room-03-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/double-room-03-2000.webp",
+        "jpeg": "assets/img/double-room-03-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/double-room-04-2000.webp",
+    "alt": "A double bed with a tan runner sits against a dark headboard.",
+    "section": "rooms",
+    "group": "Double Room",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/double-room-04-640.webp",
+        "jpeg": "assets/img/double-room-04-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/double-room-04-1200.webp",
+        "jpeg": "assets/img/double-room-04-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/double-room-04-2000.webp",
+        "jpeg": "assets/img/double-room-04-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/double-room-05-2000.webp",
+    "alt": "A double bed sits beside a curtained window in a room with wood-patterned flooring.",
+    "section": "rooms",
+    "group": "Double Room",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/double-room-05-640.webp",
+        "jpeg": "assets/img/double-room-05-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/double-room-05-1200.webp",
+        "jpeg": "assets/img/double-room-05-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/double-room-05-2000.webp",
+        "jpeg": "assets/img/double-room-05-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/double-room-06-2000.webp",
+    "alt": "A double bed with folded towels stands beside a window with dark horizontal bars.",
+    "section": "rooms",
+    "group": "Double Room",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/double-room-06-640.webp",
+        "jpeg": "assets/img/double-room-06-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/double-room-06-1200.webp",
+        "jpeg": "assets/img/double-room-06-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/double-room-06-2000.webp",
+        "jpeg": "assets/img/double-room-06-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/double-room-07-2000.webp",
+    "alt": "A double bed with rolled towels sits near a curtained window.",
+    "section": "rooms",
+    "group": "Double Room",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/double-room-07-640.webp",
+        "jpeg": "assets/img/double-room-07-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/double-room-07-1200.webp",
+        "jpeg": "assets/img/double-room-07-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/double-room-07-2000.webp",
+        "jpeg": "assets/img/double-room-07-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  },
+  {
+    "file": "assets/img/bathroom-01-2000.webp",
+    "alt": "A wall-mounted basin and toilet sit beside a tiled shower area.",
+    "section": "gallery",
+    "group": "Bathroom",
+    "width": 2000,
+    "height": 2667,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/bathroom-01-640.webp",
+        "jpeg": "assets/img/bathroom-01-640.jpg",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "webp": "assets/img/bathroom-01-1200.webp",
+        "jpeg": "assets/img/bathroom-01-1200.jpg",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "webp": "assets/img/bathroom-01-2000.webp",
+        "jpeg": "assets/img/bathroom-01-2000.jpg",
+        "width": 2000,
+        "height": 2667
+      }
+    ]
+  },
+  {
+    "file": "assets/img/bathroom-02-2000.webp",
+    "alt": "Patterned blue wall tiles border a bathroom with a toilet and basin.",
+    "section": "gallery",
+    "group": "Bathroom",
+    "width": 2000,
+    "height": 2667,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/bathroom-02-640.webp",
+        "jpeg": "assets/img/bathroom-02-640.jpg",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "webp": "assets/img/bathroom-02-1200.webp",
+        "jpeg": "assets/img/bathroom-02-1200.jpg",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "webp": "assets/img/bathroom-02-2000.webp",
+        "jpeg": "assets/img/bathroom-02-2000.jpg",
+        "width": 2000,
+        "height": 2667
+      }
+    ]
+  },
+  {
+    "file": "assets/img/bathroom-03-2000.webp",
+    "alt": "A shower fitting and toilet sit against beige wall tiles.",
+    "section": "gallery",
+    "group": "Bathroom",
+    "width": 2000,
+    "height": 2667,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/bathroom-03-640.webp",
+        "jpeg": "assets/img/bathroom-03-640.jpg",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "webp": "assets/img/bathroom-03-1200.webp",
+        "jpeg": "assets/img/bathroom-03-1200.jpg",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "webp": "assets/img/bathroom-03-2000.webp",
+        "jpeg": "assets/img/bathroom-03-2000.jpg",
+        "width": 2000,
+        "height": 2667
+      }
+    ]
+  },
+  {
+    "file": "assets/img/bathroom-04-2000.webp",
+    "alt": "A basin and toilet stand above a patterned tile floor.",
+    "section": "gallery",
+    "group": "Bathroom",
+    "width": 2000,
+    "height": 2667,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/bathroom-04-640.webp",
+        "jpeg": "assets/img/bathroom-04-640.jpg",
+        "width": 640,
+        "height": 853
+      },
+      {
+        "webp": "assets/img/bathroom-04-1200.webp",
+        "jpeg": "assets/img/bathroom-04-1200.jpg",
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "webp": "assets/img/bathroom-04-2000.webp",
+        "jpeg": "assets/img/bathroom-04-2000.jpg",
+        "width": 2000,
+        "height": 2667
+      }
+    ]
+  },
+  {
+    "file": "assets/img/sitting-area-01-2000.webp",
+    "alt": "Two sofas and a small table furnish an indoor sitting area.",
+    "section": "gallery",
+    "group": "More photos",
+    "width": 2000,
+    "height": 1500,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/sitting-area-01-640.webp",
+        "jpeg": "assets/img/sitting-area-01-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/sitting-area-01-1200.webp",
+        "jpeg": "assets/img/sitting-area-01-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/sitting-area-01-2000.webp",
+        "jpeg": "assets/img/sitting-area-01-2000.jpg",
+        "width": 2000,
+        "height": 1500
+      }
+    ]
+  }
+]
