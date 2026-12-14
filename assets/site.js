@@ -14,7 +14,7 @@ if (page === "404.html") {
     query("#main").focus();
   });
 }
-const imageSizes = "(max-width: 560px) calc(50vw - 21px), (max-width: 850px) calc(50vw - 31px), (max-width: 1280px) calc(33.33vw - 28px), 400px";
+const imageSizes = "(max-width: 420px) calc(50vw - 21px), (max-width: 560px) calc(50vw - 26px), (max-width: 850px) calc(50vw - 30px), (max-width: 1280px) calc(33.33vw - 26px), 401px";
 const editorialSizes = "(max-width: 700px) calc(100vw - 32px), (max-width: 1280px) calc(61vw - 25px), 756px";
 const featureSizes = "(max-width: 700px) calc(100vw - 32px), (max-width: 1280px) calc(57.75vw - 24px), 715px";
 let config;
@@ -49,7 +49,7 @@ function brand(footer = false) {
   }
   const words = config.name.trim().split(/\s+/);
   return '<a class="brand" href="index.html"><img class="brand-mark" src="assets/img/logo-mark.png"' +
-    ' srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="44" height="44" alt="">' +
+    ' srcset="assets/img/logo-mark.png 300w, assets/img/logo-mark-2x.png 600w" sizes="44px" width="44" height="44" alt="">' +
     '<span class="brand-name"><strong>' + esc(words.shift()) + '</strong> <small>' + esc(words.join(" ")) + '</small></span></a>';
 }
 
@@ -62,9 +62,10 @@ function picture(photo, sizes = imageSizes, { eager = false, frame = false } = {
   const srcset = format => variants.map(v => esc(v[format]) + " " + v.width + "w").join(", ");
   const standard = variants.find(v => v.width >= 1200) || variants.at(-1);
   const ratio = Number(photo.width) + " / " + Number(photo.height);
+  const prefix = page === "index.html" && !eager ? "data-" : "";
   return '<picture style="--photo-ratio:' + ratio + '"' + (frame ? ' class="photo-frame"' : '') +
-    '><source type="image/webp" srcset="' + srcset("webp") + '" sizes="' + sizes
-    + '"><img src="' + esc(standard.jpeg) + '" srcset="' + srcset("jpeg") + '" sizes="' + sizes
+    '><source type="image/webp" ' + prefix + 'srcset="' + srcset("webp") + '" sizes="' + sizes
+    + '"><img ' + prefix + 'src="' + esc(standard.jpeg) + '" ' + prefix + 'srcset="' + srcset("jpeg") + '" sizes="' + sizes
     + '" width="' + photo.width + '" height="' + photo.height + '" alt="' + esc(photo.alt) + '" '
     + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async"></picture>';
 }
@@ -383,12 +384,12 @@ function form(kind) {
   const day = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
   const options = [...roomGroups.keys()].map(group => '<option>' + esc(group) + '</option>').join("");
   return '<form class="form" data-enquiry-form><div class="field-row"><label>Name<input name="name" autocomplete="name" maxlength="100" required></label>' +
-    '<label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="35" required></label></div>' +
+    '<label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="35" required></label></div>' +
     '<div class="field-row"><label>Check-in<input type="date" name="arrival" min="' + day + '" required></label>' +
     '<label>Check-out<input type="date" name="departure" min="' + day + '" required></label></div>' +
     '<div class="field-row"><label>Guests<input type="number" name="guests" min="1" step="1" required></label>' +
-    '<label>Room<select name="room"><option value="">Any room</option>' + options + '</select></label></div>' +
-    (kind === "contact" ? '<label>Message<textarea name="message" rows="3" maxlength="1000"></textarea></label>' : "") +
+    '<label>Room<select name="room"' + (kind === "contact" ? '' : ' enterkeyhint="send"') + '><option value="">Any room</option>' + options + '</select></label></div>' +
+    (kind === "contact" ? '<label>Message<textarea name="message" rows="3" maxlength="1000" enterkeyhint="send"></textarea></label>' : "") +
     '<button class="btn" type="submit"' + (enquiryAvailable() ? '' : ' disabled') + '>Send enquiry</button><p role="status">' +
     (enquiryAvailable() ? "" : "Online enquiries are currently unavailable. " + placeholder("Add a WhatsApp number or email to enable enquiry delivery.")) +
     '</p></form>';

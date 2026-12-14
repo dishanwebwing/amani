@@ -212,34 +212,32 @@
 
     const textureWidth = matchMedia("(max-width: 699px)");
     const textures = [...document.querySelectorAll("[data-texture][data-small]")];
-    const artwork = [...document.querySelectorAll(".art-slot img[data-src]")];
+    const artwork = document.querySelectorAll(".art-slot img[data-src]");
+    const photos = document.querySelectorAll("picture img[data-src]");
     const paintTexture = node => {
       const source = new URL(node.dataset[textureWidth.matches ? "small" : "large"], document.baseURI);
       node.style.setProperty("--texture", 'url("' + source.href + '")');
       node.classList.add("texture-ready");
     };
-    const revealArt = img => {
+    const revealImage = img => {
+      const source = img.previousElementSibling;
+      if (source?.dataset.srcset) source.srcset = source.dataset.srcset;
       if (img.dataset.srcset) img.srcset = img.dataset.srcset;
       img.src = img.dataset.src;
     };
-    if ("IntersectionObserver" in window) {
-      const textureObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    const observeAssets = (nodes, paint, rootMargin) => {
+      if (!("IntersectionObserver" in window)) return nodes.forEach(paint);
+      const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        paintTexture(entry.target);
-        textureObserver.unobserve(entry.target);
-      }), {rootMargin:"600px"});
-      textures.forEach(node => textureObserver.observe(node));
-      const artObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        revealArt(entry.target);
-        artObserver.unobserve(entry.target);
-      }), {rootMargin:"600px"});
-      artwork.forEach(img => artObserver.observe(img));
-      textureWidth.addEventListener("change", () => textures.filter(node => node.classList.contains("texture-ready")).forEach(paintTexture));
-    } else {
-      textures.forEach(paintTexture);
-      artwork.forEach(revealArt);
-    }
+        paint(entry.target);
+        watcher.unobserve(entry.target);
+      }), {rootMargin});
+      nodes.forEach(node => watcher.observe(node));
+    };
+    observeAssets(textures, paintTexture, "600px");
+    observeAssets(artwork, revealImage, "600px");
+    observeAssets(photos, revealImage, "160px");
+    textureWidth.addEventListener("change", () => textures.filter(node => node.classList.contains("texture-ready")).forEach(paintTexture));
     const enquiry = document.querySelector("#enquiry");
     if (enquiry && "IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {

@@ -168,7 +168,7 @@ def sync(root):
             if config.get("heroVideo") and hero and (root / poster_file).is_file():
                 variants = [w for w in (640, 1200, 1920) if (root / f"assets/img/hero-poster-{w}.webp").is_file()]
                 srcset = ", ".join(f"assets/img/hero-poster-{w}.webp {w}w" for w in variants)
-                sizes = "100vw"
+                sizes = "(max-width: 700px) max(100vw, 125svh), 100vw"
                 source = (f'<source type="image/webp" srcset="{srcset}" sizes="{sizes}">' if variants else "")
                 markup = (
                     f'<div class="hero-photo" id="hero-photo" data-hero-file="{html.escape(hero["file"])}">'
