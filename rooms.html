@@ -19,7 +19,10 @@
   <p class="wrap" id="load-error" role="alert" hidden>The site could not load. Please refresh and try again.</p>
   <main id="main" tabindex="-1">
 <section class="title-block soft"><div class="wrap"><h1>Rooms</h1><p>Browse the rooms and their photographs.</p></div></section>
-<div class="section" id="room-sections" hidden><div class="wrap" id="room-list"></div></div>
+<section class="section room-explorer" id="room-sections" aria-label="Room groups" hidden><div class="wrap">
+  <div class="tabs" id="room-tabs" role="tablist" aria-label="Room groups"></div>
+  <div id="room-panels"></div>
+</div></section>
   </main>
   <footer class="footer" id="site-footer"></footer>
   <aside class="float-book" id="floating" aria-label="Booking shortcut"></aside>

@@ -11,6 +11,7 @@ From the project folder, run `python -m http.server 8000`, then open [http://loc
 - Edit `site.config.json` for the confirmed URL, tagline, story, address, directions, map link, contacts, check-in and check-out times, social links and booking settings.
 - Set WhatsApp to an international number with the country code. The forms use WhatsApp first, with email as the fallback. A populated `bookingLink` sends availability buttons directly to the booking engine.
 - Optional room prices use an object whose keys match the room group names and whose values are strings. Set `bestPriceOffer` only after the resort confirms the wording.
+- Add an approved quotation under `pullQuote`, with optional `pullQuoteAttribution`. Leave the quotation blank to hide the band. Flag an approved exterior photo as a hero in the photo catalogue to replace the room photo.
 - Edit static page copy in the HTML files. Colours and font stacks live in the `:root` block of `assets/site.css`.
 
 ## Add photos

@@ -18,44 +18,45 @@
   <header class="header" id="site-header"></header>
   <p class="wrap" id="load-error" role="alert" hidden>The site could not load. Please refresh and try again.</p>
   <main id="main" tabindex="-1">
-<section class="hero">
-  <div class="wrap hero-layout" id="hero-layout">
+<section class="hero" id="hero-layout">
+  <div class="hero-photo" id="hero-photo" hidden></div>
   <div class="hero-copy">
-    <div class="hero-rule" aria-hidden="true"></div>
     <h1>Amani Beach Resort</h1>
     <p id="tagline" hidden></p>
     <a class="btn" data-book href="contact.html#enquiry">Check Availability</a>
   </div>
-  <div id="hero-photo" hidden></div>
-  </div>
 </section>
-<section class="section story" id="story-section" hidden><div class="wrap narrow">
-  <h2>Our Story</h2>
-  <p>Welcome to Amani Beach Resort. Explore the rooms, browse the resort’s photo collection and get in touch to plan your stay.</p>
-  <p id="story-confirmation" class="todo" hidden>Add the resort's story and tagline.</p>
+<section class="section story" id="story-section" hidden><div class="wrap story-layout" id="story-layout">
+  <div class="story-copy">
+    <div class="section-ornament" data-ornament="sun" aria-hidden="true"></div>
+    <h2 id="story-heading">Our Story</h2>
+    <p id="story-confirmation"></p>
+  </div>
+  <figure class="story-photo framed-photo" id="story-photo" hidden></figure>
 </div></section>
-<section class="section" id="rooms-preview" hidden><div class="wrap">
-  <div class="section-heading"><h2>Rooms at a glance</h2><a href="rooms.html">All rooms</a></div>
-  <div class="tiles" id="room-tiles"></div>
+<section class="section soft" id="rooms-preview" hidden><div class="wrap">
+  <div class="section-heading"><div><div class="section-ornament" data-ornament="shell" aria-hidden="true"></div><h2>Explore the Rooms</h2></div><a href="rooms.html">All rooms</a></div>
+  <div class="room-editorial" id="room-tiles"></div>
 </div></section>
-<section class="section soft" id="room-explorer" aria-labelledby="room-heading" hidden><div class="wrap">
-  <div class="section-heading"><h2 id="room-heading">Explore the rooms</h2></div>
-  <div class="tabs" id="room-tabs" role="tablist" aria-label="Room groups"></div>
-  <div id="room-panels"></div>
+<section class="quote-band teal-band" id="quote-section" aria-label="Resort quote" hidden><div class="wrap narrow">
+  <div class="section-ornament" data-ornament="wave" aria-hidden="true"></div>
+  <blockquote id="pull-quote"></blockquote>
+  <p id="quote-attribution" hidden></p>
 </div></section>
-<section class="section" id="property-preview" hidden><div class="wrap feature">
-  <div id="property-preview-photo"></div><div><h2>The Property</h2><a href="property.html">Explore the property</a></div>
+<section class="section" id="property-preview" hidden><div class="wrap editorial-pair editorial-reverse">
+  <figure class="editorial-photo framed-photo" id="property-preview-photo"></figure>
+  <div class="editorial-copy"><div class="section-ornament" data-ornament="sun" aria-hidden="true"></div><h2>The Property</h2><p id="property-preview-caption"></p><a href="property.html">Explore the property</a></div>
 </div></section>
 <section class="section" id="home-gallery-section" hidden><div class="wrap">
-  <div class="section-heading"><h2>Gallery</h2><a href="gallery.html">View all photos</a></div>
+  <div class="section-heading"><div><div class="section-ornament" data-ornament="wave" aria-hidden="true"></div><h2>Gallery</h2></div><a href="gallery.html">View all photos</a></div>
   <div class="photo-grid" id="home-gallery" data-photo-set></div>
 </div></section>
 <section class="section" id="find-us-section" hidden><div class="wrap split">
   <div><h2>Find us</h2><a href="contact.html">Contact Us</a></div>
   <div id="find-us"></div>
 </div></section>
-<section class="section end-cta"><div class="wrap">
-  <h2>Plan your stay</h2><a class="btn" data-book href="contact.html#enquiry">Check Availability</a>
+<section class="section end-cta teal-band"><div class="wrap">
+  <div class="section-ornament" data-ornament="sun" aria-hidden="true"></div><h2>Plan your stay</h2><a class="btn" data-book href="contact.html#enquiry">Check Availability</a>
 </div></section>
   </main>
   <footer class="footer" id="site-footer"></footer>
