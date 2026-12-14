@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urljoin
+from site_fallbacks import add_page_features, save_text
 
 PAGES = {
     "index.html": ("", "{name} is a beachfront stay in {locality}, {region}, with Arabian Sea views and cosy rooms near the temple, Shiva statue and Rajagopuram."),
@@ -60,6 +61,7 @@ def hero_markup(hero):
 def sync(root):
     config = json.loads((root / "site.config.json").read_text(encoding="utf-8"))
     manifest = json.loads((root / "assets" / "images.json").read_text(encoding="utf-8"))
+    listing = json.loads((root / "assets" / "reviews.json").read_text(encoding="utf-8"))
     decoration = json.loads((root / "assets" / "img" / "art-manifest.json").read_text(encoding="utf-8"))
     art = {}
     for entries in decoration["art"].values():
@@ -91,7 +93,7 @@ def sync(root):
     image, width, height, alt = (og_photo["file"], og_photo["width"], og_photo["height"], og_photo["alt"]) if og_photo else (logo, 499, 403, name)
     image_url = urljoin(base, image)
     hotel = {
-        "@context": "https://schema.org", "@type": "Hotel", "name": name,
+        "@context": "https://schema.org", "@type": "Hotel", "name": name, "alternateName": config["kannadaName"],
         "description": PAGES["index.html"][1].format(**common), "url": base,
         "image": image_url, "logo": urljoin(base, logo),
     }
@@ -184,7 +186,7 @@ def sync(root):
             document = document.replace("  <title>", preload + "  <title>", 1)
             document = re.sub(r'<section class="hero(?: has-photo)?" id="hero-layout">',
                               lambda _: '<section class="hero' + (' has-photo' if hero else '') + '" id="hero-layout">', document, count=1)
-        path.write_text(document, encoding="utf-8")
+        save_text(path, add_page_features(document, file, config, manifest, listing, PAGES))
 
     (root / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n", encoding="utf-8"

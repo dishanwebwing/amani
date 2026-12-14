@@ -20,7 +20,7 @@
     {
       "name": "Shiva Statue",
       "mapQuery": "Shiva Statue Murudeshwar",
-      "photo": "exterior-temple-01",
+      "photo": "nearby-shiva-statue-01",
       "distance": "TODO"
     },
     {
@@ -95,6 +95,31 @@
     {
       "code": "DgPGIRlNSNi",
       "url": "https://www.instagram.com/reel/DgPGIRlNSNi/",
+      "poster": ""
+    },
+    {
+      "code": "DgMd-k2x3eR",
+      "url": "https://www.instagram.com/reel/DgMd-k2x3eR/",
+      "poster": ""
+    },
+    {
+      "code": "DgDJ69HN6ss",
+      "url": "https://www.instagram.com/reel/DgDJ69HN6ss/",
+      "poster": ""
+    },
+    {
+      "code": "Df2aPnzodE6",
+      "url": "https://www.instagram.com/reel/Df2aPnzodE6/",
+      "poster": ""
+    },
+    {
+      "code": "Dfo6qSHvZWq",
+      "url": "https://www.instagram.com/reel/Dfo6qSHvZWq/",
+      "poster": ""
+    },
+    {
+      "code": "Dd3zoFVT4kg",
+      "url": "https://www.instagram.com/reel/Dd3zoFVT4kg/",
       "poster": ""
     }
   ],

@@ -607,5 +607,22 @@
         "height": 1080
       }
     ]
+  },
+  {
+    "file": "assets/img/nearby-shiva-statue-01-495.webp",
+    "alt": "The Shiva statue beside a carved temple tower at Murudeshwar, under a blue sky",
+    "section": "nearby",
+    "group": "Nearby",
+    "width": 495,
+    "height": 620,
+    "focus": "50% 30%",
+    "variants": [
+      {
+        "width": 495,
+        "height": 620,
+        "webp": "assets/img/nearby-shiva-statue-01-495.webp",
+        "jpeg": "assets/img/nearby-shiva-statue-01-495.jpg"
+      }
+    ]
   }
 ]

@@ -22,13 +22,16 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
   <meta name="theme-color" content="#152417">
+  <script data-motion-boot>var d=document.documentElement;d.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("motion");if(navigator.connection?.saveData)d.classList.add("save-data")</script>
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/motion.js" defer></script>
   <script src="assets/site.js" defer></script>
   <script src="assets/experience.js" defer></script>
 </head>
 <body data-page="404.html" data-title="Page not found">
   <a class="skip" href="#main">Skip to content</a>
   <header class="header" id="site-header"></header>
+<!-- fallback-nav:start --><noscript><nav class="wrap fallback-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="property.html">Property</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></nav></noscript><!-- fallback-nav:end -->
   <p class="wrap" id="load-error" role="alert" hidden>The site could not load. Please refresh and try again.</p>
   <main id="main" tabindex="-1">
     <section class="title-block error-title"><div class="wrap"><span class="art-slot error-seal" data-art="seal-ink" data-sizes="220px" aria-hidden="true"><img data-src="assets/img/art/seal-ink-600.webp" data-srcset="assets/img/art/seal-ink-600.webp 600w, assets/img/art/seal-ink-1200.webp 1200w" sizes="220px" alt="" aria-hidden="true" width="1200" height="1206" style="--art-ratio:1200/1206" loading="lazy" decoding="async"></span>
@@ -39,9 +42,11 @@
         <a class="btn ghost" href="rooms.html">View Rooms</a>
       </div>
     </div></section>
+<!-- fallback-main:start --><noscript></noscript><!-- fallback-main:end -->
   </main>
   <span class="art-slot footer-wave" data-art="waves-ink" data-sizes="100vw" aria-hidden="true"><img data-src="assets/img/art/waves-ink-1200.webp" data-srcset="assets/img/art/waves-ink-1200.webp 1200w, assets/img/art/waves-ink-2400.webp 2400w" sizes="100vw" alt="" aria-hidden="true" width="2400" height="272" style="--art-ratio:2400/272" loading="lazy" decoding="async"></span>
-  <footer class="footer" id="site-footer"><span class="texture-layer footer-dusk" data-texture="sea-dusk" data-small="assets/img/texture/sea-dusk-1280.webp" data-large="assets/img/texture/sea-dusk-2400.webp" aria-hidden="true"></span><span class="art-slot footer-sun" data-art="sun-light" data-sizes="(max-width: 1066px) 60vw, 640px" aria-hidden="true"><img data-src="assets/img/art/sun-light-600.webp" data-srcset="assets/img/art/sun-light-600.webp 600w, assets/img/art/sun-light-1200.webp 1200w" sizes="(max-width: 1066px) 60vw, 640px" alt="" aria-hidden="true" width="1200" height="1189" style="--art-ratio:1200/1189" loading="lazy" decoding="async"></span></footer>
+  <footer class="footer" id="site-footer"><span class="art-slot footer-sun" data-art="sun-light" data-sizes="(max-width: 1066px) 60vw, 640px" aria-hidden="true"><img data-src="assets/img/art/sun-light-600.webp" data-srcset="assets/img/art/sun-light-600.webp 600w, assets/img/art/sun-light-1200.webp 1200w" sizes="(max-width: 1066px) 60vw, 640px" alt="" aria-hidden="true" width="1200" height="1189" style="--art-ratio:1200/1189" loading="lazy" decoding="async"></span><!-- fallback-footer:start --><noscript><div class="wrap fallback-footer"><h2>Plan your stay</h2><a class="btn" href="tel:+919036178588">Call +91 90361 78588</a><a class="btn" href="https://wa.me/919036178588">WhatsApp</a><p class="kannada" lang="kn">ಅಮಾನಿ ಬೀಚ್ ಹೋಮ್ ಸ್ಟೇ</p><p>Amani Beach Home Stay</p><p>Where Waves Meet Worship!</p></div></noscript><!-- fallback-footer:end -->
+</footer>
   <aside class="float-book" id="floating" aria-label="Booking shortcut"></aside>
   <dialog id="booking" aria-labelledby="booking-title">
     <div class="dialog-head"><h2 id="booking-title">Check Availability</h2><button class="icon" data-close type="button" aria-label="Close enquiry" autofocus>×</button></div>

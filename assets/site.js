@@ -42,11 +42,7 @@ function slug(label) {
   return "room-" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 }
 
-function brand(footer = false) {
-  if (footer) {
-    return '<a class="footer-brand" href="index.html"><img src="assets/img/logo-full.png"' +
-      ' width="499" height="403" alt="' + esc(config.name) + '" loading="lazy" decoding="async"></a>';
-  }
+function brand() {
   const words = config.name.trim().split(/\s+/);
   return '<a class="brand" href="index.html"><img class="brand-mark" src="assets/img/logo-mark.png"' +
     ' srcset="assets/img/logo-mark.png 300w, assets/img/logo-mark-2x.png 600w" sizes="44px" width="44" height="44" alt="">' +
@@ -62,8 +58,9 @@ function picture(photo, sizes = imageSizes, { eager = false, frame = false } = {
   const srcset = format => variants.map(v => esc(v[format]) + " " + v.width + "w").join(", ");
   const standard = variants.find(v => v.width >= 1200) || variants.at(-1);
   const ratio = Number(photo.width) + " / " + Number(photo.height);
+  const focus = /^\d{1,3}% \d{1,3}%$/.test(photo.focus || "") ? ";--focus:" + photo.focus : "";
   const prefix = page === "index.html" && !eager ? "data-" : "";
-  return '<picture style="--photo-ratio:' + ratio + '"' + (frame ? ' class="photo-frame"' : '') +
+  return '<picture style="--photo-ratio:' + ratio + focus + '"' + (frame ? ' class="photo-frame"' : '') +
     '><source type="image/webp" ' + prefix + 'srcset="' + srcset("webp") + '" sizes="' + sizes
     + '"><img ' + prefix + 'src="' + esc(standard.jpeg) + '" ' + prefix + 'srcset="' + srcset("jpeg") + '" sizes="' + sizes
     + '" width="' + photo.width + '" height="' + photo.height + '" alt="' + esc(photo.alt) + '" '
@@ -71,7 +68,7 @@ function picture(photo, sizes = imageSizes, { eager = false, frame = false } = {
 }
 
 function imageButton(photo) {
-  return '<button type="button" data-photo="' + photos.indexOf(photo) + '" aria-label="View photo. ' + esc(photo.alt) + '">' +
+  return '<button type="button" data-photo="' + photos.indexOf(photo) + '" aria-label="View photo. ' + esc(photo.alt) + '" data-reveal="curtain">' +
     picture(photo, imageSizes, { frame: true }) + '<span class="photo-caption" aria-hidden="true">' + esc(photo.alt) + '</span></button>';
 }
 
@@ -175,24 +172,31 @@ function shell() {
   });
   matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false));
 
-  const roomLinks = [...roomGroups.keys()].map(label => '<li><a href="rooms.html#' + slug(label) + '">' + esc(label) + '</a></li>').join("");
-  const details = [value("address", "Add address"), mapLink(), contactLink("email", "Add email")].filter(Boolean);
-  const quick = directContact();
-  const groupLinks = (title, items) => '<div><h3>' + title + '</h3><ul>' +
-    items.map(([label, href]) => '<li><a href="' + href + '">' + label + '</a></li>').join("") + '</ul></div>';
-  query("#site-footer").insertAdjacentHTML("beforeend",
-    '<div class="wrap footer-grid"><div class="footer-identity">' + brand(true) +
+  const footer = query("#site-footer");
+  function footerLinks(heading, items) {
+    return '<div class="footer-links"><h3>' + heading + '</h3><ul>' +
+      items.map(([label, href]) => '<li><a href="' + href + '">' + esc(label) + '</a></li>').join("") + '</ul></div>';
+  }
+  const stay = [...roomGroups.keys()].map(label => [label, "rooms.html#" + slug(label)]);
+  stay.push(["Reels", "index.html#reels-section"], ["Nearby", "index.html#nearby-section"]);
+  const details = [contactLink("phone", ""), contactLink("whatsapp", ""), value("address", "Add address"),
+    mapLink(), contactLink("email", "Add email")].filter(Boolean);
+  footer.insertAdjacentHTML("beforeend",
+    '<div class="wrap"><div class="footer-plan"><h2>Plan your stay</h2><div class="contact-actions">' +
+    availability() + directContact().replaceAll('class="btn"', 'class="btn ghost"') + '</div></div>' +
+    '<div class="footer-grid"><div class="footer-identity"><span class="footer-mark" role="img" aria-label="' + esc(config.name) + '"></span>' +
     '<p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p><h2>' + esc(config.name) + '</h2>' +
-    (confirmed(config.tagline) ? '<p>' + esc(config.tagline) + '</p>' : "") +
     '<p class="footer-motto">' + esc(config.heroHeadline) + '</p></div>' +
-    '<div class="footer-links">' + groupLinks("Stay", nav.slice(1, 4)) +
-    groupLinks("Visit", [["Contact", "contact.html"], ["Reels", "index.html#reels-section"], ["Nearby", "index.html#nearby-section"]]) +
-    (roomLinks ? '<div class="footer-room-links"><h3>Rooms</h3><ul>' + roomLinks + '</ul></div>' : "") + '</div>' +
-    '<div class="footer-contact"><h3>Get in touch</h3><div class="contact-actions">' + quick + '</div>' +
-    (details.length ? '<ul>' + details.map(detail => '<li>' + detail + '</li>').join("") + '</ul>' : "") +
-    socialButtons() + '</div></div>' +
-    '<div class="footer-bottom"><div class="wrap footer-tail"><p>&copy; ' + new Date().getFullYear() + ' ' + esc(config.name) +
-    '</p><button class="icon" type="button" data-privacy>Privacy</button></div></div>');
+    footerLinks("Explore", nav.map(([label, href]) => [label === "Contact Us" ? "Contact" : label, href])) +
+    footerLinks("Stay", stay) + '<div class="footer-contact"><h3>Contact</h3><ul>' +
+    details.map(detail => '<li>' + detail + '</li>').join("") + '</ul>' + socialButtons() + '</div></div>' +
+    '<div class="footer-tail"><p>&copy; ' + new Date().getFullYear() + ' ' + esc(config.name) +
+    '</p><button class="icon" type="button" data-privacy>Privacy</button><a href="#site-header" data-back-top>Back to top</a></div></div>');
+  footer.querySelector("[data-back-top]").addEventListener("click", event => {
+    event.preventDefault();
+    window.scrollTo({top:0, behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+    header.querySelector("a").focus({preventScroll:true});
+  });
 
   const floating = query("#floating");
   floating.innerHTML = availability(confirmed(config.bestPriceOffer) ? config.bestPriceOffer : "Book now") +
@@ -209,6 +213,9 @@ function shell() {
   mobile.setAttribute("aria-label", "Booking and contact");
   mobile.innerHTML = mobileCall + (confirmed(config.whatsapp) && /\d/.test(config.whatsapp) ? mobileWhatsApp : "") + availability();
   floating.after(mobile);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => floating.classList.toggle("footer-in-view", entry.isIntersecting)).observe(footer);
+  }
 }
 
 function groupDescription(label, list) {
@@ -289,6 +296,9 @@ function home() {
     frame.hidden = false;
     query("#hero-layout").classList.add("has-photo");
   }
+  const {handle, url} = config.instagram;
+  query("#reels-follow").innerHTML = '<a class="btn" href="' + esc(url) +
+    '" target="_blank" rel="noopener noreferrer">Follow @' + esc(handle) + '</a>' + socialButtons();
   const exteriors = exteriorPhotos();
   const storyPhoto = exteriors.find(photo => photo.file.includes("exterior-front")) || exteriors[0];
   const story = confirmed(config.story) ? config.story :
@@ -303,38 +313,38 @@ function home() {
 
   if (roomGroups.size) {
     query("#rooms-preview").hidden = false;
-    query("#room-tiles").innerHTML = [...roomGroups].map(([label, list], index) => {
+    query("#room-tiles").innerHTML = [...roomGroups].map(([label, list]) => {
       const photo = list.find(item => item !== hero) || list[0];
-      return '<article class="editorial-pair' + (index % 2 ? ' editorial-reverse' : '') +
-        '"><figure class="editorial-photo">' + picture(photo, editorialSizes, { frame: true }) +
-        '</figure><div class="editorial-copy"><h3>' + esc(label) + '</h3><p>' + esc(groupDescription(label, list)) +
+      return '<article class="room-card"><figure class="editorial-photo" data-reveal="curtain">' + picture(photo, editorialSizes, { frame: true }) +
+        '</figure><div class="editorial-copy" data-reveal><h3>' + esc(label) + '</h3><p>' + esc(groupDescription(label, list)) +
         '</p><a href="rooms.html#' + slug(label) + '">View ' + esc(label.toLowerCase()) + '</a></div></article>';
     }).join("");
   }
 
   if (exteriors.length) {
-    const order = ["aerial-beach", "front", "aerial-property", "temple", "aerial-night", "sign"];
+    const order = ["aerial-beach", "front", "aerial-night", "aerial-property", "temple", "sign"];
     const ordered = order.map(part => exteriors.find(photo => photo.file.includes(part))).filter(Boolean);
     ordered.push(...exteriors.filter(photo => !ordered.includes(photo)));
     query("#property-preview").hidden = false;
     query("#property-preview-photo").innerHTML = ordered.map(photo =>
-      '<figure>' + picture(photo, "(max-width: 700px) 88vw, (max-width: 1280px) 46vw, 620px", {frame:true}) +
+      '<figure data-reveal="curtain">' + picture(photo, "(max-width: 700px) 45vw, 50vw", {frame:true}) +
       '<figcaption>' + esc(photo.alt) + '</figcaption></figure>').join("");
   }
   const directions = [value("address","Add resort address"), value("directions", "Add directions"), mapLink()].filter(Boolean);
   const quick = directContact();
   query("#find-us-section").hidden = !directions.length && !quick;
-  query("#find-us").innerHTML = '<div class="contact-actions">' + quick + '</div>' +
-    directions.map(detail => '<p>' + detail + '</p>').join("");
+  query("#find-us").innerHTML = '<div>' + directions.map(detail => '<p>' + detail + '</p>').join("") +
+    '<div class="contact-actions">' + quick + '</div></div><div class="find-us-direct">' +
+    contactLink("phone", "") + socialButtons() + '</div>';
 
   if (config.nearby.length) {
     const maps = "https://www.google.com/maps/search/?api=1&query=";
     query("#nearby-section").hidden = false;
     query("#nearby-heading").textContent = "Nearby in " + config.location.addressLocality;
     query("#nearby-cards").innerHTML = config.nearby.map(place => {
-      const photo = place.photo && exteriors.find(item => item.file.startsWith("assets/img/" + place.photo + "-"));
-      const visual = photo ? picture(photo, "(max-width: 520px) 88vw, (max-width: 1280px) 46vw, 600px", { frame: true }) : "";
-      return '<article class="nearby-card' + (visual ? ' has-visual' : '') + '">' + visual + '<div class="nearby-copy"><h3>' +
+      const photo = place.photo && photos.find(item => item.file.startsWith("assets/img/" + place.photo + "-"));
+      const visual = photo ? picture(photo, "(max-width: 1099px) 45vw, 300px", { frame: true }) : "";
+      return '<article class="nearby-card' + (visual ? ' has-visual' : '') + '">' + (visual ? '<div data-reveal="curtain">' + visual + '</div>' : '') + '<div class="nearby-copy"><h3>' +
         esc(place.name) + '</h3>' + (confirmed(place.distance) ? '<p>' + esc(place.distance) + '</p>' : '') +
         '<a href="' + maps + encodeURIComponent(place.mapQuery) + '">Google Maps<span class="sr-only"> for ' +
         esc(place.name) + '</span></a></div></article>';
@@ -344,15 +354,16 @@ function home() {
 
 function photoGroups(list) {
   return [...groups(list)].map(([group, members]) => '<section class="gallery-group" data-group="' + esc(group) +
-    '"><h2>' + esc(group === "exterior" ? "Exterior" : group) + '</h2><div class="photo-grid masonry" data-photo-set>' +
+    '"><h2>' + esc(group === "exterior" ? "Exterior" : group) + '</h2><div class="photo-grid masonry" data-photo-set data-reveal-stagger>' +
     members.map(imageButton).join("") + '</div></section>').join("");
 }
 
 function gallery() {
-  if (!photos.length) return;
+  const galleryPhotos = photos.filter(photo => photo.section !== "nearby");
+  if (!galleryPhotos.length) return;
   query("#gallery-section").hidden = false;
-  query("#gallery-photos").innerHTML = photoGroups(photos);
-  const names = ["All", ...groups(photos).keys()];
+  query("#gallery-photos").innerHTML = photoGroups(galleryPhotos);
+  const names = ["All", ...groups(galleryPhotos).keys()];
   const filters = query("#gallery-filters");
   filters.innerHTML = names.map((label, index) => '<button type="button" aria-pressed="' + (index === 0) +
     '" data-filter="' + esc(label) + '">' + esc(label === "exterior" ? "Exterior" : label) + '</button>').join("");
@@ -444,7 +455,22 @@ function dialogs() {
       document.body.classList.remove("modal-open");
       dialogTrigger?.focus();
     });
-    dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+    function close() {
+      if (dialog.id !== "lightbox" || !document.documentElement.classList.contains("motion")) {
+        dialog.close();
+      } else if (!dialog.classList.contains("closing")) {
+        dialog.classList.add("closing");
+        setTimeout(() => {
+          dialog.classList.remove("closing");
+          dialog.close();
+        }, 250);
+      }
+    }
+    dialog.querySelector("[data-close]").addEventListener("click", close);
+    if (dialog.id === "lightbox") dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      close();
+    });
   });
   document.addEventListener("click", event => {
     const book = event.target.closest("[data-book]");
