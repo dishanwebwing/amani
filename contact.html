@@ -16,17 +16,17 @@
 <body data-page="contact.html">
   <a class="skip" href="#main">Skip to content</a>
   <header class="header" id="site-header"></header>
-  <p class="wrap todo" id="load-error" role="alert" hidden>Site details could not load. Open the site through a local or hosted HTTP server.</p>
+  <p class="wrap" id="load-error" role="alert" hidden>The site could not load. Please refresh and try again.</p>
   <main id="main" tabindex="-1">
 <section class="title-block soft"><div class="wrap"><h1>Contact Us</h1><p>Send your dates and guest details to enquire about a stay.</p></div></section>
-<section class="section"><div class="wrap split">
-  <div><h2>Resort details</h2><dl class="contact-list" id="contact-facts"></dl></div>
+<section class="section"><div class="wrap split contact-layout">
+  <div id="contact-details" hidden><h2>Resort details</h2><dl class="contact-list" id="contact-facts"></dl></div>
   <section id="enquiry"><h2>Stay enquiry</h2><p>The resort team confirms availability after receiving your enquiry.</p><div id="contact-form"></div></section>
 </div></section>
 <section class="section"><div class="wrap narrow">
   <div class="section-heading"><h2>Frequently Asked Questions</h2></div>
   <details><summary>How do I check availability?</summary><p>Send your dates and number of guests. The team will confirm available rooms.</p></details>
-  <details><summary>What are the check-in and check-out times?</summary><p id="faq-times"></p></details>
+  <details hidden><summary>What are the check-in and check-out times?</summary><p id="faq-times"></p></details>
 </div></section>
   </main>
   <footer class="footer" id="site-footer"></footer>

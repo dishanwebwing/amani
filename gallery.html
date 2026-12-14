@@ -16,13 +16,13 @@
 <body data-page="gallery.html">
   <a class="skip" href="#main">Skip to content</a>
   <header class="header" id="site-header"></header>
-  <p class="wrap todo" id="load-error" role="alert" hidden>Site details could not load. Open the site through a local or hosted HTTP server.</p>
+  <p class="wrap" id="load-error" role="alert" hidden>The site could not load. Please refresh and try again.</p>
   <main id="main" tabindex="-1">
 <section class="title-block soft"><div class="wrap"><h1>Gallery</h1><p>Photographs from Amani Beach Resort.</p></div></section>
-<section class="section" aria-label="Photo gallery"><div class="wrap">
+<section class="section" id="gallery-section" aria-label="Photo gallery" hidden><div class="wrap">
   <div class="filters" id="gallery-filters" role="group" aria-label="Filter photos"></div>
   <p id="gallery-status" role="status" class="sr-only"></p>
-  <div id="gallery-photos"><p>Photos coming soon.</p></div>
+  <div id="gallery-photos"></div>
 </div></section>
 <section class="section" id="photo-credits"><div class="wrap notice"><h2>Photo credits</h2><p>Photographs supplied by Amani Beach Resort.</p></div></section>
   </main>

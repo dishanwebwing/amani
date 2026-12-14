@@ -122,7 +122,7 @@
     "group": "Double Room",
     "width": 2000,
     "height": 1500,
-    "hero_candidate": false,
+    "hero_candidate": true,
     "variants": [
       {
         "webp": "assets/img/double-room-02-640.webp",

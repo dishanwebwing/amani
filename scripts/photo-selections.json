@@ -32,7 +32,8 @@
     "slug": "double-room-02",
     "section": "rooms",
     "group": "Double Room",
-    "alt": "A double bed faces a wall-mounted television beside two windows."
+    "alt": "A double bed faces a wall-mounted television beside two windows.",
+    "hero_candidate": true
   },
   {
     "source": "IMG_6592.HEIC",
