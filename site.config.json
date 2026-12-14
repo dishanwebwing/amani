@@ -1,5 +1,5 @@
 {
-  "name": "Amani Beach Resort",
+  "name": "Amani Beach Home Stay",
   "location": {
     "addressLocality": "Murudeshwar",
     "addressRegion": "Karnataka",
@@ -8,23 +8,43 @@
   "facts": {
     "stay": "Beachfront stay",
     "view": "Arabian Sea views",
-    "rooms": "Cosy rooms"
+    "rooms": "Cosy rooms",
+    "nearby": "just minutes from the Murudeshwar Shiva statue and Rajagopuram"
   },
   "nearby": [
-    {"name": "Murudeshwar Temple", "mapQuery": "Murudeshwar Temple", "motif": "gopuram", "distance": "TODO"},
-    {"name": "Shiva Statue", "mapQuery": "Shiva Statue Murudeshwar", "photo": "exterior-temple-01", "distance": "TODO"},
-    {"name": "Rajagopuram", "mapQuery": "Rajagopuram Murudeshwar", "motif": "sunburst", "distance": "TODO"},
-    {"name": "Murudeshwar Beach", "mapQuery": "Murudeshwar Beach", "photo": "exterior-aerial-beach-01", "distance": "TODO"}
+    {
+      "name": "Murudeshwar Temple",
+      "mapQuery": "Murudeshwar Temple",
+      "distance": "TODO"
+    },
+    {
+      "name": "Shiva Statue",
+      "mapQuery": "Shiva Statue Murudeshwar",
+      "photo": "exterior-temple-01",
+      "distance": "TODO"
+    },
+    {
+      "name": "Rajagopuram",
+      "mapQuery": "Rajagopuram Murudeshwar",
+      "distance": "TODO"
+    },
+    {
+      "name": "Murudeshwar Beach",
+      "mapQuery": "Murudeshwar Beach",
+      "photo": "exterior-aerial-beach-01",
+      "distance": "TODO"
+    }
   ],
-  "film": {"id": "Jxwldnko0Zg", "duration": "1:20", "poster": "https://i.ytimg.com/vi/Jxwldnko0Zg/maxresdefault.jpg"},
+  "film": {
+    "id": "Jxwldnko0Zg",
+    "duration": "1:20",
+    "poster": "https://i.ytimg.com/vi/Jxwldnko0Zg/maxresdefault.jpg"
+  },
   "heroVideo": true,
   "showTodos": false,
   "url": "https://amanibeachhomestay.vercel.app",
-  "atAGlance": ["AC", "Sea view", "BBQ", "Scuba"],
   "tagline": "Stay in Tranquility",
   "story": "TODO",
-  "pullQuote": "",
-  "pullQuoteAttribution": "",
   "address": "TODO",
   "mapLink": "TODO",
   "directions": "TODO",
@@ -34,21 +54,55 @@
   "checkIn": "TODO",
   "checkOut": "TODO",
   "socialLinks": [
-    {"label": "Instagram", "url": "https://www.instagram.com/amani_home_stay_murdeshwar/"},
-    {"label": "YouTube", "url": "https://www.youtube.com/@AMANIBEACHHOMESTAY"},
-    {"label": "Facebook", "url": "https://www.facebook.com/aliahmed.sha"}
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/amani_home_stay_murdeshwar/"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@AMANIBEACHHOMESTAY"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/aliahmed.sha"
+    }
   ],
-  "instagram": {"handle": "amani_home_stay_murdeshwar", "url": "https://www.instagram.com/amani_home_stay_murdeshwar/"},
+  "instagram": {
+    "handle": "amani_home_stay_murdeshwar",
+    "url": "https://www.instagram.com/amani_home_stay_murdeshwar/"
+  },
   "reels": [
-    {"code": "DburPwRTRwW", "url": "https://www.instagram.com/reel/DburPwRTRwW/", "poster": ""},
-    {"code": "DbaMftHxhrz", "url": "https://www.instagram.com/reel/DbaMftHxhrz/", "poster": ""},
-    {"code": "DY50Mu6gNZ6", "url": "https://www.instagram.com/reel/DY50Mu6gNZ6/", "poster": ""},
-    {"code": "DgcpzqoTZmX", "url": "https://www.instagram.com/reel/DgcpzqoTZmX/", "poster": ""},
-    {"code": "DgPGIRlNSNi", "url": "https://www.instagram.com/reel/DgPGIRlNSNi/", "poster": ""}
+    {
+      "code": "DburPwRTRwW",
+      "url": "https://www.instagram.com/reel/DburPwRTRwW/",
+      "poster": ""
+    },
+    {
+      "code": "DbaMftHxhrz",
+      "url": "https://www.instagram.com/reel/DbaMftHxhrz/",
+      "poster": ""
+    },
+    {
+      "code": "DY50Mu6gNZ6",
+      "url": "https://www.instagram.com/reel/DY50Mu6gNZ6/",
+      "poster": ""
+    },
+    {
+      "code": "DgcpzqoTZmX",
+      "url": "https://www.instagram.com/reel/DgcpzqoTZmX/",
+      "poster": ""
+    },
+    {
+      "code": "DgPGIRlNSNi",
+      "url": "https://www.instagram.com/reel/DgPGIRlNSNi/",
+      "poster": ""
+    }
   ],
   "bookingLink": "TODO",
   "roomPrices": "TODO",
   "bestPriceOffer": "TODO",
   "reviews": "TODO",
-  "privacyContact": "TODO"
+  "privacyContact": "TODO",
+  "heroHeadline": "Where Waves Meet Worship!",
+  "kannadaName": "ಅಮಾನಿ ಬೀಚ್ ಹೋಮ್ ಸ್ಟೇ"
 }

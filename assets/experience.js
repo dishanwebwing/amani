@@ -89,12 +89,12 @@
       return '<article class="reel-card" data-reel-index="' + index + '"><div class="reel-media">' +
         (hasPoster ? '<img src="' + esc(reel.poster) + '" alt="Cover of Amani reel ' + (index + 1) +
           '" width="340" height="604" loading="lazy">' : '') +
-        '<div class="reel-facade">' + ornament("sunburst") +
+        '<div class="reel-facade">' +
         (confirmed(profile?.handle) ? '<span class="reel-handle">@' + esc(profile.handle) + '</span>' : '') +
         '<button class="reel-load btn" type="button" data-reel-load aria-label="Play Instagram reel ' + (index + 1) + '"' +
         (!slow() && "IntersectionObserver" in window ? ' hidden' : '') + '><span class="reel-play" aria-hidden="true"></span>' +
         'Play reel</button><span class="reel-status" aria-live="polite">Instagram reel ' + (index + 1) + '</span></div>' +
-        ornament("frame", "frame-trim") + '</div><a class="reel-link" href="' + esc(reel.url) +
+        '</div><a class="reel-link" href="' + esc(reel.url) +
         '" target="_blank" rel="noopener noreferrer">Watch on Instagram<span class="sr-only">, reel ' +
         (index + 1) + '</span></a></article>';
     }).join("");
@@ -205,25 +205,41 @@
     const mobileFilm = matchMedia("(max-width: 700px)");
     const connection = navigator.connection;
     const home = document.body.dataset.page === "index.html";
-    const path = document.querySelector(".header-tide path");
-    const sun = document.querySelector(".header-tide circle");
+    const header = document.querySelector(".header");
+    const shrink = () => header.classList.toggle("compact", scrollY > 64);
+    addEventListener("scroll", shrink, {passive:true});
+    shrink();
 
-    function moveSun() {
-      if (!path || !sun || motion.matches) return;
-      const extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      const progress = Math.max(0, Math.min(1, scrollY / extent));
-      const point = path.getPointAtLength(path.getTotalLength() * progress);
-      sun.style.transform = "translate(" + point.x + "px," + point.y + "px)";
+    const textureWidth = matchMedia("(max-width: 699px)");
+    const textures = [...document.querySelectorAll("[data-texture][data-small]")];
+    const artwork = [...document.querySelectorAll(".art-slot img[data-src]")];
+    const paintTexture = node => {
+      const source = new URL(node.dataset[textureWidth.matches ? "small" : "large"], document.baseURI);
+      node.style.setProperty("--texture", 'url("' + source.href + '")');
+      node.classList.add("texture-ready");
+    };
+    const revealArt = img => {
+      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+    };
+    if ("IntersectionObserver" in window) {
+      const textureObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        paintTexture(entry.target);
+        textureObserver.unobserve(entry.target);
+      }), {rootMargin:"600px"});
+      textures.forEach(node => textureObserver.observe(node));
+      const artObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        revealArt(entry.target);
+        artObserver.unobserve(entry.target);
+      }), {rootMargin:"600px"});
+      artwork.forEach(img => artObserver.observe(img));
+      textureWidth.addEventListener("change", () => textures.filter(node => node.classList.contains("texture-ready")).forEach(paintTexture));
+    } else {
+      textures.forEach(paintTexture);
+      artwork.forEach(revealArt);
     }
-    let tick;
-    function queueSun() {
-      if (tick !== undefined || motion.matches) return;
-      tick = requestAnimationFrame(() => { tick = undefined; moveSun(); });
-    }
-    addEventListener("scroll", queueSun, { passive: true });
-    addEventListener("resize", queueSun);
-    motion.addEventListener("change", queueSun);
-    queueSun();
     const enquiry = document.querySelector("#enquiry");
     if (enquiry && "IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
@@ -231,48 +247,13 @@
       }, { threshold: .12 }).observe(enquiry);
     }
 
-    if (home) { localHero(motion, connection); instagramReels(motion, connection); }
-    const sections = document.querySelectorAll("main > .section, main > .film-section");
-    for (const section of sections) {
-      if (section.hidden && section.id !== "film-section") continue;
-      const gopuram = section.id === "nearby-section" || section.id === "property-preview";
-      section.insertAdjacentHTML("afterbegin", '<div class="wave-divider' + (gopuram ? ' tower-divider' : '') +
-        '" aria-hidden="true">' + ornament(gopuram ? "gopuram" : "divider") + '</div>');
-    }
-    const reveals = document.querySelectorAll(".wave-divider, .story-copy, .editorial-copy, .section-heading, .nearby-card");
-    if (!CSS.supports("animation-timeline", "view()") && "IntersectionObserver" in window) {
-      document.documentElement.classList.add("reveal-fallback");
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("entered");
-          observer.unobserve(entry.target);
-        }
-      }, { threshold: .12 });
-      reveals.forEach(node => observer.observe(node));
-    }
-
-    const strip = document.querySelector("#room-tiles");
-    const controls = document.querySelector("#room-strip-controls");
-    if (strip?.children.length > 1) {
-      const [previous, next] = controls.querySelectorAll("button");
-      controls.hidden = false;
-      function syncButtons() {
-        previous.disabled = strip.scrollLeft <= 2;
-        next.disabled = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2;
+    if (home) {
+      localHero(motion, connection);
+      instagramReels(motion, connection);
+      if (["#reels-section", "#nearby-section"].includes(location.hash)) {
+        document.querySelector(location.hash)?.scrollIntoView();
       }
-      controls.addEventListener("click", event => {
-        const direction = Number(event.target.closest("[data-room-step]")?.dataset.roomStep);
-        if (!direction) return;
-        const card = strip.firstElementChild;
-        const gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
-        strip.scrollBy({left: direction * (card.offsetWidth + gap), behavior: motion.matches ? "instant" : "smooth"});
-      });
-      strip.addEventListener("scroll", syncButtons, {passive:true});
-      addEventListener("resize", syncButtons);
-      syncButtons();
     }
-
     if (!home || !/^[A-Za-z0-9_-]{11}$/.test(config.film?.id || "")) return;
     const film = config.film;
     const section = document.querySelector("#film-section");
@@ -292,10 +273,8 @@
       posterImage.src = posterFallback.variants[0].webp;
     }
     if (posterFallback) posterImage.alt = posterFallback.alt;
-    poster.insertAdjacentHTML("beforeend", ornament("frame", "frame-trim"));
     document.querySelector("#film-duration").textContent = film.duration;
     poster.setAttribute("aria-label", "Watch the Amani film (" + film.duration + ")");
-    poster.querySelector(".film-play").insertAdjacentHTML("afterbegin", ornament("sun"));
     section.hidden = false;
     document.querySelector('[data-film="dialog"]').disabled = false;
 

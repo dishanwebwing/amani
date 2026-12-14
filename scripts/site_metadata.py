@@ -60,9 +60,29 @@ def hero_markup(hero):
 def sync(root):
     config = json.loads((root / "site.config.json").read_text(encoding="utf-8"))
     manifest = json.loads((root / "assets" / "images.json").read_text(encoding="utf-8"))
+    decoration = json.loads((root / "assets" / "img" / "art-manifest.json").read_text(encoding="utf-8"))
+    art = {}
+    for entries in decoration["art"].values():
+        for entry in entries:
+            stem = re.sub(r"-\d+$", "", Path(entry["file"]).stem)
+            art.setdefault(stem, []).append(entry)
+
+    def add_art(match):
+        opening, name, sizes = match.groups()
+        variants = sorted(art[name], key=lambda entry: entry["width"])
+        small, large = variants[0], variants[-1]
+        srcset = ", ".join(f'{entry["file"]} {entry["width"]}w' for entry in variants)
+        candidates = f' data-srcset="{srcset}" sizes="{sizes}"' if len(variants) > 1 else ""
+        return (f'{opening}<img data-src="{small["file"]}"{candidates} alt="" aria-hidden="true" '
+                f'width="{large["width"]}" height="{large["height"]}" '
+                f'style="--art-ratio:{large["width"]}/{large["height"]}" loading="lazy" decoding="async"></span>')
+
+    def add_texture(match):
+        tag, name = match.groups()
+        variants = sorted(decoration["textures"][name], key=lambda entry: entry["width"])
+        return f'{tag} data-small="{variants[0]["file"]}" data-large="{variants[-1]["file"]}"'
     name = config["name"]
     locality = config["location"]["addressLocality"]
-    facts = config["facts"]
     base = config["url"].rstrip("/") + "/"
     common = {"name": name, "locality": locality, "region": config["location"]["addressRegion"]}
     logo = "assets/img/logo-full.png"
@@ -89,6 +109,10 @@ def sync(root):
     for file, (label, summary) in PAGES.items():
         path = root / file
         document = path.read_text(encoding="utf-8")
+        document = re.sub(r'(<span [^>]*data-art="([^"]+)" data-sizes="([^"]+)"[^>]*>)(?:<img [^>]*>)?</span>',
+                          add_art, document)
+        document = re.sub(r'(<span [^>]*data-texture="([^"]+)")(?: data-small="[^"]+" data-large="[^"]+")?',
+                          add_texture, document)
         title = html.escape(f"{label + ' | ' if label else ''}{name} — {locality}")
         description = html.escape(summary.format(**common))
         canonical = urljoin(base, "" if file == "index.html" else file)
@@ -125,23 +149,26 @@ def sync(root):
             document = document.replace('  <script src="assets/site.js" defer></script>\n',
                                         '  <script src="assets/site.js" defer></script>\n' + experience)
         if file == "index.html":
-            lead, _, rest = name.partition(" ")
+            words = config["heroHeadline"].split()
+            half = len(words) // 2
+            lead, rest = " ".join(words[:half]), " ".join(words[half:])
             heading = (f'<h1 id="hero-heading"><span class="hero-line"><span>{html.escape(lead)}</span></span> '
                        f'<span class="hero-line"><span>{html.escape(rest)}</span></span></h1>')
             document = re.sub(r'<h1 id="hero-heading">.*?</h1>', lambda _: heading, document, count=1)
-            location_text = html.escape(f'{facts["stay"]} in {locality}')
-            document = re.sub(r'<p class="hero-location" id="hero-location">[^<]*</p>',
-                              lambda _: f'<p class="hero-location" id="hero-location">{location_text}</p>', document, count=1)
-            tagline = config.get("tagline")
-            tagline_html = (f'<p id="tagline">{html.escape(tagline)}</p>' if tagline and tagline != "TODO"
-                            else '<p id="tagline" hidden></p>')
-            document = re.sub(r'<p id="tagline"(?: hidden)?>[^<]*</p>', lambda _: tagline_html, document, count=1)
+            tagline = config.get("tagline", "")
+            subline = f"{name}, {locality}."
+            if tagline and tagline != "TODO":
+                subline += " " + tagline.rstrip(".") + "."
+            document = re.sub(r'<p id="hero-subline">[^<]*</p>',
+                              lambda _: f'<p id="hero-subline">{html.escape(subline)}</p>', document, count=1)
+            document = re.sub(r'(<p class="kannada" id="hero-kannada" lang="kn">)[^<]*</p>',
+                              lambda match: match[1] + html.escape(config["kannadaName"]) + "</p>", document, count=1)
             markup, preload = hero_markup(hero) if hero else ('<div class="hero-photo" id="hero-photo" hidden></div>', "")
             poster_file = "assets/video/hero-poster.jpg"
             if config.get("heroVideo") and hero and (root / poster_file).is_file():
                 variants = [w for w in (640, 1200, 1920) if (root / f"assets/img/hero-poster-{w}.webp").is_file()]
                 srcset = ", ".join(f"assets/img/hero-poster-{w}.webp {w}w" for w in variants)
-                sizes = "(max-width: 700px) max(100vw, 125svh), 100vw"
+                sizes = "100vw"
                 source = (f'<source type="image/webp" srcset="{srcset}" sizes="{sizes}">' if variants else "")
                 markup = (
                     f'<div class="hero-photo" id="hero-photo" data-hero-file="{html.escape(hero["file"])}">'

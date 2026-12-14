@@ -42,33 +42,6 @@ function slug(label) {
   return "room-" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 }
 
-function ornament(name, className = "") {
-  const stretchy = ["paper", "tide", "frame"].includes(name);
-  return '<svg class="' + className + '" aria-hidden="true" focusable="false"' +
-    (stretchy ? '' : ' viewBox="0 0 ' + ({divider:"220 17", sunburst:"200 200", palm:"180 155"}[name] || "34 34") + '"') +
-    '><use href="assets/ornaments.svg#' + name + '"></use></svg>';
-}
-
-function decorate() {
-  for (const node of document.querySelectorAll("[data-ornament]")) node.innerHTML = ornament(node.dataset.ornament);
-  for (const node of document.querySelectorAll(".title-block, main > .section:not(.teal-band)")) {
-    node.insertAdjacentHTML("afterbegin", ornament("paper", "paper-grain"));
-  }
-  for (const node of document.querySelectorAll(".hero, .teal-band, .footer, .film-section")) {
-    node.insertAdjacentHTML("afterbegin", ornament("tide", "tide-art"));
-  }
-  for (const node of document.querySelectorAll(".title-block, #nearby-section, #home-gallery-section")) {
-    node.insertAdjacentHTML("afterbegin", ornament("sunburst", "sunburst-art"));
-  }
-  for (const node of document.querySelectorAll("#rooms-preview, #reels-section, .footer")) {
-    node.insertAdjacentHTML("afterbegin", ornament("palm", "palm-art"));
-  }
-  for (const node of document.querySelectorAll(".framed-photo")) {
-    node.insertAdjacentHTML("beforeend", ornament("shell", "frame-corner") +
-      ornament("gopuram", "frame-corner frame-corner-end") + ornament("frame", "frame-trim"));
-  }
-}
-
 function brand(footer = false) {
   if (footer) {
     return '<a class="footer-brand" href="index.html"><img src="assets/img/logo-full.png"' +
@@ -141,6 +114,12 @@ function contactLink(key, fallback) {
   return '<a href="' + esc(target) + '">' + esc(entry) + '</a>';
 }
 
+function directContact() {
+  const phone = contactLink("phone", "").replace("<a ", '<a class="btn" ').replace(">" + esc(config.phone) + "<", ">Call " + esc(config.phone) + "<");
+  const whatsapp = contactLink("whatsapp", "").replace("<a ", '<a class="btn" ').replace("Message on WhatsApp", "WhatsApp");
+  return phone + whatsapp;
+}
+
 function socials() {
   return (Array.isArray(config.socialLinks) ? config.socialLinks : [])
     .filter(({url, label}) => confirmed(label) && /^https:\/\//.test(url));
@@ -164,7 +143,7 @@ function socialButtons() {
 function shell() {
   const links = nav.map(([label, file]) => '<a href="' + file + '"' +
     (file === page ? ' aria-current="page"' : "") + '>' + label + '</a>')
-    .join('<span class="nav-ornament">' + ornament("sun") + '</span>');
+    .join("");
   const header = query("#site-header");
   header.innerHTML = '<div class="wrap header-inner">' + brand() +
     '<button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>' +
@@ -172,9 +151,6 @@ function shell() {
     '<a href="contact.html#enquiry" data-book hidden data-menu-book>Check Availability</a></nav>' +
     (confirmed(config.phone) ? '<div class="header-call">Call ' + contactLink("phone", "") + '</div>' : '') +
     availability() + '</div>';
-  header.insertAdjacentHTML("beforeend", '<svg class="header-tide" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">' +
-    '<path d="M0 12 Q25 4 50 12 T100 12 T150 12 T200 12 T250 12 T300 12" fill="none"/>' +
-    '<circle cx="0" cy="12" r="3.8"/></svg>');
   const menu = header.querySelector(".menu-toggle");
   const primary = query("#primary-nav");
   function setMenu(open) {
@@ -199,19 +175,23 @@ function shell() {
   matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false));
 
   const roomLinks = [...roomGroups.keys()].map(label => '<li><a href="rooms.html#' + slug(label) + '">' + esc(label) + '</a></li>').join("");
-  const address = value("address", "Add resort address");
-  const contacts = [contactLink("phone", "Add phone number"), contactLink("email", "Add email address"),
-    contactLink("whatsapp", "Add WhatsApp number")]
-    .filter(Boolean).map(link => '<li>' + link + '</li>').join("");
-  query("#site-footer").classList.add("teal-band");
-  query("#site-footer").innerHTML = '<div class="wrap"><div class="footer-ornament">' + ornament("gopuram") +
-    '</div><div class="footer-grid"><div>' + brand(true) +
-    (address ? '<p>' + address + '</p>' : '') + '</div>' +
-    '<div><h3>Explore</h3><ul>' + nav.map(([label, file]) => '<li><a href="'+file+'">'+label+'</a></li>').join("") + '</ul></div>' +
-    (roomLinks ? '<div><h3>Rooms</h3><ul>' + roomLinks + '</ul></div>' : "") +
-    '<div><h3>Contact</h3><ul>' + contacts + '</ul>' + socialButtons() + '</div></div>' +
-    '<div class="footer-tail"><button class="icon" type="button" data-privacy>Privacy</button>' +
-    '<a href="gallery.html#photo-credits">Photo credits</a></div></div>';
+  const details = [value("address", "Add address"), mapLink(), contactLink("email", "Add email")].filter(Boolean);
+  const quick = directContact();
+  const groupLinks = (title, items) => '<div><h3>' + title + '</h3><ul>' +
+    items.map(([label, href]) => '<li><a href="' + href + '">' + label + '</a></li>').join("") + '</ul></div>';
+  query("#site-footer").insertAdjacentHTML("beforeend",
+    '<div class="wrap footer-grid"><div class="footer-identity">' + brand(true) +
+    '<p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p><h2>' + esc(config.name) + '</h2>' +
+    (confirmed(config.tagline) ? '<p>' + esc(config.tagline) + '</p>' : "") +
+    '<p class="footer-motto">' + esc(config.heroHeadline) + '</p></div>' +
+    '<div class="footer-links">' + groupLinks("Stay", nav.slice(1, 4)) +
+    groupLinks("Visit", [["Contact", "contact.html"], ["Reels", "index.html#reels-section"], ["Nearby", "index.html#nearby-section"]]) +
+    (roomLinks ? '<div class="footer-room-links"><h3>Rooms</h3><ul>' + roomLinks + '</ul></div>' : "") + '</div>' +
+    '<div class="footer-contact"><h3>Get in touch</h3><div class="contact-actions">' + quick + '</div>' +
+    (details.length ? '<ul>' + details.map(detail => '<li>' + detail + '</li>').join("") + '</ul>' : "") +
+    socialButtons() + '</div></div>' +
+    '<div class="footer-bottom"><div class="wrap footer-tail"><p>&copy; ' + new Date().getFullYear() + ' ' + esc(config.name) +
+    '</p><button class="icon" type="button" data-privacy>Privacy</button></div></div>');
 
   const floating = query("#floating");
   floating.innerHTML = availability(confirmed(config.bestPriceOffer) ? config.bestPriceOffer : "Book now") +
@@ -232,17 +212,17 @@ function shell() {
 
 function groupDescription(label, list) {
   const lines = {
-    "Dormitory": "The photographs show curtained wooden bunks, ladders and an open floor between the beds.",
-    "Double Room": "Browse views of double beds with white linen, windows and room interiors.",
+    "Dormitory": "Curtained wooden bunks with ladders and an open floor between the beds.",
+    "Double Room": "Double beds with white linen and windows.",
   };
   return lines[label] || list[0].alt;
 }
 
 function feature(label, list) {
   const price = config.roomPrices?.[label];
-  return '<div class="feature" data-feature><button type="button" class="image-trigger framed-photo" data-main-photo data-photo="' +
+  return '<div class="feature" data-feature><button type="button" class="image-trigger" data-main-photo data-photo="' +
     photos.indexOf(list[0]) + '" aria-label="View photo. ' + esc(list[0].alt) + '">' + picture(list[0], featureSizes) +
-    '</button><div><div class="section-ornament">' + ornament("shell") + '</div><h2>' + esc(label) +
+    '</button><div><h2>' + esc(label) +
     '</h2><p>' + esc(groupDescription(label, list)) + '</p>' +
     '<div class="thumbs" aria-label="' + esc(label) + ' photos">' + list.map((photo, index) =>
       '<button type="button" data-thumb="' + photos.indexOf(photo) + '" aria-label="' + esc(photo.alt) +
@@ -308,91 +288,52 @@ function home() {
     frame.hidden = false;
     query("#hero-layout").classList.add("has-photo");
   }
-  const name = config.name.trim().split(/\s+/);
-  const firstLine = name.shift();
-  const heading = query("#hero-heading");
-  if (heading.textContent.trim() !== config.name) {
-    heading.innerHTML = '<span class="hero-line"><span>' + esc(firstLine) +
-      '</span></span> <span class="hero-line"><span>' + esc(name.join(" ")) + '</span></span>';
-  }
-  query("#hero-location").textContent = config.facts.stay + " in " + config.location.addressLocality;
-  if (confirmed(config.tagline)) {
-    query("#tagline").textContent = config.tagline;
-    query("#tagline").hidden = false;
-  }
   const exteriors = exteriorPhotos();
-  const storyPhoto = exteriors.find(photo => photo !== hero && /property|front/.test(photo.file))
-    || exteriors.find(photo => photo !== hero) || exteriors[0]
-    || photos.find(photo => photo.file.includes("/sitting-area-"));
+  const storyPhoto = exteriors.find(photo => photo.file.includes("exterior-front")) || exteriors[0];
   const story = confirmed(config.story) ? config.story :
-    config.facts.stay + " in " + config.location.addressLocality + ", with " +
-    config.facts.view + " and " + config.facts.rooms.toLowerCase() + ".";
-  if (story) {
-    query("#story-section").hidden = false;
-    query("#story-heading").textContent = confirmed(config.story) ? "Our Story" : "Inside Amani";
-    query("#story-confirmation").textContent = story;
-    if (storyPhoto) {
-      query("#story-layout").classList.add("has-photo");
-      query("#story-photo").innerHTML = picture(storyPhoto, editorialSizes);
-      query("#story-photo").hidden = false;
-    }
+    config.name + " is a beachfront stay in " + config.location.addressLocality + " with " +
+    config.facts.view + ". The house is " + config.facts.nearby + ".";
+  query("#story-section").hidden = false;
+  query("#story-confirmation").textContent = story;
+  if (storyPhoto) {
+    query("#story-photo").innerHTML = picture(storyPhoto, "(max-width: 700px) 90vw, (max-width: 1280px) 49vw, 600px");
+    query("#story-photo").hidden = false;
   }
+
   if (roomGroups.size) {
     query("#rooms-preview").hidden = false;
-    query("#room-tiles").setAttribute("tabindex", "0");
-    query("#room-tiles").setAttribute("role", "region");
-    query("#room-tiles").setAttribute("aria-label", "Room photos");
     query("#room-tiles").innerHTML = [...roomGroups].map(([label, list], index) => {
       const photo = list.find(item => item !== hero) || list[0];
       return '<article class="editorial-pair' + (index % 2 ? ' editorial-reverse' : '') +
-        '"><figure class="editorial-photo framed-photo">' + picture(photo, editorialSizes, { frame: true }) +
-        '</figure><div class="editorial-copy"><div class="section-ornament">' + ornament(index % 2 ? "wave" : "shell") +
-        '</div><h3>' + esc(label) + '</h3><p>' + esc(groupDescription(label, list)) +
+        '"><figure class="editorial-photo">' + picture(photo, editorialSizes, { frame: true }) +
+        '</figure><div class="editorial-copy"><h3>' + esc(label) + '</h3><p>' + esc(groupDescription(label, list)) +
         '</p><a href="rooms.html#' + slug(label) + '">View ' + esc(label.toLowerCase()) + '</a></div></article>';
     }).join("");
   }
-  if (confirmed(config.pullQuote)) {
-    query("#quote-section").hidden = false;
-    query("#pull-quote").textContent = config.pullQuote;
-    if (confirmed(config.pullQuoteAttribution)) {
-      query("#quote-attribution").textContent = config.pullQuoteAttribution;
-      query("#quote-attribution").hidden = false;
-    }
-  }
-  const property = exteriors.find(photo => /temple|front/.test(photo.file)) || exteriors[0]
-    || photos.find(photo => photo.section === "property");
-  if (property) {
+
+  if (exteriors.length) {
+    const order = ["aerial-beach", "front", "aerial-property", "temple", "aerial-night", "sign"];
+    const ordered = order.map(part => exteriors.find(photo => photo.file.includes(part))).filter(Boolean);
+    ordered.push(...exteriors.filter(photo => !ordered.includes(photo)));
     query("#property-preview").hidden = false;
-    query("#property-preview-photo").innerHTML = picture(property, editorialSizes, { frame: true });
-    query("#property-preview-caption").textContent = property.alt;
+    query("#property-preview-photo").innerHTML = ordered.map(photo =>
+      '<figure>' + picture(photo, "(max-width: 700px) 88vw, (max-width: 1280px) 46vw, 620px", {frame:true}) +
+      '<figcaption>' + esc(photo.alt) + '</figcaption></figure>').join("");
   }
-  if (photos.length) {
-    const picks = [...roomGroups.values()].map(list => list[0]);
-    picks.push(...photos.filter(photo => photo.section !== "rooms").slice(0, 3));
-    picks.push(...photos.filter(photo => !picks.includes(photo)));
-    query("#home-gallery").innerHTML = picks.slice(0, 6).map(imageButton).join("");
-    query("#home-gallery-section").hidden = false;
-  }
-  const locality = config.location.addressLocality;
-  const areaLink = '<a href="https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent(locality + ", " + config.location.addressRegion) + '">' + esc(locality) + ' on Google Maps</a>';
-  const directions = [value("address","Add resort address"), value("directions", "Add directions"), mapLink() || areaLink].filter(Boolean);
-  query("#find-us-section").hidden = !directions.length;
-  query("#find-us").innerHTML = directions.map(detail => '<p>' + detail + '</p>').join("");
-  const highlights = (config.atAGlance || []).filter(confirmed);
-  if (highlights.length) {
-    query("#at-a-glance").hidden = false;
-    query("#glance-items").innerHTML = highlights.map(item => '<li>' + esc(item) + '</li>').join("");
-  }
+  const directions = [value("address","Add resort address"), value("directions", "Add directions"), mapLink()].filter(Boolean);
+  const quick = directContact();
+  query("#find-us-section").hidden = !directions.length && !quick;
+  query("#find-us").innerHTML = '<div class="contact-actions">' + quick + '</div>' +
+    directions.map(detail => '<p>' + detail + '</p>').join("");
+
   if (config.nearby.length) {
     const maps = "https://www.google.com/maps/search/?api=1&query=";
     query("#nearby-section").hidden = false;
     query("#nearby-heading").textContent = "Nearby in " + config.location.addressLocality;
     query("#nearby-cards").innerHTML = config.nearby.map(place => {
       const photo = place.photo && exteriors.find(item => item.file.startsWith("assets/img/" + place.photo + "-"));
-      const visual = photo ? picture(photo, "(max-width: 560px) 44vw, (max-width: 850px) 46vw, 295px", { frame: true })
-        : ornament(place.motif === "gopuram" ? "gopuram" : "sunburst", "nearby-motif");
-      return '<article class="nearby-card"><div class="nearby-visual">' + visual + '</div><div class="nearby-copy"><h3>' +
+      const visual = photo ? picture(photo, "(max-width: 520px) 88vw, (max-width: 1280px) 46vw, 600px", { frame: true }) : "";
+      return '<article class="nearby-card' + (visual ? ' has-visual' : '') + '">' + visual + '<div class="nearby-copy"><h3>' +
         esc(place.name) + '</h3>' + (confirmed(place.distance) ? '<p>' + esc(place.distance) + '</p>' : '') +
         '<a href="' + maps + encodeURIComponent(place.mapQuery) + '">Google Maps<span class="sr-only"> for ' +
         esc(place.name) + '</span></a></div></article>';
@@ -616,7 +557,6 @@ async function init() {
   roomGroups = groups(photos.filter(photo => photo.section === "rooms"));
   shell();
   ({ "index.html":home, "rooms.html":rooms, "property.html":property, "gallery.html":gallery, "contact.html":contact })[page]?.();
-  decorate();
   dialogs();
   document.documentElement.dataset.ready = "true";
   document.dispatchEvent(new Event("amani-ready"));

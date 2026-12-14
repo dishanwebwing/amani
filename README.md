@@ -11,12 +11,13 @@ From the project folder, run `python -m http.server 8000`, then open [http://loc
 - Edit `site.config.json` for the confirmed URL, tagline, story, address, directions, map link, contacts, check-in and check-out times, social links and booking settings.
 - Set WhatsApp to an international number with the country code. The forms use WhatsApp first, with email as the fallback. A populated `bookingLink` sends availability buttons directly to the booking engine.
 - Optional room prices use an object whose keys match the room group names and whose values are strings. Set `bestPriceOffer` only after the resort confirms the wording.
-- Add an approved quotation under `pullQuote`, with optional `pullQuoteAttribution`. Leave the quotation blank to hide the band. Flag an approved exterior photo as a hero in the photo catalogue to replace the room photo.
+- Flag an approved exterior photo as a hero in the photo catalogue to change the fallback still when the local montage is disabled.
 - Change the public name in `site.config.json`. Run `python scripts/site_metadata.py` to refresh page metadata, Hotel JSON-LD, the homepage hero preload, robots.txt and the sitemap before deployment.
-- The owner must choose between “Amani Beach Resort” and “Amani Beach Home Stay”. Update the single `name` setting and refresh the static metadata after the decision.
+- The current name is "Amani Beach Home Stay", as written in the owner's hero copy. The owner must choose between that name and "Amani Beach Resort". Update the single `name` setting and refresh the static metadata after the decision.
 - The supplied local montage is enabled by `heroVideo`. Set it to `false` to stop background playback. The separate YouTube film loads after a visitor clicks.
 - The Facebook link currently points to a personal profile. Replace it with the official business Page when available. Reels and profile links are editable in `site.config.json`.
-- The Instagram bio lists AC, sea view, BBQ and scuba. The owner must confirm each item and clarify whether BBQ and scuba are on-site or arranged separately before expanding the copy. These items are listed under `atAGlance` in the configuration.
+- The Instagram bio lists AC, sea view, BBQ and scuba. The owner must confirm each item and clarify whether BBQ and scuba are on-site or arranged separately before publishing this information as amenities.
+- Decorative artwork and texture sizes are recorded in `assets/img/art-manifest.json`. Run `python scripts/site_metadata.py` after editing an artwork placement or changing its supplied variants.
 - The site uses the supplied owner logo. Request a vector or larger original for future use.
 - Edit static page copy in the HTML files. Colours and font stacks live in the `:root` block of `assets/site.css`.
 
