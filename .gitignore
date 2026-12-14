@@ -3,3 +3,9 @@ source-photos/
 *.HEIC
 *.heif
 *.zip
+__pycache__/
+assets/video/*
+!assets/video/hero-1080.webm
+!assets/video/hero-720.webm
+!assets/video/hero-720.mp4
+!assets/video/hero-poster.jpg

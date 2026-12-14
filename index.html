@@ -3,27 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amani Beach Resort</title>
-  <meta name="description" content="Explore the rooms and photo gallery at Amani Beach Resort and send an availability enquiry.">
+  <link data-hero-preload rel="preload" as="image" href="assets/video/hero-poster.jpg" fetchpriority="high">
+  <title>Amani Beach Resort · Murudeshwar</title>
+  <meta name="description" content="Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms, near the temple, Shiva statue and Rajagopuram.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Home | Amani Beach Resort">
-  <meta property="og:description" content="Explore the rooms and photo gallery at Amani Beach Resort and send an availability enquiry.">
+  <meta property="og:title" content="Amani Beach Resort · Murudeshwar">
+  <meta property="og:description" content="Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms, near the temple, Shiva statue and Rajagopuram.">
+  <meta property="og:image" content="https://amanibeachhomestay.vercel.app/assets/img/exterior-aerial-night-01-1920.webp">
   <meta name="theme-color" content="#0f4c5c">
   <link rel="stylesheet" href="assets/site.css">
-  <script id="hotel-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Amani Beach Resort"}</script>
+  <script id="hotel-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Amani Beach Resort","description":"Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms, near the temple, Shiva statue and Rajagopuram.","address":{"@type":"PostalAddress","addressLocality":"Murudeshwar","addressRegion":"Karnataka","addressCountry":"India"},"telephone":"+91 90361 78588","sameAs":["https://www.instagram.com/amani_home_stay_murdeshwar/","https://www.youtube.com/@AMANIBEACHHOMESTAY","https://www.facebook.com/aliahmed.sha"]}</script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/experience.js" defer></script>
 </head>
-<body data-page="index.html">
+<body data-page="index.html" data-title="">
   <a class="skip" href="#main">Skip to content</a>
   <header class="header" id="site-header"></header>
   <p class="wrap" id="load-error" role="alert" hidden>The site could not load. Please refresh and try again.</p>
   <main id="main" tabindex="-1">
-<section class="hero" id="hero-layout">
-  <div class="hero-photo" id="hero-photo" hidden></div>
+<section class="hero has-photo" id="hero-layout">
+  <video class="hero-media" id="hero-video" muted loop playsinline preload="none" poster="/assets/video/hero-poster.jpg" aria-hidden="true"></video>
+  <div class="hero-photo" id="hero-photo" data-hero-file="assets/img/exterior-aerial-beach-01-1920.webp"><picture style="--photo-ratio:1920 / 1080"><img src="assets/video/hero-poster.jpg" width="1920" height="1080" alt="Frame from the Amani aerial and beach film." fetchpriority="high" decoding="async"></picture></div>
   <div class="hero-copy">
-    <h1>Amani Beach Resort</h1>
-    <p id="tagline" hidden></p>
-    <a class="btn" data-book href="contact.html#enquiry">Check Availability</a>
+    <p class="hero-location" id="hero-location">Beachfront stay in Murudeshwar</p>
+    <h1 id="hero-heading"><span class="hero-line"><span>Amani</span></span> <span class="hero-line"><span>Beach Resort</span></span></h1>
+    <p id="tagline">Stay in Tranquility</p>
+    <div class="hero-actions">
+      <a class="btn" data-book href="contact.html#enquiry">Check Availability</a>
+      <button type="button" class="btn film-hero-button" data-film="dialog" disabled>Watch the film</button>
+    </div>
+  </div>
+  <a href="#story-section" class="scroll-cue"><span>Explore</span><span aria-hidden="true"></span></a>
+</section>
+<section class="film-section" id="film-section" aria-labelledby="film-heading" hidden>
+  <div class="wrap film-heading"><div class="section-ornament" data-ornament="wave" aria-hidden="true"></div><h2 id="film-heading">Amani from the air</h2></div>
+  <div class="film-stage">
+    <button type="button" class="film-poster" data-film="section" aria-label="Watch the Amani film">
+      <img id="film-poster" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="film-play" aria-hidden="true"><span></span></span>
+      <span class="film-duration" id="film-duration"></span>
+    </button>
+    <div class="film-inline" id="film-inline" hidden>
+      <div class="film-player" id="film-inline-player"></div>
+      <button type="button" class="btn" id="film-inline-close">Close film</button>
+    </div>
   </div>
 </section>
 <section class="section story" id="story-section" hidden><div class="wrap story-layout" id="story-layout">
@@ -35,7 +58,13 @@
   <figure class="story-photo framed-photo" id="story-photo" hidden></figure>
 </div></section>
 <section class="section soft" id="rooms-preview" hidden><div class="wrap">
-  <div class="section-heading"><div><div class="section-ornament" data-ornament="shell" aria-hidden="true"></div><h2>Explore the Rooms</h2></div><a href="rooms.html">All rooms</a></div>
+  <div class="section-heading">
+    <div><div class="section-ornament" data-ornament="shell" aria-hidden="true"></div><h2>Explore the Rooms</h2></div>
+    <div class="room-strip-actions"><a href="rooms.html">All rooms</a><div id="room-strip-controls" hidden>
+      <button type="button" aria-label="Previous room" aria-controls="room-tiles" data-room-step="-1">←</button>
+      <button type="button" aria-label="Next room" aria-controls="room-tiles" data-room-step="1">→</button>
+    </div></div>
+  </div>
   <div class="room-editorial" id="room-tiles"></div>
 </div></section>
 <section class="quote-band teal-band" id="quote-section" aria-label="Resort quote" hidden><div class="wrap narrow">
@@ -47,9 +76,25 @@
   <figure class="editorial-photo framed-photo" id="property-preview-photo"></figure>
   <div class="editorial-copy"><div class="section-ornament" data-ornament="sun" aria-hidden="true"></div><h2>The Property</h2><p id="property-preview-caption"></p><a href="property.html">Explore the property</a></div>
 </div></section>
+<section class="section soft reels-section" id="reels-section" aria-labelledby="reels-heading" hidden><div class="wrap">
+  <div class="section-heading">
+    <div><div class="section-ornament" data-ornament="wave" aria-hidden="true"></div><h2 id="reels-heading">Life at Amani</h2><p>Recent reels from our Instagram.</p></div>
+    <div class="reel-arrows" aria-label="Reel navigation">
+      <button type="button" aria-label="Previous reel" aria-controls="reel-strip" data-reel-step="-1">←</button>
+      <button type="button" aria-label="Next reel" aria-controls="reel-strip" data-reel-step="1">→</button>
+    </div>
+  </div>
+  <div id="reel-strip" class="reel-strip" role="region" aria-label="Instagram reels" tabindex="0"></div>
+  <div id="reel-dots" class="reel-dots" aria-label="Go to reel"></div>
+  <div id="reels-follow" class="reels-follow"></div>
+</div></section>
 <section class="section" id="home-gallery-section" hidden><div class="wrap">
   <div class="section-heading"><div><div class="section-ornament" data-ornament="wave" aria-hidden="true"></div><h2>Gallery</h2></div><a href="gallery.html">View all photos</a></div>
   <div class="photo-grid" id="home-gallery" data-photo-set></div>
+</div></section>
+<section class="section nearby soft" id="nearby-section" aria-labelledby="nearby-heading" hidden><div class="wrap">
+  <div class="section-heading"><div><div class="section-ornament" data-ornament="sun" aria-hidden="true"></div><h2 id="nearby-heading">Nearby in Murudeshwar</h2></div></div>
+  <div class="nearby-grid" id="nearby-cards"></div>
 </div></section>
 <section class="section" id="find-us-section" hidden><div class="wrap split">
   <div><h2>Find us</h2><a href="contact.html">Contact Us</a></div>
@@ -73,6 +118,12 @@
   <dialog id="privacy" aria-labelledby="privacy-title">
     <div class="dialog-head"><h2 id="privacy-title">Privacy</h2><button class="icon" data-close type="button" aria-label="Close privacy details" autofocus>×</button></div>
     <p id="privacy-copy"></p>
+  </dialog>
+  <dialog id="film-dialog" class="film-dialog" aria-labelledby="film-dialog-title">
+    <span class="sr-only" tabindex="0" data-film-boundary="start"></span>
+    <div class="dialog-head"><h2 id="film-dialog-title">Amani from the air</h2><button class="icon" data-close type="button" aria-label="Close film" autofocus>×</button></div>
+    <div class="film-player" id="film-dialog-player"></div>
+    <span class="sr-only" tabindex="0" data-film-boundary="end"></span>
   </dialog>
 </body>
 </html>

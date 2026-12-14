@@ -79,17 +79,24 @@ function picture(photo, sizes = imageSizes, { eager = false, frame = false } = {
 }
 
 function imageButton(photo) {
-  return '<button type="button" data-photo="' + photos.indexOf(photo) + '" aria-label="View photo. ' + esc(photo.alt) + '">' + picture(photo, imageSizes, { frame: true }) + '</button>';
+  return '<button type="button" data-photo="' + photos.indexOf(photo) + '" aria-label="View photo. ' + esc(photo.alt) + '">' +
+    picture(photo, imageSizes, { frame: true }) + '<span class="photo-caption" aria-hidden="true">' + esc(photo.alt) + '</span></button>';
 }
 
 function placeholder(label) {
   return config.showTodos === true ? '<span class="todo">' + esc(label) + '</span>' : "";
 }
 
+function exteriorPhotos() {
+  return photos.filter(photo => photo.section === "property" && photo.group.toLowerCase() === "exterior");
+}
+
 function heroPhoto() {
-  const exteriorCandidates = photos.filter(photo => photo.section === "property" && photo.hero_candidate);
-  return exteriorCandidates.find(photo => photo.width >= photo.height)
-    || exteriorCandidates[0]
+  const exteriors = exteriorPhotos();
+  return exteriors.find(photo => photo.hero_candidate && photo.width >= photo.height)
+    || exteriors.find(photo => photo.hero_candidate)
+    || exteriors.find(photo => photo.width >= photo.height)
+    || exteriors[0]
     || photos.find(photo => photo.section === "rooms" && photo.hero_candidate)
     || roomGroups.get("Double Room")?.[0]
     || photos.find(photo => photo.section === "rooms");
@@ -116,6 +123,26 @@ function contactLink(key, fallback) {
   return '<a href="' + esc(target) + '">' + esc(entry) + '</a>';
 }
 
+function socials() {
+  return (Array.isArray(config.socialLinks) ? config.socialLinks : [])
+    .filter(({url, label}) => confirmed(label) && /^https:\/\//.test(url));
+}
+
+function socialButtons() {
+  const icons = {
+    Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+    YouTube: '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+    Facebook: '<path d="M14.5 21v-8h3l.5-3h-3.5V8.2c0-1 .3-1.7 1.7-1.7H18V3.8c-.7-.1-1.6-.3-2.7-.3-2.8 0-4.7 1.7-4.7 4.8V10H8v3h2.6v8"/>',
+  };
+  const links = socials().map(({label,url}) => {
+    const icon = icons[label];
+    return '<a class="social-button" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" aria-label="' +
+      esc(label) + '">' + (icon ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' +
+      icon + '</svg>' : esc(label)) + '</a>';
+  }).join("");
+  return links ? '<div class="social-buttons" aria-label="Social links">' + links + '</div>' : "";
+}
+
 function shell() {
   const links = nav.map(([label, file]) => '<a href="' + file + '"' +
     (file === page ? ' aria-current="page"' : "") + '>' + label + '</a>')
@@ -124,7 +151,12 @@ function shell() {
   header.innerHTML = '<div class="wrap header-inner">' + brand() +
     '<button class="btn menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>' +
     '<nav class="nav" id="primary-nav" aria-label="Main navigation">' + links +
-    '<a href="contact.html#enquiry" data-book hidden data-menu-book>Check Availability</a></nav>' + availability() + '</div>';
+    '<a href="contact.html#enquiry" data-book hidden data-menu-book>Check Availability</a></nav>' +
+    (confirmed(config.phone) ? '<div class="header-call">Call ' + contactLink("phone", "") + '</div>' : '') +
+    availability() + '</div>';
+  header.insertAdjacentHTML("beforeend", '<svg class="header-tide" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0 12 Q25 4 50 12 T100 12 T150 12 T200 12 T250 12 T300 12" fill="none"/>' +
+    '<circle cx="0" cy="12" r="3.8"/></svg>');
   const menu = header.querySelector(".menu-toggle");
   const primary = query("#primary-nav");
   function setMenu(open) {
@@ -149,19 +181,17 @@ function shell() {
   matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false));
 
   const roomLinks = [...roomGroups.keys()].map(label => '<li><a href="rooms.html#' + slug(label) + '">' + esc(label) + '</a></li>').join("");
-  const social = Array.isArray(config.socialLinks)
-    ? config.socialLinks.map(({label, url}) => '<li><a href="' + esc(url) + '">' + esc(label) + '</a></li>').join("") : "";
   const address = value("address", "Add resort address");
   const contacts = [contactLink("phone", "Add phone number"), contactLink("email", "Add email address"),
     contactLink("whatsapp", "Add WhatsApp number")]
-    .filter(Boolean).map(link => '<li>' + link + '</li>').join("") + social;
+    .filter(Boolean).map(link => '<li>' + link + '</li>').join("");
   query("#site-footer").classList.add("teal-band");
   query("#site-footer").innerHTML = '<div class="wrap"><div class="footer-ornament">' + ornament("shell") +
     '</div><div class="footer-grid"><div>' + brand() +
     (address ? '<p>' + address + '</p>' : '') + '</div>' +
     '<div><h3>Explore</h3><ul>' + nav.map(([label, file]) => '<li><a href="'+file+'">'+label+'</a></li>').join("") + '</ul></div>' +
     (roomLinks ? '<div><h3>Rooms</h3><ul>' + roomLinks + '</ul></div>' : "") +
-    (contacts ? '<div><h3>Contact</h3><ul>' + contacts + '</ul></div>' : '') + '</div>' +
+    '<div><h3>Contact</h3><ul>' + contacts + '</ul>' + socialButtons() + '</div></div>' +
     '<div class="footer-tail"><button class="icon" type="button" data-privacy>Privacy</button>' +
     '<a href="gallery.html#photo-credits">Photo credits</a></div></div>';
 
@@ -172,6 +202,14 @@ function shell() {
     floating.hidden = true;
     header.querySelector("a").focus();
   });
+  const mobileCall = confirmed(config.phone) && /\d/.test(config.phone)
+    ? '<a href="tel:' + esc(config.phone.replace(/[^+\d]/g, "")) + '">Call</a>' : "";
+  const mobileWhatsApp = contactLink("whatsapp", "").replace("Message on WhatsApp", "WhatsApp");
+  const mobile = document.createElement("nav");
+  mobile.className = "mobile-booking";
+  mobile.setAttribute("aria-label", "Booking and contact");
+  mobile.innerHTML = mobileCall + (confirmed(config.whatsapp) && /\d/.test(config.whatsapp) ? mobileWhatsApp : "") + availability();
+  floating.after(mobile);
 }
 
 function groupDescription(label, list) {
@@ -205,14 +243,25 @@ function rooms() {
     slug(label) + '" aria-labelledby="tab-' + index + '"' + (index ? " hidden" : "") + '>' + feature(label, list) + '</div>').join("");
 
   const tabs = [...query("#room-tabs").querySelectorAll("button")];
-  function activate(index, focus) {
-    tabs.forEach((tab, position) => {
-      const selected = position === index;
-      tab.tabIndex = selected ? 0 : -1;
-      tab.setAttribute("aria-selected", selected);
-      document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
-    });
-    if (focus) tabs[index].focus();
+  let roomTransition;
+  function activate(index, focus, animate = true) {
+    const update = () => {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.tabIndex = selected ? 0 : -1;
+        tab.setAttribute("aria-selected", selected);
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+      });
+      if (focus) tabs[index].focus();
+    };
+    if (!animate || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      update();
+      return;
+    }
+    roomTransition?.skipTransition();
+    const transition = document.startViewTransition(update);
+    roomTransition = transition;
+    transition.finished.finally(() => { if (roomTransition === transition) roomTransition = undefined; });
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => activate(index, false));
@@ -226,7 +275,7 @@ function rooms() {
   function openLinkedRoom() {
     const index = entries.findIndex(([label]) => "#" + slug(label) === location.hash);
     if (index < 0) return;
-    activate(index, false);
+    activate(index, false, false);
     query("#room-sections").scrollIntoView();
   }
   openLinkedRoom();
@@ -236,16 +285,30 @@ function rooms() {
 function home() {
   const hero = heroPhoto();
   if (hero) {
-    query("#hero-photo").innerHTML = picture(hero, "100vw", { eager: true });
-    query("#hero-photo").hidden = false;
+    const frame = query("#hero-photo");
+    if (frame.dataset.heroFile !== hero.file) frame.innerHTML = picture(hero, "100vw", { eager: true });
+    frame.hidden = false;
     query("#hero-layout").classList.add("has-photo");
   }
+  const name = config.name.trim().split(/\s+/);
+  const firstLine = name.shift();
+  const heading = query("#hero-heading");
+  if (heading.textContent.trim() !== config.name) {
+    heading.innerHTML = '<span class="hero-line"><span>' + esc(firstLine) +
+      '</span></span> <span class="hero-line"><span>' + esc(name.join(" ")) + '</span></span>';
+  }
+  query("#hero-location").textContent = config.facts.stay + " in " + config.location.addressLocality;
   if (confirmed(config.tagline)) {
     query("#tagline").textContent = config.tagline;
     query("#tagline").hidden = false;
   }
-  const storyPhoto = photos.find(photo => photo.file.includes("/sitting-area-"));
-  const story = confirmed(config.story) ? config.story : storyPhoto?.alt;
+  const exteriors = exteriorPhotos();
+  const storyPhoto = exteriors.find(photo => photo !== hero && /property|front/.test(photo.file))
+    || exteriors.find(photo => photo !== hero) || exteriors[0]
+    || photos.find(photo => photo.file.includes("/sitting-area-"));
+  const story = confirmed(config.story) ? config.story :
+    config.facts.stay + " in " + config.location.addressLocality + ", with " +
+    config.facts.view + " and " + config.facts.rooms.toLowerCase() + ".";
   if (story) {
     query("#story-section").hidden = false;
     query("#story-heading").textContent = confirmed(config.story) ? "Our Story" : "Inside Amani";
@@ -258,6 +321,9 @@ function home() {
   }
   if (roomGroups.size) {
     query("#rooms-preview").hidden = false;
+    query("#room-tiles").setAttribute("tabindex", "0");
+    query("#room-tiles").setAttribute("role", "region");
+    query("#room-tiles").setAttribute("aria-label", "Room photos");
     query("#room-tiles").innerHTML = [...roomGroups].map(([label, list], index) => {
       const photo = list.find(item => item !== hero) || list[0];
       return '<article class="editorial-pair' + (index % 2 ? ' editorial-reverse' : '') +
@@ -275,7 +341,8 @@ function home() {
       query("#quote-attribution").hidden = false;
     }
   }
-  const property = photos.find(photo => photo.section === "property");
+  const property = exteriors.find(photo => /temple|front/.test(photo.file)) || exteriors[0]
+    || photos.find(photo => photo.section === "property");
   if (property) {
     query("#property-preview").hidden = false;
     query("#property-preview-photo").innerHTML = picture(property, editorialSizes, { frame: true });
@@ -288,14 +355,27 @@ function home() {
     query("#home-gallery").innerHTML = picks.slice(0, 6).map(imageButton).join("");
     query("#home-gallery-section").hidden = false;
   }
-  const directions = [value("address","Add resort address"), value("directions", "Add directions"), mapLink()].filter(Boolean);
+  const locality = config.location.addressLocality;
+  const areaLink = '<a href="https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(locality + ", " + config.location.addressRegion) + '">' + esc(locality) + ' on Google Maps</a>';
+  const directions = [value("address","Add resort address"), value("directions", "Add directions"), mapLink() || areaLink].filter(Boolean);
   query("#find-us-section").hidden = !directions.length;
   query("#find-us").innerHTML = directions.map(detail => '<p>' + detail + '</p>').join("");
+  if (config.nearby.length) {
+    const maps = "https://www.google.com/maps/search/?api=1&query=";
+    query("#nearby-section").hidden = false;
+    query("#nearby-heading").textContent = "Nearby in " + config.location.addressLocality;
+    query("#nearby-cards").innerHTML = config.nearby.map(place =>
+      '<article class="nearby-card"><div class="section-ornament">' + ornament("sun") + '</div><h3>' +
+      esc(place.name) + '</h3>' + (confirmed(place.distance) ? '<p>' + esc(place.distance) + '</p>' : '') +
+      '<a href="' + maps + encodeURIComponent(place.mapQuery) + '">Google Maps<span class="sr-only"> for ' +
+      esc(place.name) + '</span></a></article>').join("");
+  }
 }
 
 function photoGroups(list) {
   return [...groups(list)].map(([group, members]) => '<section class="gallery-group" data-group="' + esc(group) +
-    '"><h2>' + esc(group) + '</h2><div class="photo-grid" data-photo-set>' +
+    '"><h2>' + esc(group === "exterior" ? "Exterior" : group) + '</h2><div class="photo-grid masonry" data-photo-set>' +
     members.map(imageButton).join("") + '</div></section>').join("");
 }
 
@@ -306,7 +386,7 @@ function gallery() {
   const names = ["All", ...groups(photos).keys()];
   const filters = query("#gallery-filters");
   filters.innerHTML = names.map((label, index) => '<button type="button" aria-pressed="' + (index === 0) +
-    '" data-filter="' + esc(label) + '">' + esc(label) + '</button>').join("");
+    '" data-filter="' + esc(label) + '">' + esc(label === "exterior" ? "Exterior" : label) + '</button>').join("");
   filters.addEventListener("click", event => {
     const button = event.target.closest("[data-filter]");
     if (!button) return;
@@ -319,7 +399,8 @@ function gallery() {
 }
 
 function property() {
-  const list = photos.filter(photo => photo.section === "property");
+  const exterior = exteriorPhotos();
+  const list = [...exterior, ...photos.filter(photo => photo.section === "property" && !exterior.includes(photo))];
   if (!list.length) return;
   query("#property-gallery").hidden = false;
   query("#property-content").innerHTML = photoGroups(list);
@@ -357,6 +438,7 @@ function contact() {
   ].filter(([, detail]) => detail);
   query("#contact-details").hidden = !facts.length;
   query("#contact-facts").innerHTML = facts.map(([label, detail]) => '<dt>' + label + '</dt><dd>' + detail + '</dd>').join("");
+  query("#contact-facts").insertAdjacentHTML("afterend", socialButtons());
   query("#contact-form").innerHTML = form("contact");
   query("#faq-times").parentElement.hidden = !checkIn && !checkOut;
   query("#faq-times").innerHTML = [checkIn && 'Check-in: ' + checkIn, checkOut && 'Check-out: ' + checkOut].filter(Boolean).join(' · ');
@@ -370,9 +452,13 @@ function showDialog(dialog, trigger) {
 
 function dialogs() {
   const booking = query("#booking");
+  if (confirmed(config.phone)) {
+    booking.querySelector("[data-form]").insertAdjacentHTML("beforebegin",
+      '<p class="booking-direct">Call ' + contactLink("phone", "") + ' · ' + contactLink("whatsapp", "") + '</p>');
+  }
   booking.querySelector("[data-form]").innerHTML = form("booking");
   const privacyContact = value("privacyContact", "Add a privacy contact");
-  query("#privacy-copy").innerHTML = "The enquiry form opens your WhatsApp or email app with the details you enter. The website does not store the enquiry." +
+  query("#privacy-copy").innerHTML = "The enquiry form opens your WhatsApp or email app with the details you enter. The website does not store the enquiry. The reels and film load content from Instagram and YouTube, which may set their own cookies when played." +
     (privacyContact ? " Privacy contact: " + privacyContact : "");
   document.querySelectorAll("dialog").forEach(dialog => {
     dialog.addEventListener("close", () => {
@@ -445,6 +531,21 @@ function dialogs() {
       stepPhoto(event.key === "ArrowLeft" ? -1 : 1);
     }
   });
+  const swipeArea = lightbox.querySelector("[data-light-image]");
+  let swipeStart;
+  swipeArea.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch" || !event.isPrimary) return;
+    swipeStart = {x: event.clientX, y: event.clientY};
+    swipeArea.setPointerCapture(event.pointerId);
+  });
+  swipeArea.addEventListener("pointercancel", () => { swipeStart = undefined; });
+  swipeArea.addEventListener("pointerup", event => {
+    if (!swipeStart) return;
+    const x = event.clientX - swipeStart.x;
+    const y = event.clientY - swipeStart.y;
+    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.25) stepPhoto(x < 0 ? 1 : -1);
+    swipeStart = undefined;
+  });
 }
 
 function openLightbox(trigger) {
@@ -474,16 +575,26 @@ function stepPhoto(delta) {
 }
 
 function metadata() {
-  const data = {"@context":"https://schema.org","@type":"Hotel",name:config.name};
-  for (const [key, schema] of [["address","address"],["phone","telephone"],["email","email"],["checkIn","checkinTime"],["checkOut","checkoutTime"],["url","url"]]) {
-    if (confirmed(config[key])) data[schema] = config[key];
-  }
-  const hero = heroPhoto();
-  if (hero && confirmed(config.url)) {
-    data.image = new URL(hero.file, config.url).href;
-    const meta = document.createElement("meta");
+  const locality = config.location.addressLocality;
+  const label = document.body.dataset.title || "";
+  const title = (label ? label + " | " : "") + config.name + " · " + locality;
+  const description = config.name + " is a " + config.facts.stay.toLowerCase() + " in " + locality +
+    ", " + config.location.addressRegion + ", with " + config.facts.view + " and " +
+    config.facts.rooms.toLowerCase() + ", near the temple, Shiva statue and Rajagopuram.";
+  document.title = title;
+  query('meta[name="description"]').content = description;
+  query('meta[property="og:title"]').content = title;
+  query('meta[property="og:description"]').content = description;
+  const data = {"@context":"https://schema.org","@type":"Hotel",name:config.name,
+    address:{"@type":"PostalAddress",...config.location}, description};
+  if (confirmed(config.phone)) data.telephone = config.phone;
+  const profiles = socials().map(profile => profile.url);
+  if (profiles.length) data.sameAs = profiles;
+  const socialPhoto = exteriorPhotos().find(photo => /aerial-(night|property)/.test(photo.file)) || heroPhoto();
+  if (socialPhoto && confirmed(config.url)) {
+    const meta = query('meta[property="og:image"]') || document.createElement("meta");
     meta.setAttribute("property","og:image");
-    meta.content = data.image;
+    meta.content = new URL(socialPhoto.file, config.url).href;
     document.head.append(meta);
   }
   query("#hotel-schema").textContent = JSON.stringify(data);
@@ -498,9 +609,11 @@ async function init() {
   dialogs();
   metadata();
   document.documentElement.dataset.ready = "true";
+  document.dispatchEvent(new Event("amani-ready"));
 }
 
 init().catch(error => {
   console.error(error);
   query("#load-error").hidden = false;
+  document.documentElement.dataset.ready = "error";
 });

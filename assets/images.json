@@ -433,5 +433,179 @@
         "height": 1500
       }
     ]
+  },
+  {
+    "file": "assets/img/exterior-aerial-beach-01-1920.webp",
+    "alt": "Aerial view of white surf crossing a broad stretch of sand in Murudeshwar.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1080,
+    "hero_candidate": true,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-aerial-beach-01-640.webp",
+        "jpeg": "assets/img/exterior-aerial-beach-01-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/exterior-aerial-beach-01-1200.webp",
+        "jpeg": "assets/img/exterior-aerial-beach-01-1200.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "webp": "assets/img/exterior-aerial-beach-01-1920.webp",
+        "jpeg": "assets/img/exterior-aerial-beach-01-1920.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "file": "assets/img/exterior-aerial-night-01-1920.webp",
+    "alt": "Amani lit up at night, seen from above the road.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1080,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-aerial-night-01-640.webp",
+        "jpeg": "assets/img/exterior-aerial-night-01-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/exterior-aerial-night-01-1200.webp",
+        "jpeg": "assets/img/exterior-aerial-night-01-1200.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "webp": "assets/img/exterior-aerial-night-01-1920.webp",
+        "jpeg": "assets/img/exterior-aerial-night-01-1920.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "file": "assets/img/exterior-aerial-property-01-1920.webp",
+    "alt": "Amani and the palm-lined grounds around it, seen from above.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1080,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-aerial-property-01-640.webp",
+        "jpeg": "assets/img/exterior-aerial-property-01-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/exterior-aerial-property-01-1200.webp",
+        "jpeg": "assets/img/exterior-aerial-property-01-1200.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "webp": "assets/img/exterior-aerial-property-01-1920.webp",
+        "jpeg": "assets/img/exterior-aerial-property-01-1920.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "file": "assets/img/exterior-front-01-1920.webp",
+    "alt": "Amani’s building and paved courtyard framed by coconut palms.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1080,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-front-01-640.webp",
+        "jpeg": "assets/img/exterior-front-01-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/exterior-front-01-1200.webp",
+        "jpeg": "assets/img/exterior-front-01-1200.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "webp": "assets/img/exterior-front-01-1920.webp",
+        "jpeg": "assets/img/exterior-front-01-1920.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "file": "assets/img/exterior-sign-01-1920.webp",
+    "alt": "The Amani Beach Home Stay sign reads Stay in Tranquility.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1080,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-sign-01-640.webp",
+        "jpeg": "assets/img/exterior-sign-01-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/exterior-sign-01-1200.webp",
+        "jpeg": "assets/img/exterior-sign-01-1200.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "webp": "assets/img/exterior-sign-01-1920.webp",
+        "jpeg": "assets/img/exterior-sign-01-1920.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  },
+  {
+    "file": "assets/img/exterior-temple-01-1920.webp",
+    "alt": "The Shiva statue rising behind an ornate temple roof beside the Arabian Sea.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1080,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-temple-01-640.webp",
+        "jpeg": "assets/img/exterior-temple-01-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/exterior-temple-01-1200.webp",
+        "jpeg": "assets/img/exterior-temple-01-1200.jpg",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "webp": "assets/img/exterior-temple-01-1920.webp",
+        "jpeg": "assets/img/exterior-temple-01-1920.jpg",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
   }
 ]

@@ -104,5 +104,54 @@
     "section": "gallery",
     "group": "More photos",
     "alt": "Two sofas and a small table furnish an indoor sitting area."
+  },
+  {
+    "source": "video-frames/exterior-aerial-beach-01.jpg",
+    "slug": "exterior-aerial-beach-01",
+    "section": "property",
+    "group": "exterior",
+    "alt": "Aerial view of white surf crossing a broad stretch of sand in Murudeshwar.",
+    "hero_candidate": true
+  },
+  {
+    "source": "video-frames/exterior-aerial-night-01.jpg",
+    "slug": "exterior-aerial-night-01",
+    "section": "property",
+    "group": "exterior",
+    "alt": "Amani lit up at night, seen from above the road.",
+    "hero_candidate": false
+  },
+  {
+    "source": "video-frames/exterior-aerial-property-01.jpg",
+    "slug": "exterior-aerial-property-01",
+    "section": "property",
+    "group": "exterior",
+    "alt": "Amani and the palm-lined grounds around it, seen from above.",
+    "hero_candidate": false
+  },
+  {
+    "source": "video-frames/exterior-front-01.jpg",
+    "slug": "exterior-front-01",
+    "section": "property",
+    "group": "exterior",
+    "alt": "Amani’s building and paved courtyard framed by coconut palms.",
+    "hero_candidate": false
+  },
+  {
+    "source": "video-frames/exterior-sign-01.jpg",
+    "slug": "exterior-sign-01",
+    "section": "property",
+    "group": "exterior",
+    "alt": "The Amani Beach Home Stay sign reads Stay in Tranquility.",
+    "hero_candidate": false,
+    "redact": [[0.310, 0.650, 0.447, 0.710]]
+  },
+  {
+    "source": "video-frames/exterior-temple-01.jpg",
+    "slug": "exterior-temple-01",
+    "section": "property",
+    "group": "exterior",
+    "alt": "The Shiva statue rising behind an ornate temple roof beside the Arabian Sea.",
+    "hero_candidate": false
   }
 ]
