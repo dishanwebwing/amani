@@ -221,7 +221,7 @@ function shell() {
 function groupDescription(label, list) {
   const lines = {
     "Dormitory": "Curtained wooden bunks with ladders and an open floor between the beds.",
-    "Double Room": "Double beds with white linen and windows.",
+    "Double Room": "A double bed with white linen and windows.",
   };
   return lines[label] || list[0].alt;
 }
@@ -330,7 +330,7 @@ function home() {
       '<figure data-reveal="curtain">' + picture(photo, "(max-width: 700px) 45vw, 50vw", {frame:true}) +
       '<figcaption>' + esc(photo.alt) + '</figcaption></figure>').join("");
   }
-  const directions = [value("address","Add resort address"), value("directions", "Add directions"), mapLink()].filter(Boolean);
+  const directions = [value("address","Add address"), value("directions", "Add directions"), mapLink()].filter(Boolean);
   const quick = directContact();
   query("#find-us-section").hidden = !directions.length && !quick;
   query("#find-us").innerHTML = '<div>' + directions.map(detail => '<p>' + detail + '</p>').join("") +
@@ -410,7 +410,7 @@ function contact() {
   const checkIn = value("checkIn","Add check-in time");
   const checkOut = value("checkOut","Add check-out time");
   const facts = [
-    ["Address", value("address","Add resort address")],
+    ["Address", value("address","Add address")],
     ["Phone", contactLink("phone","Add phone number")],
     ["WhatsApp", contactLink("whatsapp", "Add WhatsApp number")],
     ["Email", contactLink("email","Add email address")],
@@ -421,13 +421,19 @@ function contact() {
   query("#contact-facts").insertAdjacentHTML("afterend", socialButtons());
   query("#contact-form").innerHTML = form("contact");
   const locality = config.location.addressLocality;
+  const phone = contactLink("phone", "");
+  const whatsapp = contactLink("whatsapp", "").replace(">Message on WhatsApp<", ">WhatsApp<");
+  const enquiryOptions = [phone && "Call " + phone,
+    whatsapp && (phone ? "message" : "Message") + " us on " + whatsapp].filter(Boolean);
+  const enquiryAnswer = enquiryOptions.length
+    ? enquiryOptions.join(" or ") + " with your dates and guest count."
+    : "Send your dates and guest count using the stay enquiry form.";
   const faq = [
     ["Where is " + config.name + "?", "It is a beachfront stay in " + locality + ", " + config.location.addressRegion + ", near the temple, Shiva statue and Rajagopuram."],
-    ["How do I enquire about a stay?", [contactLink("phone", ""), contactLink("whatsapp", "")].filter(Boolean).join(" or ") + " to share your dates and guest count."],
+    ["How do I enquire about a stay?", enquiryAnswer],
     ["What sea does the property overlook?", "The property has views of the Arabian Sea."],
     ["Which rooms are shown in the photos?", "The <a href=\"rooms.html\">Rooms page</a> shows the " + esc([...roomGroups.keys()].join(" and ")) + "."],
   ];
-  if (!confirmed(config.phone) && !confirmed(config.whatsapp)) faq[1][1] = "Send your dates and guest count using the stay enquiry form.";
   query("#faq-items").innerHTML = faq.map(([question, answer]) =>
     "<details><summary>" + esc(question) + "</summary><p>" + answer + "</p></details>").join("");
   query("#faq-times").parentElement.hidden = !checkIn && !checkOut;
@@ -448,7 +454,9 @@ function dialogs() {
   }
   booking.querySelector("[data-form]").innerHTML = form("booking");
   const privacyContact = value("privacyContact", "Add a privacy contact");
-  query("#privacy-copy").innerHTML = "The enquiry form opens your WhatsApp or email app with the details you enter. The website does not store the enquiry. Instagram reels load as you approach them or choose to play them. YouTube loads when you play the film. These services may set their own cookies." +
+  query("#privacy-copy").innerHTML = (confirmed(config.email)
+    ? "The enquiry form opens your WhatsApp or email app with the details you enter."
+    : "The enquiry form opens WhatsApp with the details you enter.") + " The website does not store the enquiry. Instagram reels load as you approach them or choose to play them. YouTube loads when you play the film. These services may set their own cookies." +
     (privacyContact ? " Privacy contact: " + privacyContact : "");
   document.querySelectorAll("dialog").forEach(dialog => {
     dialog.addEventListener("close", () => {

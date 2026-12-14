@@ -121,22 +121,9 @@
   }
 
   const reviews = document.querySelector(".review-strip");
-  if (reviews) observe(reviews, async (entry, observer) => {
+  if (reviews) observe(reviews, (entry, observer) => {
     if (!entry.isIntersecting) return;
     observer?.disconnect();
-    try {
-      const response = await fetch("assets/reviews.json");
-      if (!response.ok) return;
-      const {reviews: selection} = await response.json();
-      const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.7 5.6 6.2.9-4.5 4.4 1 6.2-5.4-2.9-5.4 2.9 1-6.2L1 7.5l6.3-.9Z"/></svg>';
-      reviews.innerHTML = selection.map(review => '<article class="review-card"><div class="review-stars" role="img" aria-label="' +
-        Number(review.stars) + ' out of 5">' + Array.from({length:5}, (_, i) => '<span class="' +
-        (i < review.stars ? "filled" : "") + '">' + star + '</span>').join("") +
-        '</div><blockquote>' + esc(review.text) + '</blockquote><p><strong>' + esc(review.name) +
-        '</strong><br><small>Google review</small></p></article>').join("");
-      ring(reviews, 1);
-    } catch {
-      // The generated rating and listing link remain available.
-    }
+    ring(reviews, 1);
   }, {rootMargin:"280px"});
 })();

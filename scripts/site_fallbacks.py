@@ -75,8 +75,19 @@ def fallback_home(config, photos, listing):
         band("What guests say", review_summary(listing) + '<p>A selection of 4 and 5 star reviews.</p>'
              f'<div class="media-strip review-strip" tabindex="0" role="region" aria-label="Selected Google reviews">{quotes}</div>') +
         band("Nearby in Murudeshwar", '<div class="fallback-photos">' + "".join(nearby) + "</div>") +
-        band("Find us and contact", contacts(config))
+        band("Contact us", contacts(config))
     )
+
+
+def review_cards(listing):
+    star = ('<svg viewBox="0 0 20 20" aria-hidden="true">'
+            '<path d="m10 1 2.7 5.6 6.2.9-4.5 4.4 1 6.2-5.4-2.9-5.4 2.9 1-6.2L1 7.5l6.3-.9Z"/></svg>')
+    for review in listing["reviews"]:
+        rating = review["stars"]
+        stars = "".join(f'<span class="{ "filled" if i < rating else "" }">{star}</span>' for i in range(5))
+        yield (f'<article class="review-card"><div class="review-stars" role="img" aria-label="{rating} out of 5">'
+               f'{stars}</div><blockquote>{escape(review["text"])}</blockquote><p><strong>{escape(review["name"])}'
+               '</strong><br><small>Google review</small></p></article>')
 
 
 def review_summary(listing):
@@ -110,11 +121,15 @@ def add_page_features(document, file, config, photos, listing, pages):
                     f'{nav}</nav></noscript>', '  <p class="wrap" id="load-error"')
     if file == "index.html":
         document = fill(document, "review-summary", review_summary(listing))
+        strip_end = '<div class="review-strip media-strip" tabindex="0" role="region" aria-label="Selected Google reviews">'
+        document = document.replace(strip_end + '</div>',
+                                    strip_end + '<!-- review-cards:start --><!-- review-cards:end --></div>', 1)
+        document = fill(document, "review-cards", "".join(review_cards(listing)))
         document = re.sub(r'(<div id="reel-strip"[^>]*>).*?(?=</div>\n  <div id="reels-follow")',
                           lambda match: match[1] + "".join(reel_cards(config)), document, count=1, flags=re.S)
         content = fallback_home(config, photos, listing)
     elif file == "contact.html":
-        content = band("Resort details", contacts(config), 'id="enquiry-fallback"')
+        content = band("Contact details", contacts(config), 'id="enquiry-fallback"')
     elif file == "404.html":
         content = ""
     else:

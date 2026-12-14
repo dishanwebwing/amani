@@ -93,7 +93,7 @@ def sync(root):
     image, width, height, alt = (og_photo["file"], og_photo["width"], og_photo["height"], og_photo["alt"]) if og_photo else (logo, 499, 403, name)
     image_url = urljoin(base, image)
     hotel = {
-        "@context": "https://schema.org", "@type": "Hotel", "name": name, "alternateName": config["kannadaName"],
+        "@context": "https://schema.org", "@type": "LodgingBusiness", "name": name, "alternateName": config["kannadaName"],
         "description": PAGES["index.html"][1].format(**common), "url": base,
         "image": image_url, "logo": urljoin(base, logo),
     }
@@ -142,8 +142,7 @@ def sync(root):
             '<meta name="twitter:card" content="summary_large_image">',
             *FAVICONS,
         )
-        if file != "404.html":
-            tags += (f'<script id="hotel-schema" type="application/ld+json">{schema}</script>',)
+        tags += (f'<script id="hotel-schema" type="application/ld+json">{schema}</script>',)
         document = document.replace("  <meta name=\"theme-color\"", "".join(f"  {tag}\n" for tag in tags) +
                                     '  <meta name="theme-color"', 1)
         experience = '  <script src="assets/experience.js" defer></script>\n'

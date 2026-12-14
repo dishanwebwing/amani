@@ -74,6 +74,27 @@
     });
   }
 
+  function measureReels(strip) {
+    if (!strip) return;
+    let tallest = 0;
+    window.addEventListener("message", event => {
+      if (event.origin !== "https://www.instagram.com" || !event.source) return;
+      let message = event.data;
+      if (typeof message === "string") {
+        try { message = JSON.parse(message); } catch { return; }
+      }
+      if (message?.type !== "MEASURE") return;
+      const height = message.details?.height;
+      if (!Number.isFinite(height) || height <= tallest) return;
+      const frame = [...strip.querySelectorAll(".reel-media iframe")].find(
+        iframe => iframe.contentWindow === event.source
+      );
+      if (!frame) return;
+      tallest = height;
+      strip.style.setProperty("--reel-h", tallest + "px");
+    });
+  }
+
   function start() {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const connection = navigator.connection;
@@ -115,6 +136,7 @@
 
     if (home) {
       localHero(motion, connection);
+      measureReels(document.querySelector("#reel-strip"));
       observeAssets(document.querySelectorAll("#reels-section,#reviews-section"), () => {
         if (document.querySelector("script[data-strips]")) return;
         const script = document.createElement("script");
