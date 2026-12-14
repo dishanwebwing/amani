@@ -11,15 +11,16 @@
     "rooms": "Cosy rooms"
   },
   "nearby": [
-    {"name": "Murudeshwar Temple", "mapQuery": "Murudeshwar Temple", "distance": "TODO"},
-    {"name": "Shiva Statue", "mapQuery": "Shiva Statue Murudeshwar", "distance": "TODO"},
-    {"name": "Rajagopuram", "mapQuery": "Rajagopuram Murudeshwar", "distance": "TODO"},
-    {"name": "Murudeshwar Beach", "mapQuery": "Murudeshwar Beach", "distance": "TODO"}
+    {"name": "Murudeshwar Temple", "mapQuery": "Murudeshwar Temple", "motif": "gopuram", "distance": "TODO"},
+    {"name": "Shiva Statue", "mapQuery": "Shiva Statue Murudeshwar", "photo": "exterior-temple-01", "distance": "TODO"},
+    {"name": "Rajagopuram", "mapQuery": "Rajagopuram Murudeshwar", "motif": "sunburst", "distance": "TODO"},
+    {"name": "Murudeshwar Beach", "mapQuery": "Murudeshwar Beach", "photo": "exterior-aerial-beach-01", "distance": "TODO"}
   ],
   "film": {"id": "Jxwldnko0Zg", "duration": "1:20", "poster": "https://i.ytimg.com/vi/Jxwldnko0Zg/maxresdefault.jpg"},
   "heroVideo": true,
   "showTodos": false,
-  "url": "https://amanibeachhomestay.vercel.app/",
+  "url": "https://amanibeachhomestay.vercel.app",
+  "atAGlance": ["AC", "Sea view", "BBQ", "Scuba"],
   "tagline": "Stay in Tranquility",
   "story": "TODO",
   "pullQuote": "",

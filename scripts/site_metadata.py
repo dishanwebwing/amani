@@ -3,14 +3,22 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import urljoin
 
 PAGES = {
-    "index.html": "",
-    "rooms.html": "Rooms",
-    "property.html": "Property",
-    "gallery.html": "Gallery",
-    "contact.html": "Contact Us",
+    "index.html": ("", "{name} is a beachfront stay in {locality}, {region}, with Arabian Sea views and cosy rooms near the temple, Shiva statue and Rajagopuram."),
+    "rooms.html": ("Rooms", "View photographs of the dormitory and double room at {name} in {locality}."),
+    "property.html": ("Property", "See the beachfront setting, grounds and aerial views of {name} in {locality}."),
+    "gallery.html": ("Gallery", "Browse photographs of the rooms, bathrooms and coastal setting of {name} in {locality}."),
+    "contact.html": ("Contact Us", "Call or WhatsApp {name} in {locality} to enquire about a stay."),
+    "404.html": ("Page not found", "This page is unavailable. Return to the {name} website for rooms, photographs and contact details in {locality}."),
 }
+FAVICONS = (
+    '<link rel="icon" href="assets/img/favicon.ico" sizes="any">',
+    '<link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">',
+    '<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">',
+    '<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">',
+)
 
 
 def get_hero(photos):
@@ -55,43 +63,63 @@ def sync(root):
     name = config["name"]
     locality = config["location"]["addressLocality"]
     facts = config["facts"]
-    description = (f'{name} is a {facts["stay"].lower()} in {locality}, '
-                   f'{config["location"]["addressRegion"]}, with {facts["view"]} and '
-                   f'{facts["rooms"].lower()}, near the temple, Shiva statue and Rajagopuram.')
+    base = config["url"].rstrip("/") + "/"
+    common = {"name": name, "locality": locality, "region": config["location"]["addressRegion"]}
+    logo = "assets/img/logo-full.png"
+    hero = get_hero(manifest)
+    og_photo = next((p for p in manifest if p["group"] == "exterior" and "aerial-night" in p["file"]), hero)
+    image, width, height, alt = (og_photo["file"], og_photo["width"], og_photo["height"], og_photo["alt"]) if og_photo else (logo, 499, 403, name)
+    image_url = urljoin(base, image)
     hotel = {
         "@context": "https://schema.org", "@type": "Hotel", "name": name,
-        "description": description, "address": {"@type": "PostalAddress", **config["location"]},
+        "description": PAGES["index.html"][1].format(**common), "url": base,
+        "image": image_url, "logo": urljoin(base, logo),
     }
-    phone = config.get("phone")
+    phone = config.get("phone", "")
     if phone and phone != "TODO":
-        hotel["telephone"] = phone
+        digits = re.sub(r"\D", "", phone)
+        hotel["telephone"] = "+91-" + digits[2:] if phone.startswith("+91") else phone
     profiles = [item["url"] for item in config.get("socialLinks", [])
                 if isinstance(item, dict) and item.get("url", "").startswith("https://")
                 and item.get("label") not in (None, "", "TODO")]
     if profiles:
         hotel["sameAs"] = profiles
     schema = json.dumps(hotel, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
-    hero = get_hero(manifest)
-    og_photo = next((p for p in manifest if p["group"] == "exterior" and "aerial-night" in p["file"]), hero)
-    for file, label in PAGES.items():
+    public_urls = []
+    for file, (label, summary) in PAGES.items():
         path = root / file
         document = path.read_text(encoding="utf-8")
-        title = html.escape(f"{label + ' | ' if label else ''}{name} · {locality}")
+        title = html.escape(f"{label + ' | ' if label else ''}{name} — {locality}")
+        description = html.escape(summary.format(**common))
+        canonical = urljoin(base, "" if file == "index.html" else file)
+        if file != "404.html":
+            public_urls.append(canonical)
         substitutions = {
             r"<title>[^<]*</title>": f"<title>{title}</title>",
-            r'<meta name="description" content="[^"]*">': f'<meta name="description" content="{html.escape(description)}">',
+            r'<meta name="description" content="[^"]*">': f'<meta name="description" content="{description}">',
             r'<meta property="og:title" content="[^"]*">': f'<meta property="og:title" content="{title}">',
-            r'<meta property="og:description" content="[^"]*">': f'<meta property="og:description" content="{html.escape(description)}">',
-            r'(<script id="hotel-schema" type="application/ld\+json">).*?(</script>)':
-                f'<script id="hotel-schema" type="application/ld+json">{schema}</script>',
+            r'<meta property="og:description" content="[^"]*">': f'<meta property="og:description" content="{description}">',
             r'<body data-page="[^"]+"(?: data-title="[^"]*")?>': f'<body data-page="{file}" data-title="{label}">',
         }
         for pattern, value in substitutions.items():
             document = re.sub(pattern, lambda _: value, document, count=1)
-        document = re.sub(r'  <meta property="og:image" content="[^"]*">\n', "", document)
-        if og_photo and config.get("url", "").startswith("https://"):
-            image_url = html.escape(config["url"].rstrip("/") + "/" + og_photo["file"])
-            document = document.replace("  <meta name=\"theme-color\"", f'  <meta property="og:image" content="{image_url}">\n  <meta name="theme-color"', 1)
+        document = re.sub(r'  (?:<meta (?:property="og:(?:url|image[^"]*)"|name="twitter:card")[^>]*>|'
+                          r'<link rel="(?:canonical|icon|apple-touch-icon)"[^>]*>|'
+                          r'<script id="hotel-schema"[^>]*>[^<]*</script>)\n', "", document)
+        tags = (
+            f'<link rel="canonical" href="{html.escape(canonical)}">',
+            f'<meta property="og:url" content="{html.escape(canonical)}">',
+            f'<meta property="og:image" content="{html.escape(image_url)}">',
+            f'<meta property="og:image:width" content="{width}">',
+            f'<meta property="og:image:height" content="{height}">',
+            f'<meta property="og:image:alt" content="{html.escape(alt)}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            *FAVICONS,
+        )
+        if file != "404.html":
+            tags += (f'<script id="hotel-schema" type="application/ld+json">{schema}</script>',)
+        document = document.replace("  <meta name=\"theme-color\"", "".join(f"  {tag}\n" for tag in tags) +
+                                    '  <meta name="theme-color"', 1)
         experience = '  <script src="assets/experience.js" defer></script>\n'
         if experience not in document:
             document = document.replace('  <script src="assets/site.js" defer></script>\n',
@@ -111,12 +139,18 @@ def sync(root):
             markup, preload = hero_markup(hero) if hero else ('<div class="hero-photo" id="hero-photo" hidden></div>', "")
             poster_file = "assets/video/hero-poster.jpg"
             if config.get("heroVideo") and hero and (root / poster_file).is_file():
+                variants = [w for w in (640, 1200, 1920) if (root / f"assets/img/hero-poster-{w}.webp").is_file()]
+                srcset = ", ".join(f"assets/img/hero-poster-{w}.webp {w}w" for w in variants)
+                sizes = "(max-width: 700px) max(100vw, 125svh), 100vw"
+                source = (f'<source type="image/webp" srcset="{srcset}" sizes="{sizes}">' if variants else "")
                 markup = (
                     f'<div class="hero-photo" id="hero-photo" data-hero-file="{html.escape(hero["file"])}">'
-                    f'<picture style="--photo-ratio:1920 / 1080"><img src="{poster_file}" width="1920" height="1080" '
+                    f'<picture style="--photo-ratio:1920 / 1080">{source}<img src="{poster_file}" width="1920" height="1080" '
                     'alt="Frame from the Amani aerial and beach film." fetchpriority="high" decoding="async"></picture></div>'
                 )
-                preload = f'  <link data-hero-preload rel="preload" as="image" href="{poster_file}" fetchpriority="high">\n'
+                preload = (f'  <link data-hero-preload rel="preload" as="image" type="image/webp" imagesrcset="{srcset}" '
+                           f'imagesizes="{sizes}" fetchpriority="high">\n' if variants else
+                           f'  <link data-hero-preload rel="preload" as="image" href="{poster_file}" fetchpriority="high">\n')
             document = re.sub(r'<div class="hero-photo" id="hero-photo"[^>]*>.*?</div>',
                               lambda _: markup, document, count=1)
             document = re.sub(r'  <link data-hero-preload [^\n]+\n', "", document)
@@ -124,6 +158,15 @@ def sync(root):
             document = re.sub(r'<section class="hero(?: has-photo)?" id="hero-layout">',
                               lambda _: '<section class="hero' + (' has-photo' if hero else '') + '" id="hero-layout">', document, count=1)
         path.write_text(document, encoding="utf-8")
+
+    (root / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n", encoding="utf-8"
+    )
+    urls = "".join(f"  <url><loc>{html.escape(url)}</loc></url>\n" for url in public_urls)
+    (root / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + urls + "</urlset>\n", encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":

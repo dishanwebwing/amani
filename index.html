@@ -3,16 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link data-hero-preload rel="preload" as="image" href="assets/video/hero-poster.jpg" fetchpriority="high">
-  <title>Amani Beach Resort · Murudeshwar</title>
-  <meta name="description" content="Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms, near the temple, Shiva statue and Rajagopuram.">
+  <link data-hero-preload rel="preload" as="image" type="image/webp" imagesrcset="assets/img/hero-poster-640.webp 640w, assets/img/hero-poster-1200.webp 1200w, assets/img/hero-poster-1920.webp 1920w" imagesizes="(max-width: 700px) max(100vw, 125svh), 100vw" fetchpriority="high">
+  <title>Amani Beach Resort — Murudeshwar</title>
+  <meta name="description" content="Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms near the temple, Shiva statue and Rajagopuram.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Amani Beach Resort · Murudeshwar">
-  <meta property="og:description" content="Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms, near the temple, Shiva statue and Rajagopuram.">
+  <meta property="og:title" content="Amani Beach Resort — Murudeshwar">
+  <meta property="og:description" content="Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms near the temple, Shiva statue and Rajagopuram.">
+  <link rel="canonical" href="https://amanibeachhomestay.vercel.app/">
+  <meta property="og:url" content="https://amanibeachhomestay.vercel.app/">
   <meta property="og:image" content="https://amanibeachhomestay.vercel.app/assets/img/exterior-aerial-night-01-1920.webp">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Amani lit up at night, seen from above the road.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+  <script id="hotel-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Amani Beach Resort","description":"Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms near the temple, Shiva statue and Rajagopuram.","url":"https://amanibeachhomestay.vercel.app/","image":"https://amanibeachhomestay.vercel.app/assets/img/exterior-aerial-night-01-1920.webp","logo":"https://amanibeachhomestay.vercel.app/assets/img/logo-full.png","telephone":"+91-9036178588","sameAs":["https://www.instagram.com/amani_home_stay_murdeshwar/","https://www.youtube.com/@AMANIBEACHHOMESTAY","https://www.facebook.com/aliahmed.sha"]}</script>
   <meta name="theme-color" content="#0f4c5c">
   <link rel="stylesheet" href="assets/site.css">
-  <script id="hotel-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Amani Beach Resort","description":"Amani Beach Resort is a beachfront stay in Murudeshwar, Karnataka, with Arabian Sea views and cosy rooms, near the temple, Shiva statue and Rajagopuram.","address":{"@type":"PostalAddress","addressLocality":"Murudeshwar","addressRegion":"Karnataka","addressCountry":"India"},"telephone":"+91 90361 78588","sameAs":["https://www.instagram.com/amani_home_stay_murdeshwar/","https://www.youtube.com/@AMANIBEACHHOMESTAY","https://www.facebook.com/aliahmed.sha"]}</script>
   <script src="assets/site.js" defer></script>
   <script src="assets/experience.js" defer></script>
 </head>
@@ -22,8 +32,8 @@
   <p class="wrap" id="load-error" role="alert" hidden>The site could not load. Please refresh and try again.</p>
   <main id="main" tabindex="-1">
 <section class="hero has-photo" id="hero-layout">
-  <video class="hero-media" id="hero-video" muted loop playsinline preload="none" poster="/assets/video/hero-poster.jpg" aria-hidden="true"></video>
-  <div class="hero-photo" id="hero-photo" data-hero-file="assets/img/exterior-aerial-beach-01-1920.webp"><picture style="--photo-ratio:1920 / 1080"><img src="assets/video/hero-poster.jpg" width="1920" height="1080" alt="Frame from the Amani aerial and beach film." fetchpriority="high" decoding="async"></picture></div>
+  <video class="hero-media" id="hero-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="hero-photo" id="hero-photo" data-hero-file="assets/img/exterior-aerial-beach-01-1920.webp"><picture style="--photo-ratio:1920 / 1080"><source type="image/webp" srcset="assets/img/hero-poster-640.webp 640w, assets/img/hero-poster-1200.webp 1200w, assets/img/hero-poster-1920.webp 1920w" sizes="(max-width: 700px) max(100vw, 125svh), 100vw"><img src="assets/video/hero-poster.jpg" width="1920" height="1080" alt="Frame from the Amani aerial and beach film." fetchpriority="high" decoding="async"></picture></div>
   <div class="hero-copy">
     <p class="hero-location" id="hero-location">Beachfront stay in Murudeshwar</p>
     <h1 id="hero-heading"><span class="hero-line"><span>Amani</span></span> <span class="hero-line"><span>Beach Resort</span></span></h1>
@@ -39,7 +49,7 @@
   <div class="wrap film-heading"><div class="section-ornament" data-ornament="wave" aria-hidden="true"></div><h2 id="film-heading">Amani from the air</h2></div>
   <div class="film-stage">
     <button type="button" class="film-poster" data-film="section" aria-label="Watch the Amani film">
-      <img id="film-poster" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      <img id="film-poster" alt="Aerial view of the property at night." width="1280" height="720" loading="lazy" decoding="async">
       <span class="film-play" aria-hidden="true"><span></span></span>
       <span class="film-duration" id="film-duration"></span>
     </button>
@@ -57,6 +67,12 @@
   </div>
   <figure class="story-photo framed-photo" id="story-photo" hidden></figure>
 </div></section>
+<section class="section glance-band teal-band" id="at-a-glance" aria-labelledby="glance-title" hidden>
+  <div class="wrap glance-layout">
+    <div><h2 id="glance-title">At a glance</h2><p>From Amani’s Instagram bio</p></div>
+    <ul id="glance-items"></ul>
+  </div>
+</section>
 <section class="section soft" id="rooms-preview" hidden><div class="wrap">
   <div class="section-heading">
     <div><div class="section-ornament" data-ornament="shell" aria-hidden="true"></div><h2>Explore the Rooms</h2></div>

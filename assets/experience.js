@@ -82,20 +82,24 @@
     const strip = section.querySelector(".reel-strip");
     const dots = section.querySelector(".reel-dots");
     const arrows = [...section.querySelectorAll("[data-reel-step]")];
-    const frames = new Map();
+    const profile = config.instagram;
     const slow = () => connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "");
     strip.innerHTML = reels.map((reel, index) => {
-      const hasPoster = /^assets\/img\/reels\/[A-Za-z0-9_./-]+\.(webp|jpe?g|png)$/i.test(reel.poster || "");
+      const hasPoster = /^assets\/img\/(?:[\w-]+\/)*[\w-]+\.(webp|jpe?g|png)$/i.test(reel.poster || "");
       return '<article class="reel-card" data-reel-index="' + index + '"><div class="reel-media">' +
-        (hasPoster ? '<img src="' + esc(reel.poster) + '" alt="" width="340" height="604" loading="lazy">' : '') +
-        '<button class="reel-load btn" type="button" data-reel-load aria-label="Play Instagram reel ' + (index + 1) + '">' +
-        ornament("sun") + '<span>Play reel</span></button></div><a class="reel-link" href="' + esc(reel.url) +
+        (hasPoster ? '<img src="' + esc(reel.poster) + '" alt="Cover of Amani reel ' + (index + 1) +
+          '" width="340" height="604" loading="lazy">' : '') +
+        '<div class="reel-facade">' + ornament("sunburst") +
+        (confirmed(profile?.handle) ? '<span class="reel-handle">@' + esc(profile.handle) + '</span>' : '') +
+        '<button class="reel-load btn" type="button" data-reel-load aria-label="Play Instagram reel ' + (index + 1) + '"' +
+        (!slow() && "IntersectionObserver" in window ? ' hidden' : '') + '><span class="reel-play" aria-hidden="true"></span>' +
+        'Play reel</button><span class="reel-status" aria-live="polite">Instagram reel ' + (index + 1) + '</span></div>' +
+        ornament("frame", "frame-trim") + '</div><a class="reel-link" href="' + esc(reel.url) +
         '" target="_blank" rel="noopener noreferrer">Watch on Instagram<span class="sr-only">, reel ' +
         (index + 1) + '</span></a></article>';
     }).join("");
     dots.innerHTML = reels.map((_,i) => '<button type="button" aria-label="Go to reel ' + (i+1) +
       '" data-reel-dot="' + i + '"><span aria-hidden="true"></span></button>').join("");
-    const profile = config.instagram;
     section.querySelector(".reels-follow").innerHTML =
       (confirmed(profile?.handle) && /^https:\/\/www\.instagram\.com\//.test(profile.url)
         ? '<a class="btn" href="' + esc(profile.url) + '" target="_blank" rel="noopener noreferrer">Follow @' + esc(profile.handle) + '</a>'
@@ -115,46 +119,47 @@
       frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups");
       frame.src = "https://www.instagram.com/reel/" + reel.code + "/embed/";
       card.dataset.state = "loading";
-      media.append(frame);
+      const status = card.querySelector(".reel-status");
+      if (clicked) status.textContent = "Loading reel";
       function fail() {
         clearTimeout(expiry);
-        frames.delete(frame.contentWindow);
         frame.remove();
         card.dataset.state = "failed";
+        status.textContent = "Watch this reel on Instagram";
         if (document.activeElement === play) card.querySelector(".reel-link").focus();
-        media.hidden = true;
+        play.hidden = true;
       }
-      const expiry = setTimeout(fail, 9000);
+      const expiry = setTimeout(fail, 12000);
       frame.addEventListener("error", fail, { once:true });
-      frames.set(frame.contentWindow, () => {
+      frame.addEventListener("load", () => {
         clearTimeout(expiry);
-        frames.delete(frame.contentWindow);
         card.dataset.state = "ready";
         if (document.activeElement === play) frame.focus();
-        play.hidden = true;
-      });
+        card.querySelector(".reel-facade").hidden = true;
+      }, { once:true });
+      media.append(frame);
     }
-    addEventListener("message", event => {
-      if (event.origin !== "https://www.instagram.com") return;
-      let data = event.data;
-      if (typeof data === "string") {
-        try { data = JSON.parse(data); } catch { return; }
-      }
-      if (data && /^(MEASURE|LOADED)$/i.test(data.type || data.event || "")) frames.get(event.source)?.();
-    });
     strip.addEventListener("click", event => {
       const play = event.target.closest("[data-reel-load]");
       if (play) load(play.closest(".reel-card"), true);
     });
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if (entry.isIntersecting) load(entry.target); });
-      }, {root:strip, threshold:.45});
-      new IntersectionObserver(([entry], watch) => {
-        if (!entry.isIntersecting) return;
-        cards.forEach(card => observer.observe(card));
-        watch.disconnect();
-      }, {rootMargin:"120px"}).observe(section);
+        for (const entry of entries) {
+          if (entry.isIntersecting && !slow()) {
+            load(entry.target);
+            observer.unobserve(entry.target);
+          }
+        }
+      }, {rootMargin:"180px 60px", threshold:0});
+      cards.forEach(card => observer.observe(card));
+      connection?.addEventListener?.("change", () => {
+        cards.filter(card => !card.dataset.state).forEach(card => {
+          card.querySelector("[data-reel-load]").hidden = !slow();
+          observer.unobserve(card);
+          observer.observe(card);
+        });
+      });
     }
 
     function go(index) {
@@ -229,9 +234,10 @@
     if (home) { localHero(motion, connection); instagramReels(motion, connection); }
     const sections = document.querySelectorAll("main > .section, main > .film-section");
     for (const section of sections) {
-      if (section.hidden) continue;
-      section.insertAdjacentHTML("afterbegin", '<div class="wave-divider" aria-hidden="true">' +
-        '<svg viewBox="0 0 220 17" fill="none" focusable="false"><path d="M1 9q11-8 22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0t22 0"/></svg></div>');
+      if (section.hidden && section.id !== "film-section") continue;
+      const gopuram = section.id === "nearby-section" || section.id === "property-preview";
+      section.insertAdjacentHTML("afterbegin", '<div class="wave-divider' + (gopuram ? ' tower-divider' : '') +
+        '" aria-hidden="true">' + ornament(gopuram ? "gopuram" : "divider") + '</div>');
     }
     const reveals = document.querySelectorAll(".wave-divider, .story-copy, .editorial-copy, .section-heading, .nearby-card");
     if (!CSS.supports("animation-timeline", "view()") && "IntersectionObserver" in window) {
@@ -285,25 +291,8 @@
       posterImage.sizes = "100vw";
       posterImage.src = posterFallback.variants[0].webp;
     }
-    async function loadYouTubePoster() {
-      const remote = new Image();
-      remote.src = film.poster;
-      try {
-        await remote.decode();
-        posterImage.removeAttribute("srcset");
-        posterImage.src = remote.src;
-      } catch {
-        // The owner-supplied still remains in place when the thumbnail cannot load.
-      }
-    }
-    if ("IntersectionObserver" in window) {
-      const posterObserver = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        posterObserver.disconnect();
-        loadYouTubePoster();
-      }, { rootMargin: "160px" });
-      posterObserver.observe(section);
-    } else loadYouTubePoster();
+    if (posterFallback) posterImage.alt = posterFallback.alt;
+    poster.insertAdjacentHTML("beforeend", ornament("frame", "frame-trim"));
     document.querySelector("#film-duration").textContent = film.duration;
     poster.setAttribute("aria-label", "Watch the Amani film (" + film.duration + ")");
     poster.querySelector(".film-play").insertAdjacentHTML("afterbegin", ornament("sun"));

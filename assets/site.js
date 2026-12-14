@@ -8,14 +8,15 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;",
 })[char]);
 const query = selector => document.querySelector(selector);
+if (page === "404.html") {
+  query(".skip").addEventListener("click", event => {
+    event.preventDefault();
+    query("#main").focus();
+  });
+}
 const imageSizes = "(max-width: 560px) calc(50vw - 21px), (max-width: 850px) calc(50vw - 31px), (max-width: 1280px) calc(33.33vw - 28px), 400px";
 const editorialSizes = "(max-width: 700px) calc(100vw - 32px), (max-width: 1280px) calc(61vw - 25px), 756px";
 const featureSizes = "(max-width: 700px) calc(100vw - 32px), (max-width: 1280px) calc(57.75vw - 24px), 715px";
-const motifs = {
-  wave: '<path d="M3 19c5-5 9-5 14 0s9 5 14 0m-28 5c5-5 9-5 14 0s9 5 14 0M12 13a5 5 0 0 1 10 0m-5-6V4m-7 5L8 7m16 2 2-2"/>',
-  sun: '<path d="M17 5v3m0 18v3M5 17h3m18 0h3M8.5 8.5l2 2m13 13 2 2m0-17-2 2m-13 13-2 2"/><path d="M17 10c1.6 4.4 2.6 5.4 7 7-4.4 1.6-5.4 2.6-7 7-1.6-4.4-2.6-5.4-7-7 4.4-1.6 5.4-2.6 7-7Z"/>',
-  shell: '<path d="M17 28C13 24 6 24 5 17c-.4-2.7 1.3-4.6 3.6-4.8-.2-3 2.2-4.8 4.8-4.3 1-2.9 6.2-2.9 7.2 0 2.6-.5 5 1.3 4.8 4.3 2.3.2 4 2.1 3.6 4.8-1 7-8 7-12 11Zm0 0V12m0 16-7-12m7 12 7-12"/>',
-};
 let config;
 let photos;
 let roomGroups;
@@ -41,24 +42,41 @@ function slug(label) {
   return "room-" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
 }
 
-function ornament(name, color = "currentColor") {
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none" stroke="' +
-    color + '" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    motifs[name] + '</svg>';
+function ornament(name, className = "") {
+  const stretchy = ["paper", "tide", "frame"].includes(name);
+  return '<svg class="' + className + '" aria-hidden="true" focusable="false"' +
+    (stretchy ? '' : ' viewBox="0 0 ' + ({divider:"220 17", sunburst:"200 200", palm:"180 155"}[name] || "34 34") + '"') +
+    '><use href="assets/ornaments.svg#' + name + '"></use></svg>';
 }
 
 function decorate() {
   for (const node of document.querySelectorAll("[data-ornament]")) node.innerHTML = ornament(node.dataset.ornament);
-  query(".title-block .wrap")?.insertAdjacentHTML("afterbegin", '<div class="section-ornament">' + ornament("sun") + '</div>');
-  for (const [variable, name] of [["--wave-pattern", "wave"], ["--shell-corner", "shell"]]) {
-    const svg = encodeURIComponent(ornament(name, "#b8863b"));
-    document.documentElement.style.setProperty(variable, 'url("data:image/svg+xml,' + svg + '")');
+  for (const node of document.querySelectorAll(".title-block, main > .section:not(.teal-band)")) {
+    node.insertAdjacentHTML("afterbegin", ornament("paper", "paper-grain"));
+  }
+  for (const node of document.querySelectorAll(".hero, .teal-band, .footer, .film-section")) {
+    node.insertAdjacentHTML("afterbegin", ornament("tide", "tide-art"));
+  }
+  for (const node of document.querySelectorAll(".title-block, #nearby-section, #home-gallery-section")) {
+    node.insertAdjacentHTML("afterbegin", ornament("sunburst", "sunburst-art"));
+  }
+  for (const node of document.querySelectorAll("#rooms-preview, #reels-section, .footer")) {
+    node.insertAdjacentHTML("afterbegin", ornament("palm", "palm-art"));
+  }
+  for (const node of document.querySelectorAll(".framed-photo")) {
+    node.insertAdjacentHTML("beforeend", ornament("shell", "frame-corner") +
+      ornament("gopuram", "frame-corner frame-corner-end") + ornament("frame", "frame-trim"));
   }
 }
 
-function brand() {
+function brand(footer = false) {
+  if (footer) {
+    return '<a class="footer-brand" href="index.html"><img src="assets/img/logo-full.png"' +
+      ' width="499" height="403" alt="' + esc(config.name) + '" loading="lazy" decoding="async"></a>';
+  }
   const words = config.name.trim().split(/\s+/);
-  return '<a class="brand" href="index.html"><span class="brand-mark">' + ornament("wave") + '</span>' +
+  return '<a class="brand" href="index.html"><img class="brand-mark" src="assets/img/logo-mark.png"' +
+    ' srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="44" height="44" alt="">' +
     '<span class="brand-name"><strong>' + esc(words.shift()) + '</strong> <small>' + esc(words.join(" ")) + '</small></span></a>';
 }
 
@@ -186,8 +204,8 @@ function shell() {
     contactLink("whatsapp", "Add WhatsApp number")]
     .filter(Boolean).map(link => '<li>' + link + '</li>').join("");
   query("#site-footer").classList.add("teal-band");
-  query("#site-footer").innerHTML = '<div class="wrap"><div class="footer-ornament">' + ornament("shell") +
-    '</div><div class="footer-grid"><div>' + brand() +
+  query("#site-footer").innerHTML = '<div class="wrap"><div class="footer-ornament">' + ornament("gopuram") +
+    '</div><div class="footer-grid"><div>' + brand(true) +
     (address ? '<p>' + address + '</p>' : '') + '</div>' +
     '<div><h3>Explore</h3><ul>' + nav.map(([label, file]) => '<li><a href="'+file+'">'+label+'</a></li>').join("") + '</ul></div>' +
     (roomLinks ? '<div><h3>Rooms</h3><ul>' + roomLinks + '</ul></div>' : "") +
@@ -361,15 +379,24 @@ function home() {
   const directions = [value("address","Add resort address"), value("directions", "Add directions"), mapLink() || areaLink].filter(Boolean);
   query("#find-us-section").hidden = !directions.length;
   query("#find-us").innerHTML = directions.map(detail => '<p>' + detail + '</p>').join("");
+  const highlights = (config.atAGlance || []).filter(confirmed);
+  if (highlights.length) {
+    query("#at-a-glance").hidden = false;
+    query("#glance-items").innerHTML = highlights.map(item => '<li>' + esc(item) + '</li>').join("");
+  }
   if (config.nearby.length) {
     const maps = "https://www.google.com/maps/search/?api=1&query=";
     query("#nearby-section").hidden = false;
     query("#nearby-heading").textContent = "Nearby in " + config.location.addressLocality;
-    query("#nearby-cards").innerHTML = config.nearby.map(place =>
-      '<article class="nearby-card"><div class="section-ornament">' + ornament("sun") + '</div><h3>' +
-      esc(place.name) + '</h3>' + (confirmed(place.distance) ? '<p>' + esc(place.distance) + '</p>' : '') +
-      '<a href="' + maps + encodeURIComponent(place.mapQuery) + '">Google Maps<span class="sr-only"> for ' +
-      esc(place.name) + '</span></a></article>').join("");
+    query("#nearby-cards").innerHTML = config.nearby.map(place => {
+      const photo = place.photo && exteriors.find(item => item.file.startsWith("assets/img/" + place.photo + "-"));
+      const visual = photo ? picture(photo, "(max-width: 560px) 44vw, (max-width: 850px) 46vw, 295px", { frame: true })
+        : ornament(place.motif === "gopuram" ? "gopuram" : "sunburst", "nearby-motif");
+      return '<article class="nearby-card"><div class="nearby-visual">' + visual + '</div><div class="nearby-copy"><h3>' +
+        esc(place.name) + '</h3>' + (confirmed(place.distance) ? '<p>' + esc(place.distance) + '</p>' : '') +
+        '<a href="' + maps + encodeURIComponent(place.mapQuery) + '">Google Maps<span class="sr-only"> for ' +
+        esc(place.name) + '</span></a></div></article>';
+    }).join("");
   }
 }
 
@@ -440,6 +467,16 @@ function contact() {
   query("#contact-facts").innerHTML = facts.map(([label, detail]) => '<dt>' + label + '</dt><dd>' + detail + '</dd>').join("");
   query("#contact-facts").insertAdjacentHTML("afterend", socialButtons());
   query("#contact-form").innerHTML = form("contact");
+  const locality = config.location.addressLocality;
+  const faq = [
+    ["Where is " + config.name + "?", "It is a beachfront stay in " + locality + ", " + config.location.addressRegion + ", near the temple, Shiva statue and Rajagopuram."],
+    ["How do I enquire about a stay?", [contactLink("phone", ""), contactLink("whatsapp", "")].filter(Boolean).join(" or ") + " to share your dates and guest count."],
+    ["What sea does the property overlook?", "The property has views of the Arabian Sea."],
+    ["Which rooms are shown in the photos?", "The <a href=\"rooms.html\">Rooms page</a> shows the " + esc([...roomGroups.keys()].join(" and ")) + "."],
+  ];
+  if (!confirmed(config.phone) && !confirmed(config.whatsapp)) faq[1][1] = "Send your dates and guest count using the stay enquiry form.";
+  query("#faq-items").innerHTML = faq.map(([question, answer]) =>
+    "<details><summary>" + esc(question) + "</summary><p>" + answer + "</p></details>").join("");
   query("#faq-times").parentElement.hidden = !checkIn && !checkOut;
   query("#faq-times").innerHTML = [checkIn && 'Check-in: ' + checkIn, checkOut && 'Check-out: ' + checkOut].filter(Boolean).join(' · ');
 }
@@ -458,7 +495,7 @@ function dialogs() {
   }
   booking.querySelector("[data-form]").innerHTML = form("booking");
   const privacyContact = value("privacyContact", "Add a privacy contact");
-  query("#privacy-copy").innerHTML = "The enquiry form opens your WhatsApp or email app with the details you enter. The website does not store the enquiry. The reels and film load content from Instagram and YouTube, which may set their own cookies when played." +
+  query("#privacy-copy").innerHTML = "The enquiry form opens your WhatsApp or email app with the details you enter. The website does not store the enquiry. Instagram reels load as you approach them or choose to play them. YouTube loads when you play the film. These services may set their own cookies." +
     (privacyContact ? " Privacy contact: " + privacyContact : "");
   document.querySelectorAll("dialog").forEach(dialog => {
     dialog.addEventListener("close", () => {
@@ -574,40 +611,13 @@ function stepPhoto(delta) {
   lightbox.querySelector("[data-next]").disabled = ids.length < 2;
 }
 
-function metadata() {
-  const locality = config.location.addressLocality;
-  const label = document.body.dataset.title || "";
-  const title = (label ? label + " | " : "") + config.name + " · " + locality;
-  const description = config.name + " is a " + config.facts.stay.toLowerCase() + " in " + locality +
-    ", " + config.location.addressRegion + ", with " + config.facts.view + " and " +
-    config.facts.rooms.toLowerCase() + ", near the temple, Shiva statue and Rajagopuram.";
-  document.title = title;
-  query('meta[name="description"]').content = description;
-  query('meta[property="og:title"]').content = title;
-  query('meta[property="og:description"]').content = description;
-  const data = {"@context":"https://schema.org","@type":"Hotel",name:config.name,
-    address:{"@type":"PostalAddress",...config.location}, description};
-  if (confirmed(config.phone)) data.telephone = config.phone;
-  const profiles = socials().map(profile => profile.url);
-  if (profiles.length) data.sameAs = profiles;
-  const socialPhoto = exteriorPhotos().find(photo => /aerial-(night|property)/.test(photo.file)) || heroPhoto();
-  if (socialPhoto && confirmed(config.url)) {
-    const meta = query('meta[property="og:image"]') || document.createElement("meta");
-    meta.setAttribute("property","og:image");
-    meta.content = new URL(socialPhoto.file, config.url).href;
-    document.head.append(meta);
-  }
-  query("#hotel-schema").textContent = JSON.stringify(data);
-}
-
 async function init() {
   [config, photos] = await Promise.all([loadJSON("site.config.json"), loadJSON("assets/images.json")]);
   roomGroups = groups(photos.filter(photo => photo.section === "rooms"));
   shell();
-  ({ "index.html":home, "rooms.html":rooms, "property.html":property, "gallery.html":gallery, "contact.html":contact })[page]();
+  ({ "index.html":home, "rooms.html":rooms, "property.html":property, "gallery.html":gallery, "contact.html":contact })[page]?.();
   decorate();
   dialogs();
-  metadata();
   document.documentElement.dataset.ready = "true";
   document.dispatchEvent(new Event("amani-ready"));
 }
