@@ -89,12 +89,13 @@ function shell() {
     ["Stay", "index.html", "story-section"],
     ["Rooms", "rooms.html", "rooms-preview"],
     ["Property", "property.html", "property-preview"],
+    ["Gallery", "gallery.html", ""],
     ["Reviews", "index.html", "reviews-section"],
     ["Contact", "contact.html", "find-us-section"],
   ];
   const nav = links.map(([label, destination, section]) => {
     const isPage = !homePage && page === destination && label !== "Reviews";
-    const href = homePage ? "#" + section : destination + (label === "Reviews" ? "#" + section : "");
+    const href = homePage && section ? "#" + section : destination + (label === "Reviews" ? "#" + section : "");
     return '<a data-section="' + section + '" href="' + href + '"' + (isPage ? ' aria-current="page"' : '') + '>' + label + '</a>';
   }).join("");
   const [first, ...rest] = config.name.split(" ");
@@ -102,7 +103,7 @@ function shell() {
     '<span><strong>' + esc(first) + '</strong><small>' + esc(rest.join(" ")) + '</small></span></a>';
   const header = query("#site-header");
   header.innerHTML = '<div class="header-inner">' + brand + '<nav class="primary-nav" id="main-menu" aria-label="Main navigation">' +
-    nav + '<a class="menu-gallery" href="gallery.html">Gallery</a></nav><div class="header-call">' + call("Call " + config.phone) +
+    nav + '</nav><div class="header-call">' + call("Call " + config.phone) +
     '</div><div class="header-book">' + booking() + '</div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button></div>';
   const toggle = query(".menu-toggle");
   const setMenu = open => {
@@ -121,6 +122,7 @@ function shell() {
   mobile.innerHTML = call("Call") + whatsapp("WhatsApp") + booking();
   mobile.hidden = !mobile.firstElementChild;
   query("#site-footer").innerHTML = footerMarkup();
+  initFooterMap();
 }
 
 function footerMarkup() {
@@ -135,23 +137,67 @@ function footerMarkup() {
     icons[item.label] + '</svg></a>').join("");
   const email = confirmed(config.email) ? '<a href="mailto:' + esc(config.email) + '">' + esc(config.email) + '</a>' : "";
   const address = confirmed(config.address) ? '<address>' + esc(config.address) + '</address>' : "";
-  const map = confirmed(config.mapLink) ? external(config.mapLink, "Open in Google Maps") : "";
+  const map = confirmed(config.map.placeLink) ? external(config.map.placeLink, "Open in Google Maps") : "";
   const times = [["Check-in", config.checkIn], ["Check-out", config.checkOut]]
     .filter(([, time]) => confirmed(time)).map(([label, time]) => label + " " + time.replace(/:00(?=\s)/, "")).join(" · ");
   const sections = [["Stay","index.html"],["Rooms","rooms.html"],["Property","property.html"],
-    ["Gallery","gallery.html"],["Reviews","index.html#reviews-section"],["Contact","contact.html"]];
-  return '<div class="wrap footer-inner"><div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
+    ["Gallery","gallery.html"],["Reviews","index.html#reviews-section"],["Contact","contact.html"],["Nearby","nearby.html"]];
+  return '<svg class="footer-wave" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q100 25 200 10T400 10T600 10T800 10T1000 10T1200 10T1400 10T1600 10"/><path d="M0 17Q100 2 200 17T400 17T600 17T800 17T1000 17T1200 17T1400 17T1600 17"/></svg><div class="wrap footer-inner">' + footerMap() + '<div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
     '<img src="assets/img/logo-mark.png" srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="56" height="56" alt=""></a>' +
     '<div><strong>' + esc(config.name) + '</strong><p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p>' +
     (confirmed(config.tagline) ? '<p>' + esc(config.tagline.replace(/\.?$/, ".")) + '</p>' : '') + '</div></div>' +
     '<nav class="footer-explore" aria-label="Explore"><h2>Explore</h2><div>' +
     sections.map(([name, url]) => '<a href="' + url + '">' + name + '</a>').join("") + '</div></nav>' +
-    '<div class="footer-contact"><h2>Contact</h2><div class="footer-call">' + call() + whatsapp("WhatsApp") +
-    '</div>' + email + address + map + '</div>' +
+    '<div class="footer-contact"><h2>Find us</h2>' + address + '<div class="footer-call">' + call() + whatsapp("WhatsApp") +
+    '</div>' + email + '<div class="footer-map-links">' + external(config.map.directionsLink, "Get directions", 'class="btn"') + map + '</div><p>Check in ' + esc(config.checkIn) + '. Check out ' + esc(config.checkOut.replace(":00 "," ")) + '.</p></div>' +
     '<div class="footer-follow"><h2>Follow</h2><div class="footer-social">' + follow + '</div></div>' +
     '<div class="footer-book">' + booking() + '</div>' +
-    '<div class="footer-bottom"><span>© 2026 ' + esc(config.name) + ', ' + esc(config.location.addressLocality) +
+    '<div class="footer-bottom"><span>&copy; 2026 ' + esc(config.name) + ', ' + esc(config.location.addressLocality) +
     '</span><span>' + esc(times) + '</span><button class="link-button" type="button" data-privacy>Privacy</button></div></div>';
+}
+
+function footerMap() {
+  return '<div class="footer-map"><div class="map-placeholder"><span class="map-pin" aria-hidden="true">&#9906;</span><p>' +
+    esc(config.address) + '</p><button type="button" class="btn" data-load-map>Load map</button>' +
+    external(config.map.placeLink, "Open in Google Maps", 'class="btn map-fallback" hidden') + '</div>' +
+    '<iframe title="Map showing Amani Beach Home Stay, Naveen Beach Road, Murudeshwar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>' +
+    '<button type="button" class="btn map-move" hidden>Tap to move the map</button></div>';
+}
+
+function initFooterMap() {
+  const card = query(".footer-map");
+  const frame = card.querySelector("iframe");
+  const move = card.querySelector(".map-move");
+  const loadButton = card.querySelector("[data-load-map]");
+  const coarse = matchMedia("(pointer: coarse)");
+  function setInteractive(active) {
+    card.classList.toggle("map-interactive", active);
+    frame.tabIndex = active ? 0 : -1;
+    move.hidden = !coarse.matches || !card.classList.contains("map-loaded") || active;
+  }
+  function loadMap() {
+    if (frame.hasAttribute("src")) return;
+    const timer = setTimeout(() => { card.querySelector(".map-fallback").hidden = false; }, 8000);
+    frame.addEventListener("load", () => {
+      clearTimeout(timer);
+      card.classList.add("map-loaded");
+      setInteractive(!coarse.matches);
+      if (document.activeElement === loadButton) (coarse.matches ? move : frame).focus();
+    }, {once: true});
+    frame.src = config.map.embed;
+  }
+  loadButton.addEventListener("click", loadMap);
+  move.addEventListener("click", () => setInteractive(true));
+  document.addEventListener("pointerdown", event => {
+    if (coarse.matches && !card.contains(event.target)) setInteractive(false);
+  }, {passive: true});
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      loadMap();
+    }, {rootMargin: "300px"}).observe(card);
+  }
 }
 
 function renderRooms() {
@@ -162,9 +208,8 @@ function renderRooms() {
     const images = room.images.map(byStem).filter(Boolean);
     const caption = !room.photoConfirmed && images.length
       ? '<p class="room-caption">' + esc(roomData.captionWhenUnconfirmed) + '</p>' : "";
-    const limits = !homePage && room.maxChildren
-      ? '<span>Up to ' + room.maxAdults + ' adults and ' + room.maxChildren + ' ' +
-        (room.maxChildren === 1 ? "child" : "children") + '</span>' : "";
+    const limits = !homePage
+      ? '. <span>Up to ' + room.maxAdults + ' adults' + (room.maxChildren ? ' and ' + room.maxChildren + (room.maxChildren === 1 ? ' child' : ' children') : '') + '.</span>' : "";
     let visual = "";
     if (homePage) {
       if (images.length) visual = imageButton(images[0], homeSizes);
@@ -186,13 +231,19 @@ function renderRooms() {
           '<button class="btn" type="button" data-room-step="1"' + controls + ' aria-disabled="false">Next</button></div>';
       }
     }
+    if (images.length > 1) {
+      const hoverPhoto = picture(images[1], homePage ? homeSizes : roomSizes, {frame: true})
+        .replace(/alt="[^"]*"/, 'alt=""');
+      visual = '<div class="room-visual">' + visual + '<div class="room-crossfade" aria-hidden="true">' +
+        hoverPhoto + '</div></div>';
+    }
     return '<article class="room-card" id="' + esc(room.slug) + '">' + visual + caption +
       '<' + roomTitle + '>' + esc(room.name) + '</' + roomTitle + '><p class="room-capacity">Sleeps up to ' +
       room.sleeps + limits + '</p><div class="room-booking">' + booking() + '</div></article>';
   }).join("");
 
   for (const controls of document.querySelectorAll(".room-controls")) {
-    const rail = controls.previousElementSibling;
+    const rail = controls.closest(".room-card").querySelector(".room-rail");
     const dots = [...controls.querySelectorAll("[data-slide]")];
     const previous = controls.querySelector('[data-room-step="-1"]');
     const next = controls.querySelector('[data-room-step="1"]');
@@ -224,11 +275,11 @@ function contactDetails() {
   const phone = call();
   const address = confirmed(config.address) ? '<address>' + esc(config.address) + '</address>' : "";
   const email = confirmed(config.email) ? '<a href="mailto:' + esc(config.email) + '">' + esc(config.email) + '</a>' : "";
-  const map = confirmed(config.mapLink) ? external(config.mapLink, "Open in Google Maps") : "";
+  const map = confirmed(config.map.placeLink) ? external(config.map.placeLink, "Open in Google Maps") : "";
   const callButton = call("Call now").replace("<a ", '<a class="btn" ');
   return '<div class="contact-info"><div class="contact-phone">' + phone + '</div>' + address + email + '</div>' +
     '<div class="contact-links"><div class="contact-actions">' + whatsapp("Ask on WhatsApp", 'class="btn"') + callButton +
-    booking() + '</div><div class="contact-socials">' + map + socials() + '</div></div>';
+    booking() + '</div><div class="contact-socials">' + external(config.map.directionsLink, "Get directions", 'class="btn"') + map + socials() + '</div></div>';
 }
 
 function home() {
@@ -238,9 +289,6 @@ function home() {
     if (frame.dataset.heroFile !== hero.file) frame.innerHTML = picture(hero, "100vw", {eager: true});
     frame.hidden = false;
   }
-  const story = confirmed(config.story) ? config.story : config.name + " is a beachfront stay in " +
-    config.location.addressLocality + " with " + config.facts.view + ". The house is near the Murudeshwar Shiva statue and Rajagopuram.";
-  query("#story-confirmation").textContent = story;
   const storyPhoto = byStem("exterior-front-sunny-01") || exteriorPhotos()[0];
   if (storyPhoto) query("#story-photo").innerHTML = picture(storyPhoto, roomSizes, {frame: true});
   else query("#story-photo").hidden = true;
@@ -260,11 +308,39 @@ function home() {
 
   const maps = "https://www.google.com/maps/search/?api=1&query=";
   query("#nearby-cards").innerHTML = config.nearby.map(place => '<li><h3>' + esc(place.name) + '</h3>' +
-    (confirmed(place.distance) ? '<p>' + esc(place.distance) + '</p>' : '') +
+    (confirmed(place.note) ? '<p>' + esc(place.note) + '</p>' : '') +
+    (confirmed(place.distance) ? '<p><strong>' + esc(place.distance) + '</strong></p>' : '') +
     external(maps + encodeURIComponent(place.mapQuery), "Open in Google Maps", 'aria-label="Open ' + esc(place.name) + ' in Google Maps"') + '</li>').join("");
   query("#nearby-photos").innerHTML = ["nearby-shiva-statue-01", "nearby-hill-view-01", "nearby-temple-statue-02", "nearby-headland-aerial-01"]
     .map(byStem).filter(Boolean).map(photo => imageButton(photo, "(max-width: 640px) 78vw, (max-width: 850px) 44vw, 310px")).join("");
   reviewSlider();
+  stripArrows(query("#reel-strip"), "reel");
+  stripArrows(query("#nearby-photos"), "nearby photo");
+}
+
+function stripArrows(track, label) {
+  const controls = document.createElement("div");
+  controls.className = "review-controls strip-arrows";
+  controls.innerHTML = [-1,1].map(direction => '<button class="btn" type="button" aria-label="' +
+    (direction < 0 ? "Previous " : "Next ") + label + '" aria-controls="' + track.id + '">' +
+    (direction < 0 ? "&#8592;" : "&#8594;") + '</button>').join("");
+  track.after(controls);
+  const [previous,next] = controls.children;
+  const sync = () => {
+    const end = track.scrollWidth - track.clientWidth;
+    controls.hidden = end < 2;
+    previous.disabled = track.scrollLeft < 2;
+    next.disabled = track.scrollLeft > end - 2;
+  };
+  [previous,next].forEach((button,index) => button.addEventListener("click", () => {
+    const [first,second] = track.children;
+    const distance = second ? second.offsetLeft - first.offsetLeft : track.clientWidth;
+    track.scrollBy({left: (index ? 1 : -1) * distance,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+  }));
+  track.addEventListener("scroll",sync,{passive:true});
+  new ResizeObserver(sync).observe(track);
+  sync();
 }
 
 function reviewSlider() {
@@ -288,6 +364,7 @@ function reviewSlider() {
     if (target !== null && Math.abs(track.scrollLeft - target) < 2) target = null;
     const text = (current + 1) + " of " + cards.length;
     if (counter.textContent !== text) counter.textContent = text;
+    cards.forEach((card,i) => card.classList.toggle("review-current",i===current));
     const focused = document.activeElement;
     previous.disabled = track.scrollLeft <= 1;
     next.disabled = track.scrollLeft >= limit - 1;
@@ -381,6 +458,12 @@ function gallery() {
       item.hidden = selected.textContent !== "All" && item.dataset.group !== selected.textContent;
       if (!item.hidden) count++;
     });
+    if (document.documentElement.classList.contains("fx") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      grid.querySelectorAll("figure:not([hidden])").forEach(tile => {
+        tile.animate([{opacity:.72,transform:"scale(.985)"},{opacity:1,transform:"scale(1)"}],{duration:160});
+      });
+    }
     query("#gallery-status").textContent = count + (count === 1 ? " photo" : " photos");
   });
 }
@@ -463,7 +546,7 @@ async function init() {
   if (page === "rooms.html") renderRooms();
   if (page === "gallery.html") gallery();
   if (page === "property.html") query("#property-photos").innerHTML = exteriorPhotos().map(photo => '<figure>' +
-    imageButton(photo) + '<figcaption>' + esc(photo.alt) + '</figcaption></figure>').join("");
+    imageButton(photo) + '<figcaption>' + esc(photo.caption || photo.alt) + '</figcaption></figure>').join("");
   if (page === "contact.html") {
     query("#find-us").innerHTML = contactDetails();
     const photo = byStem("interior-reception-01");

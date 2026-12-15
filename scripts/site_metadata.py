@@ -7,12 +7,13 @@ from urllib.parse import urljoin
 from site_fallbacks import add_page_features, save_text
 
 PAGES = {
-    "index.html": ("", "{name} is a beachfront stay in {locality}, {region}, with Arabian Sea views and cosy rooms near the temple, Shiva statue and Rajagopuram."),
-    "rooms.html": ("Rooms", "Explore room types, guest capacity and photographs at {name} in {locality}."),
-    "property.html": ("Property", "See the beachfront setting, grounds and aerial views of {name} in {locality}."),
-    "gallery.html": ("Gallery", "Browse photographs of the rooms, bathrooms and coastal setting of {name} in {locality}."),
-    "contact.html": ("Contact Us", "Call or WhatsApp {name} in {locality} to enquire about a stay."),
-    "404.html": ("Page not found", "This page is unavailable. Return to the {name} website for rooms, photographs and contact details in {locality}."),
+    "index.html": ("", "{name}, {locality}: eight room types for 2 to 14 guests, Arabian Sea views, near the beach and the Murudeshwar temple. {rating} on Google."),
+    "rooms.html": ("Rooms", "Eight room types at {name}, {locality}, sleeping 2 to 14 guests. See photos and capacity, then check prices on our booking page."),
+    "property.html": ("Property", "Photos of {name} in {locality}: the building, the courtyard and fire pit, the entrance sign and aerial views of the shore."),
+    "gallery.html": ("Gallery", "Photos of the rooms, bathrooms, reception and Murudeshwar surroundings at {name}."),
+    "contact.html": ("Contact and directions", "Call, WhatsApp or email {name} on Naveen Beach Road, {locality}. Find us on the map and check availability online."),
+    "nearby.html": ("Around Murudeshwar", "Murudeshwar Temple, the beach, Netrani Island, Idagunji, Gokarna, Kollur and Jog Falls: distances from {name}, with visiting tips."),
+    "404.html": ("Page not found", "The requested page could not be found."),
 }
 FAVICONS = (
     '<link rel="icon" href="assets/img/favicon.ico" sizes="any">',
@@ -66,14 +67,14 @@ def sync(root):
     name = config["name"]
     locality = config["location"]["addressLocality"]
     base = config["url"].rstrip("/") + "/"
-    common = {"name": name, "locality": locality, "region": config["location"]["addressRegion"]}
+    common = {"name": name, "locality": locality, "region": config["location"]["addressRegion"], "rating": listing["ratingValue"]}
     logo = "assets/img/logo-full.png"
     hero = get_hero(manifest)
     og_photo = next((p for p in manifest if p["group"] == "exterior" and "aerial-night" in p["file"]), hero)
     image, width, height, alt = (og_photo["file"], og_photo["width"], og_photo["height"], og_photo["alt"]) if og_photo else (logo, 499, 403, name)
     image_url = urljoin(base, image)
     hotel = {
-        "@context": "https://schema.org", "@type": "Hotel", "name": name, "alternateName": config["kannadaName"],
+        "@context": "https://schema.org", "@type": "Hotel", "name": name, "alternateName": [config["kannadaName"], name + " Murdeshwar"],
         "description": PAGES["index.html"][1].format(**common), "url": base,
         "image": image_url, "logo": urljoin(base, logo),
     }
@@ -85,7 +86,7 @@ def sync(root):
         }
     if config.get("email") not in (None, "", "TODO"):
         hotel["email"] = config["email"]
-    if config.get("checkIn") == "12:00 noon":
+    if config.get("checkIn") in ("12 noon", "12:00 noon"):
         hotel["checkinTime"] = "12:00"
     if config.get("checkOut") == "11:00 AM":
         hotel["checkoutTime"] = "11:00"
@@ -107,13 +108,25 @@ def sync(root):
                 and item.get("label") not in (None, "", "TODO")]
     if profiles:
         hotel["sameAs"] = profiles
+    pin = config["map"]
+    hotel["geo"] = {"@type": "GeoCoordinates", "latitude": pin["lat"], "longitude": pin["lng"]}
+    hotel["hasMap"] = pin["placeLink"]
+    guide = json.loads((root / "assets" / "local-guide.json").read_text(encoding="utf-8"))
     schema = json.dumps(hotel, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     public_urls = []
     for file, (label, summary) in PAGES.items():
         path = root / file
         document = path.read_text(encoding="utf-8")
         title = html.escape(f"{label + ' | ' if label else ''}{name} — {locality}")
+        if file == "index.html":
+            title = html.escape(f"{name}, {locality} | Rooms for 2 to 14 guests")
+        elif file == "nearby.html":
+            title = html.escape(f"Places near {locality} | {name}")
+        elif file != "404.html":
+            title = html.escape(f"{label} | {name} — {locality}")
         description = html.escape(summary.format(**common))
+        if file == "404.html":
+            description = re.search(r'<meta name="description" content="([^"]*)">', document)[1]
         canonical = urljoin(base, "" if file == "index.html" else file)
         if file != "404.html":
             public_urls.append(canonical)
@@ -181,7 +194,7 @@ def sync(root):
             document = document.replace("  <title>", preload + "  <title>", 1)
             document = re.sub(r'<section class="hero(?: has-photo)?" id="hero-layout">',
                               lambda _: '<section class="hero' + (' has-photo' if hero else '') + '" id="hero-layout">', document, count=1)
-        save_text(path, add_page_features(document, file, config, manifest, listing, rooms, PAGES))
+        save_text(path, add_page_features(document, file, config, manifest, listing, rooms, guide, PAGES))
 
     (root / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n", encoding="utf-8"

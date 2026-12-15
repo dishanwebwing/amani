@@ -461,7 +461,8 @@
         "width": 1920,
         "height": 1080
       }
-    ]
+    ],
+    "caption": "Surf and sand on the Murudeshwar shore, from above."
   },
   {
     "file": "assets/img/exterior-aerial-night-01-1920.webp",
@@ -490,7 +491,8 @@
         "width": 1920,
         "height": 1080
       }
-    ]
+    ],
+    "caption": "Amani lit up at night, from above the road."
   },
   {
     "file": "assets/img/exterior-aerial-property-01-1920.webp",
@@ -519,7 +521,8 @@
         "width": 1920,
         "height": 1080
       }
-    ]
+    ],
+    "caption": "Amani and its palm-lined grounds, from above."
   },
   {
     "file": "assets/img/exterior-front-01-1920.webp",
@@ -548,7 +551,8 @@
         "width": 1920,
         "height": 1080
       }
-    ]
+    ],
+    "caption": "The building and paved courtyard among coconut palms."
   },
   {
     "file": "assets/img/exterior-sign-01-1920.webp",
@@ -577,13 +581,14 @@
         "width": 1920,
         "height": 1080
       }
-    ]
+    ],
+    "caption": "The Amani signboard in Kannada and English: Stay in Tranquility."
   },
   {
     "file": "assets/img/exterior-temple-01-1920.webp",
     "alt": "The Shiva statue rising behind an ornate temple roof beside the Arabian Sea.",
-    "section": "property",
-    "group": "exterior",
+    "section": "gallery",
+    "group": "Murudeshwar",
     "width": 1920,
     "height": 1080,
     "hero_candidate": false,
@@ -739,7 +744,8 @@
         "width": 1920,
         "height": 1920
       }
-    ]
+    ],
+    "caption": "The courtyard fire pit at night."
   },
   {
     "file": "assets/img/room-bed-gold-01-1920.webp",
@@ -797,7 +803,8 @@
         "width": 1920,
         "height": 1920
       }
-    ]
+    ],
+    "caption": "The building in daylight, with the courtyard and a coconut palm."
   },
   {
     "file": "assets/img/room-bed-gold-02-1920.webp",
