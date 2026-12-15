@@ -164,9 +164,9 @@ function footerMarkup() {
     '<img src="assets/img/logo-mark.png" srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="56" height="56" alt=""></a>' +
     '<div><strong>' + esc(config.name) + '</strong><p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p>' +
     (confirmed(config.tagline) ? '<p>' + esc(config.tagline.replace(/\.?$/, ".")) + '</p>' : '') + '</div></div>' +
-    '<div class="footer-links"><nav class="footer-explore" aria-label="Explore"><h2 class="footer-title">Explore</h2><div>' +
+    '<nav class="footer-explore" aria-label="Explore"><h2 class="footer-title">Explore</h2><div>' +
     sections.map(([name, url]) => '<a href="' + url + '">' + name + '</a>').join("") + '</div></nav>' +
-    '<div class="footer-follow"><h2 class="footer-title">Follow</h2><div class="footer-social">' + follow + '</div></div></div>' +
+    '<div class="footer-follow"><h2 class="footer-title">Follow</h2><div class="footer-social">' + follow + '</div></div>' +
     '<div class="footer-map-column">' + footerMap() + '<p class="footer-address">' + esc(config.address) + '</p>' +
     external(config.map.directionsLink, "Get directions") + '</div>' +
     '<div class="footer-bottom"><span>&copy; 2026 ' + esc(config.name) +
