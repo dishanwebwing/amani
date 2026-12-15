@@ -19,3 +19,8 @@
 - Share a brief history of the home stay and confirm group rates, extra beds, breakfast inclusion and cancellation terms.
 
 - Send your own photos of Netrani, Idagunji, Apsarakonda, Gokarna, Kollur, Jog Falls and the mangrove boardwalk, if you have them. Photos you took are better than anyone else's.
+
+- The nine supplied nearby web photos have no known photographer or licence. Replace them with your own photos or photos you have permission to use before promoting the site. Each available photo can be swapped in assets/nearby-images.json.
+- The supplied Mangrove Boardwalk photo shows a river with coconut palms and boats. Please send a boardwalk photo if available.
+- The supplied Netrani photo is a general underwater scene. Please send your own if available.
+- Confirm which beach appears in the supplied Gokarna photo and which Bhatkal beach should be listed. The supplied brief names Karikal Beach.

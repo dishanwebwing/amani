@@ -2,8 +2,8 @@
 import re
 from html import escape
 from datetime import date
-from urllib.parse import quote
 import json
+from build_nearby_pages import card, index_groups
 
 
 def save_text(path, text):
@@ -74,48 +74,14 @@ def reel_cards(config):
 
 
 def structured_data(kind, items):
-    if kind == "FAQPage":
-        value = {"@context": "https://schema.org", "@type": kind, "mainEntity": [
-            {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
-            for question, answer in items]}
-    else:
-        value = {"@context": "https://schema.org", "@type": kind, "itemListElement": [
-            {"@type": "ListItem", "position": index, "item": {"@type": "TouristAttraction", "name": spot[1], "description": spot[3]}}
-            for index, spot in enumerate(items, 1)]}
+    value = {"@context": "https://schema.org", "@type": kind, "mainEntity": [
+        {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
+        for question, answer in items]}
     encoded = json.dumps(value, ensure_ascii=False).replace("<", r"\u003c")
     return f'<script type="application/ld+json">{encoded}</script>'
 
 
-def distance_line(distance):
-    return f'<p class="place-distance"><strong>{escape(distance)}</strong></p>' if distance else ""
-
-
-def place_photo(photo):
-    if not photo:
-        return ""
-    variants = photo.get("variants", [])
-    if variants:
-        base = variants[0]
-        webp = ", ".join(f'{v["webp"]} {v["width"]}w' for v in variants)
-        jpeg = ", ".join(f'{v["jpeg"]} {v["width"]}w' for v in variants)
-        markup = (f'<picture><source type="image/webp" srcset="{escape(webp)}" sizes="300px">'
-                  f'<img src="{escape(base["jpeg"])}" srcset="{escape(jpeg)}" sizes="300px" '
-                  f'width="{base["width"]}" height="{base["height"]}" alt="{escape(photo["alt"])}" loading="lazy"></picture>')
-    else:
-        markup = (f'<img src="{escape(photo["file"])}" width="{photo["width"]}" height="{photo["height"]}" '
-                  f'alt="{escape(photo["alt"])}" loading="lazy">')
-    return (f'<figure class="place-photo">{markup}<figcaption>Photo: {escape(photo["credit"])}, '
-            f'{escape(photo["licence"])}</figcaption></figure>')
-
-
-def place_cards(guide, nearby_images):
-    return "".join(f'<li class="place-card">{place_photo(nearby_images.get(slug))}<h3>{escape(name)}</h3>'
-                   f'{distance_line(distance)}<p>{escape(copy)}</p>'
-                   f'<a href="nearby.html#{escape(slug)}">Visit details</a></li>'
-                   for slug, name, distance, copy in guide["spots"])
-
-
-def add_page_features(document, file, config, photos, listing, rooms, guide, pages, nearby_images):
+def add_page_features(document, file, config, photos, listing, rooms, places, faq_data, nearby_images):
     paths = [("Stay","index.html"),("Rooms","rooms.html"),("Property","property.html"),
              ("Gallery","gallery.html"),("Reviews","index.html#reviews-section"),("Contact","contact.html")]
     nav = "".join(f'<a href="{path}">{label}</a>' for label, path in paths)
@@ -139,7 +105,7 @@ def add_page_features(document, file, config, photos, listing, rooms, guide, pag
             ("home-contact", '<div class="split contact-layout" id="find-us">', contacts(config)),
         ]:
             document = insert_noscript(document,key,anchor,body)
-        document = fill(document, "place-cards", place_cards(guide, nearby_images))
+        document = fill(document, "place-cards", "".join(card(place, nearby_images) for place in places))
         floor = min(room["sleeps"] for room in rooms)
         ceiling = max(room["sleeps"] for room in rooms)
         facts = (("Check in", config["checkIn"]), ("Check out", config["checkOut"]),
@@ -190,7 +156,7 @@ def add_page_features(document, file, config, photos, listing, rooms, guide, pag
         content = (f'<address>{escape(address)}</address>' if address not in ("TODO", "") else "") + contacts(config)
         document = fill(document, "fallback-main", f'<noscript><div class="wrap">{content}</div></noscript>', '  </main>')
         document = fill(document, "contact-times", f'<p class="lead">Call, message us on WhatsApp or email. {escape(time_line)}</p>')
-        faq = [(question, time_line if index == 3 else answer) for index,(question,answer) in enumerate(guide["faq"])]
+        faq = [(question, time_line if index == 3 else answer) for index,(question,answer) in enumerate(faq_data)]
         details = "".join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in faq)
         content = ('<section class="section wrap guide"><h2>How to reach us</h2><ul>'
                    '<li><strong>By road.</strong> Murudeshwar is on the NH 66 coastal route. It is about 165 km from Mangaluru and about 230 km from Panaji by road. Use “Get directions” for the exact route to Amani.</li>'
@@ -203,18 +169,13 @@ def add_page_features(document, file, config, photos, listing, rooms, guide, pag
                    details + '</section>' + structured_data("FAQPage", faq))
         document = fill(document, "contact-guide", content)
     if file == "nearby.html":
-        pin = config["map"]
-        route = f'https://www.google.com/maps/dir/?api=1&origin={pin["lat"]},{pin["lng"]}&destination='
-        spots = ''.join(f'<section class="guide-stop" id="{slug}"><h2>{escape(name)}</h2>'
-                        f'{distance_line(distance)}{place_photo(nearby_images.get(slug))}'
-                        f'<p>{escape(copy)}</p>{link(route + quote(name), "Open in Google Maps", "btn")}'
-                        '<a class="btn" href="rooms.html">See rooms</a></section>' for slug,name,distance,copy in guide["spots"])
+        grids, item_list = index_groups(places, nearby_images, config["url"].rstrip("/") + "/")
         intro = ('<p class="lead">Amani Beach Home Stay is on Naveen Beach Road in Murudeshwar (also spelled Murdeshwar). Distances below are from Amani, taken from Google Maps on 15 December 2026. Travel times change with traffic and season, so check before you set out.</p>'
                  '<p>October to February is the pleasant season, with calmer seas. In the monsoon, from June to September, the sea is rough, and swimming and water sports are restricted.</p>')
         closing = '<p>Planning your trip? Call or WhatsApp us, or check availability online.</p>'
-        document = fill(document, "local-guide", '<div class="guide">' + intro + spots + closing +
+        document = fill(document, "local-guide", '<div class="guide">' + intro + grids + closing +
                         contacts(config) + link(config["bookingLink"], "Check availability", "btn btn-book") +
-                        '</div>' + structured_data("ItemList", guide["spots"]))
+                        '</div>' + item_list)
         document = re.sub(r'<!-- contact-(?:guide|times):start -->.*?<!-- contact-(?:guide|times):end -->', '', document, flags=re.S)
     footer = ('<noscript><div class="wrap fallback-footer"><p>' + escape(config["name"]) +
               '</p><div class="map-no-script"><p>' + escape(config["address"]) + '</p>' +

@@ -1,0 +1,486 @@
+[
+  {
+    "key": "temple",
+    "name": "Murudeshwar Temple and Shiva statue",
+    "short": "Murudeshwar Temple",
+    "cardName": "Murudeshwar Temple and Shiva statue",
+    "distanceLine": "About 1 km from Amani. A 13-minute walk.",
+    "facts": [
+      [
+        "Distance",
+        "About 1 km"
+      ],
+      [
+        "On foot",
+        "13 minutes"
+      ],
+      [
+        "Best time",
+        "Early morning"
+      ],
+      [
+        "Dress",
+        "Modest"
+      ]
+    ],
+    "intro": "Murudeshwar Temple stands on Kanduka Hill, with the Arabian Sea on three sides. It is dedicated to Lord Shiva.",
+    "sections": [
+      {
+        "title": "What you will see",
+        "copy": "Beside the temple stand a Shiva statue about 123 feet tall and the Raja Gopura, a gateway tower of 20 storeys. A lift takes visitors up to a viewing level."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "From Amani it is about 1 km, a 13-minute walk along Naveen Beach Road."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Go early in the morning for calmer darshan and softer light.",
+          "Dress modestly.",
+          "Check current darshan and lift timings on the day."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "beach",
+    "name": "Murudeshwar Beach",
+    "short": "Murudeshwar Beach",
+    "cardName": "Murudeshwar Beach",
+    "distanceLine": "Close to Amani.",
+    "facts": [
+      [
+        "Distance",
+        "Close to Amani"
+      ],
+      [
+        "Best time",
+        "Sunrise and sunset"
+      ],
+      [
+        "Calmer seas",
+        "October to February"
+      ],
+      [
+        "Swimming",
+        "Marked, safe areas only"
+      ]
+    ],
+    "intro": "The beach lies beside Kanduka Hill, with the temple and the statue behind it. Guests describe it as easy to reach from Amani.",
+    "sections": [
+      {
+        "title": "When to go",
+        "copy": "Sunrise and sunset are the best times. October to February is the pleasant season, with calmer seas."
+      },
+      {
+        "title": "Staying safe",
+        "copy": "Swim only in marked, safe areas, and follow lifeguard and local advice. In the monsoon, from June to September, the sea is rough, and swimming and water sports are restricted. Avoid swimming in those months."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "The beach is close to Amani. Open Google Maps for the walking route."
+      }
+    ]
+  },
+  {
+    "key": "idagunji",
+    "name": "Idagunji Mahaganapati Temple",
+    "short": "Idagunji Temple",
+    "cardName": "Idagunji Mahaganapati Temple",
+    "distanceLine": "About 20 km from Amani, about 29 minutes by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 20 km"
+      ],
+      [
+        "By road",
+        "About 29 minutes"
+      ],
+      [
+        "Allow",
+        "Half a day"
+      ],
+      [
+        "Best time",
+        "Check festival dates"
+      ]
+    ],
+    "intro": "Idagunji is a small village in Honnavar taluk, Uttara Kannada. It is known for its Ganesha temple, which draws devotees through the year.",
+    "sections": [
+      {
+        "title": "About the temple",
+        "copy": "The main idol is a standing, two-armed Ganesha carved in black stone. He holds a lotus and a modaka. The temple's own website says its history goes back more than 1,500 years. Festivals include Ganesh Chaturthi and Sankashti Chaturthi."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "It is about 20 km, roughly 29 minutes by road. It makes an easy half-day trip, and it pairs well with Apsarakonda Falls."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Check current timings before you go.",
+          "Festival days are crowded, so go earlier or on an ordinary day.",
+          "Dress modestly."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "karikal",
+    "name": "Karikal Beach, Bhatkal",
+    "short": "Karikal Beach",
+    "cardName": "Karikal Beach Bhatkal",
+    "distanceLine": "About 20 km from Amani, about 34 minutes by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 20 km"
+      ],
+      [
+        "By road",
+        "About 34 minutes"
+      ],
+      [
+        "Facilities",
+        "May be limited"
+      ]
+    ],
+    "intro": "Karikal is a village in Bhatkal taluk, a few kilometres from Bhatkal town, on the coast south of Murudeshwar. The beach has rocks and sand along the shore.",
+    "sections": [
+      {
+        "title": "Getting there from Amani",
+        "copy": "It is about 20 km, about 34 minutes by road. Google Maps shows Karikal Beach when you search for Bhatkal Beach."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Food and restrooms may be limited, so carry water and snacks.",
+          "Follow local advice before swimming, and avoid swimming in the monsoon."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "apsarakonda",
+    "name": "Apsarakonda Falls",
+    "short": "Apsarakonda Falls",
+    "cardName": "Apsarakonda Falls",
+    "distanceLine": "About 22 km from Amani, about 28 minutes by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 22 km"
+      ],
+      [
+        "By road",
+        "About 28 minutes"
+      ],
+      [
+        "Falls",
+        "Fullest during and after the monsoon"
+      ],
+      [
+        "Beach",
+        "October to February"
+      ]
+    ],
+    "intro": "Apsarakonda is a village near Honnavar with a waterfall and a beach close together. The name means pond of the angels. Local legend says celestial nymphs, the apsaras, came here to bathe.",
+    "sections": [
+      {
+        "title": "What you will see",
+        "copy": "A stream runs through forest and drops into a clear pool. Steps lead down to the falls, and a viewpoint above looks over the beach and the sea. The sunset view is popular."
+      },
+      {
+        "title": "When to go",
+        "copy": "The falls are at their fullest during and just after the monsoon. The beach is pleasant from October to February."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Steps and rocks get slippery when wet, so wear shoes with grip.",
+          "There are few shops or restaurants near the beach, so carry water.",
+          "The nearest food is in Honnavar.",
+          "It pairs well with a visit to Idagunji."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "mangrove",
+    "name": "Sharavati Kandla Mangrove Boardwalk and Kasarkod Eco Beach",
+    "short": "Mangrove Boardwalk and Eco Beach",
+    "cardName": "Mangrove Boardwalk and Eco Beach",
+    "distanceLine": "About 23 to 24 km from Amani, about 29 minutes by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 23 to 24 km"
+      ],
+      [
+        "By road",
+        "About 29 minutes"
+      ],
+      [
+        "Best time",
+        "October to February"
+      ],
+      [
+        "Entry",
+        "Small fee at the boardwalk"
+      ]
+    ],
+    "intro": "Near Honnavar, a raised wooden boardwalk leads through mangroves beside the Sharavathi river. It is also called Kandla Vana. It is across the road from Kasarkod Eco Beach, so the two go well together.",
+    "sections": [
+      {
+        "title": "The boardwalk",
+        "copy": "The walkway takes you through the middle of the mangrove forest to the river. Display boards describe the plants and animals. It is a short, easy walk and a good stop for photographs. There is a small entry fee, so check at the gate."
+      },
+      {
+        "title": "Kasarkod Eco Beach",
+        "copy": "Karnataka Tourism describes Eco Beach, earlier called Kasarkod Beach, as a Blue Flag certified beach about 5 km long, set up as a quiet picnic spot with an eco-friendly theme. There are places to eat nearby. Certification can change, so look for current signs."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "It is about 23 to 24 km, about 29 minutes by road. The boardwalk is about 3 km from the centre of Honnavar."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Wear sun protection and carry water.",
+          "Boat rides on the Sharavati backwaters are also offered around Honnavar, so ask locally for current operators."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "netrani",
+    "name": "Netrani Island",
+    "short": "Netrani Island",
+    "cardName": "Netrani Island",
+    "distanceLine": "About 19 km out to sea, about 1.5 hours by boat from Murudeshwar.",
+    "facts": [
+      [
+        "Distance",
+        "About 19 km offshore"
+      ],
+      [
+        "Boat time",
+        "About 1.5 hours"
+      ],
+      [
+        "Season",
+        "October to May"
+      ],
+      [
+        "Known for",
+        "Scuba diving and snorkelling"
+      ]
+    ],
+    "intro": "Netrani Island, also called Pigeon Island, is known for scuba diving and snorkelling.",
+    "sections": [
+      {
+        "title": "Getting there",
+        "copy": "Boats leave from Murudeshwar. The crossing takes about 1.5 hours."
+      },
+      {
+        "title": "When to go",
+        "copy": "The usual season is October to May. Trips stop in the monsoon."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Book with a licensed operator.",
+          "Carry sunscreen and a change of clothes.",
+          "Keep your plans flexible, because the weather decides whether boats sail.",
+          "Check current rules on diving and landing before you book."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "mirjan",
+    "name": "Mirjan Fort",
+    "short": "Mirjan Fort",
+    "cardName": "Mirjan Fort",
+    "distanceLine": "About 57 km from Amani, about 1 hour 7 minutes by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 57 km"
+      ],
+      [
+        "By road",
+        "About 1 hour 7 minutes"
+      ],
+      [
+        "Allow",
+        "1 to 2 hours"
+      ],
+      [
+        "Best time",
+        "During and just after the monsoon"
+      ]
+    ],
+    "intro": "Mirjan Fort is a laterite fort in ruins on the bank of the Aghanashini river, near Kumta and not far from Gokarna.",
+    "sections": [
+      {
+        "title": "The story",
+        "copy": "The fort is usually linked to Queen Chennabhairadevi of Gersoppa, who ruled this coast in the 16th century. The Portuguese called her the Pepper Queen because of the pepper trade she controlled. Accounts differ on who first built the fort and when, and it was rebuilt in the 17th century."
+      },
+      {
+        "title": "What you will see",
+        "copy": "Stone steps lead up to thick red laterite walls, and inside you can see old wells. The fort is greenest during and just after the monsoon."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "It is about 57 km, about 1 hour 7 minutes by road. Many visitors stop here on the way to or from Gokarna."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "The ground is uneven, so wear shoes with grip.",
+          "Carry water, and check opening hours before you go.",
+          "Allow one to two hours."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "kollur",
+    "name": "Kollur Mookambika Temple",
+    "short": "Kollur Mookambika Temple",
+    "cardName": "Kollur Mookambika Temple",
+    "distanceLine": "About 62 km from Amani, about 1 hour 30 minutes by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 62 km"
+      ],
+      [
+        "By road",
+        "About 1 hour 30 minutes"
+      ],
+      [
+        "Best time",
+        "Early morning"
+      ],
+      [
+        "Dress",
+        "Modest"
+      ]
+    ],
+    "intro": "The Sri Mookambika Devi Temple stands in Kollur, in Udupi district. It sits at the foot of Kodachadri hill, in Western Ghats forest, beside the Souparnika river.",
+    "sections": [
+      {
+        "title": "About the temple",
+        "copy": "The temple is dedicated to the goddess Mookambika, worshipped as the goddess of speech, wisdom and power. Pilgrims come from Karnataka, Kerala and Tamil Nadu. Many bathe in the Souparnika river, which devotees consider holy. Children's first-letter ceremonies, called Vidyarambham, are held at the temple."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "It is about 62 km, about 1 hour 30 minutes by road. Many pilgrims combine Murudeshwar and Kollur in one trip."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Check current darshan timings.",
+          "Festival days such as Navaratri are very busy, so start early.",
+          "Dress modestly."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "gokarna",
+    "name": "Gokarna",
+    "short": "Gokarna",
+    "cardName": "Gokarna",
+    "distanceLine": "About 79 km from Amani, about 1 hour 40 minutes by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 79 km"
+      ],
+      [
+        "By road",
+        "About 1 hour 40 minutes"
+      ],
+      [
+        "Allow",
+        "A full day"
+      ],
+      [
+        "Best time",
+        "October to February"
+      ]
+    ],
+    "intro": "Gokarna is a temple town on the Uttara Kannada coast. It is known for the Mahabaleshwar Temple and for its beaches.",
+    "sections": [
+      {
+        "title": "The temple",
+        "copy": "The Mahabaleshwar Temple houses the Atmalinga of Lord Shiva. Karnataka Tourism says it is believed to date to the 4th century, and that the Vijayanagara rulers and the Keladi Nayakas later expanded it. Karnataka Tourism lists entry as free."
+      },
+      {
+        "title": "The beaches",
+        "copy": "Gokarna Beach is beside the temple, where pilgrims traditionally take a dip before darshan. Om Beach is named for its curve, which follows the shape of the Om symbol. Om Beach and Kudle Beach are the best known. Half Moon Beach and Paradise Beach are reached by a coastal walking trail or by boat."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "It is a long drive of about 79 km, about 1 hour 40 minutes, so start early. Many travellers stop here on the way to or from Goa."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Currents can be strong on some beaches, so follow local and lifeguard advice.",
+          "Dress modestly at the temple.",
+          "October to February is the usual season."
+        ]
+      }
+    ]
+  },
+  {
+    "key": "jog",
+    "name": "Jog Falls",
+    "short": "Jog Falls",
+    "cardName": "Jog Falls",
+    "distanceLine": "About 91 km from Amani, about 2 hours by road.",
+    "facts": [
+      [
+        "Distance",
+        "About 91 km"
+      ],
+      [
+        "By road",
+        "About 2 hours"
+      ],
+      [
+        "Height",
+        "About 253 m (830 ft)"
+      ],
+      [
+        "Allow",
+        "A full day"
+      ]
+    ],
+    "intro": "Jog Falls is on the Sharavathi river, in Shivamogga district, in the Western Ghats. The river drops about 253 metres, or 830 feet, in four separate falls named Raja, Rani, Roarer and Rocket.",
+    "sections": [
+      {
+        "title": "When to see it",
+        "copy": "The falls are fullest after the monsoon rains. A dam upstream controls the flow, so the water can be thin in the dry months. Check water-flow conditions before you set out."
+      },
+      {
+        "title": "Getting there from Amani",
+        "copy": "It is about 91 km, about 2 hours by road, via NH 66 and NH 69. Plan a full day and start early."
+      },
+      {
+        "title": "Before you go",
+        "items": [
+          "Check the road and water-flow conditions first.",
+          "Carry water and wear shoes with grip, because paths can be wet.",
+          "Mist and rain can hide the view, so keep your plans flexible."
+        ]
+      }
+    ]
+  }
+]

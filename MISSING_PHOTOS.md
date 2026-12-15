@@ -26,4 +26,12 @@ Folder B photos are pending an owner-supplied image-only copy. The available set
 
 ## Nearby place cards
 
-These places currently use text cards: Netrani Island, Idagunji, Karikal Beach, Apsarakonda Falls, Sharavati Kandla Mangrove Boardwalk and Kasarkod Eco Beach, Mirjan Fort, Gokarna, Kollur, and Jog Falls. No external photos were added because a reuse licence has not been verified for these cards.
+- idagunji: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcCrMfFi62mFaM-yphOpCIdKuEhVbVEp-b6vCxc46uvw&s=10
+- karikal: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREbtxG9E6izgFxlWcbj26ZjV1vvM8lrla6YdLhNVsyOA&s=10
+- apsarakonda: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2GZsuz4OUR5sewKBhAbzpu0Cs9Mnhxjp3Dknnfk9qKg&s=10
+- mangrove: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGJx_XNbs2z-EKlImmncCiI_pZx4mkTVk9xupXRr5sbQ&s=10
+- netrani: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSBrk0pw688-F1X4aKPlz235_H_iI3f9k632TKLnHNXg&s=10
+- mirjan: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNrxYyw1NS4mVzqrPK2lt72LJWlZtXAzDy8OggrEDXHg&s=10
+- kollur: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQa8uBuyCD3NUFGLXfyCa7Uyu5tF3Rq1Dj9iolgCIMQpA&s=10
+- gokarna: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHCmHLqe4_Wdz1V_aEVM9h7iwmagEWk7JKvxjtZOXUmQ&s=10
+- jog: Text tile. The supplied photo could not be loaded. https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkRdoOrnKtyNEke9Wrwy9UtncW5xoiGr3YdwcU90xY9Q&s=10

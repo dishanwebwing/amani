@@ -8,5 +8,4 @@ Shiva statue photo supplied by the owner; photographer not identified; permissio
 
 ## Nearby place cards
 
-- Murudeshwar Temple: nearby-temple-statue-02, supplied by the owner for use on the Amani site. No public licence recorded.
-- Murudeshwar Beach: exterior-aerial-beach-01, supplied by the owner for use on the Amani site. No public licence recorded.
+- Temple and beach photos supplied by Amani Beach Home Stay.

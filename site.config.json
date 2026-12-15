@@ -11,37 +11,6 @@
     "rooms": "Eight room types",
     "nearby": "near the Murudeshwar temple, Shiva statue and Rajagopuram"
   },
-  "nearby": [
-    {
-      "name": "Murudeshwar Temple",
-      "mapQuery": "Murudeshwar Temple",
-      "distance": "About 1 km, 13 min walk",
-      "note": "The temple on the headland, beside the Arabian Sea.",
-      "distanceSource": "Google Maps, 2026-12-15"
-    },
-    {
-      "name": "Shiva Statue",
-      "mapQuery": "Shiva Statue Murudeshwar",
-      "photo": "nearby-shiva-statue-01",
-      "distance": "In the temple complex, about 1 km",
-      "note": "The seated Shiva statue beside the temple.",
-      "distanceSource": "Google Maps, 2026-12-15"
-    },
-    {
-      "name": "Rajagopuram",
-      "mapQuery": "Rajagopuram Murudeshwar",
-      "distance": "At the temple entrance, about 1 km",
-      "note": "The temple's tall gateway tower.",
-      "distanceSource": "Google Maps, 2026-12-15"
-    },
-    {
-      "name": "Murudeshwar Beach",
-      "mapQuery": "Murudeshwar Beach",
-      "photo": "exterior-aerial-beach-01",
-      "distance": "TODO",
-      "note": "The shore along Naveen Beach Road."
-    }
-  ],
   "film": {
     "id": "Jxwldnko0Zg",
     "duration": "1:20",

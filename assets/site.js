@@ -320,7 +320,44 @@ function home() {
 
   reviewSlider();
   stripArrows(query("#reel-strip"), "reel");
-  stripArrows(query("#nearby-cards"), "nearby place");
+  const nearby = query("#nearby-cards");
+  stripArrows(nearby, "nearby place");
+  enableMouseDrag(nearby);
+}
+
+function enableMouseDrag(track) {
+  let gesture;
+  let suppressClick = false;
+  track.addEventListener("dragstart", event => event.preventDefault());
+  track.addEventListener("pointerdown", event => {
+    suppressClick = false;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    gesture = {id: event.pointerId, start: event.clientX, left: track.scrollLeft};
+  });
+  track.addEventListener("pointermove", event => {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const delta = event.clientX - gesture.start;
+    if (!suppressClick && Math.abs(delta) < 5) return;
+    if (!suppressClick) {
+      suppressClick = true;
+      track.classList.add("is-dragging");
+      track.setPointerCapture(event.pointerId);
+    }
+    track.scrollLeft = gesture.left - delta;
+  });
+  const end = () => {
+    gesture = undefined;
+    track.classList.remove("is-dragging");
+  };
+  track.addEventListener("pointerup", end);
+  track.addEventListener("pointercancel", end);
+  track.addEventListener("pointerleave", () => { if (!suppressClick) end(); });
+  track.addEventListener("click", event => {
+    if (!suppressClick || event.detail === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClick = false;
+  }, true);
 }
 
 function stripArrows(track, label) {

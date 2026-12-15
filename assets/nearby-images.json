@@ -17,7 +17,11 @@
         "width": 1200,
         "height": 900
       }
-    ]
+    ],
+    "jpeg": "assets/img/nearby-temple-statue-02-640.jpg",
+    "width": 640,
+    "height": 480,
+    "focus": "50% 40%"
   },
   "beach": {
     "file": "assets/img/exterior-aerial-beach-01-640.webp",
@@ -37,6 +41,10 @@
         "width": 1200,
         "height": 675
       }
-    ]
+    ],
+    "jpeg": "assets/img/exterior-aerial-beach-01-640.jpg",
+    "width": 640,
+    "height": 360,
+    "focus": "50% 40%"
   }
 }

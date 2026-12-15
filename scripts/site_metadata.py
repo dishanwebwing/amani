@@ -4,6 +4,7 @@ import json
 import re
 from pathlib import Path
 from urllib.parse import urljoin
+from build_nearby_pages import build_pages
 from site_fallbacks import add_page_features, save_text
 
 PAGES = {
@@ -111,7 +112,8 @@ def sync(root):
     pin = config["map"]
     hotel["geo"] = {"@type": "GeoCoordinates", "latitude": pin["lat"], "longitude": pin["lng"]}
     hotel["hasMap"] = pin["placeLink"]
-    guide = json.loads((root / "assets" / "local-guide.json").read_text(encoding="utf-8"))
+    places = json.loads((root / "assets" / "nearby-places.json").read_text(encoding="utf-8"))
+    faq = json.loads((root / "assets" / "faq.json").read_text(encoding="utf-8"))
     nearby_images = json.loads((root / "assets" / "nearby-images.json").read_text(encoding="utf-8"))
     schema = json.dumps(hotel, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     public_urls = []
@@ -195,8 +197,12 @@ def sync(root):
             document = document.replace("  <title>", preload + "  <title>", 1)
             document = re.sub(r'<section class="hero(?: has-photo)?" id="hero-layout">',
                               lambda _: '<section class="hero' + (' has-photo' if hero else '') + '" id="hero-layout">', document, count=1)
-        save_text(path, add_page_features(document, file, config, manifest, listing, rooms, guide, PAGES, nearby_images))
+        save_text(path, add_page_features(document, file, config, manifest, listing, rooms, places, faq, nearby_images))
 
+    def render_shell(document, file):
+        return add_page_features(document, file, config, manifest, listing, rooms, places, faq, nearby_images)
+
+    public_urls.extend(build_pages(root, places, nearby_images, config, image_url, FAVICONS, render_shell))
     (root / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n", encoding="utf-8"
     )
