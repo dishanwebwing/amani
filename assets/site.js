@@ -160,7 +160,10 @@ function footerMarkup() {
     .filter(([, time]) => confirmed(time)).map(([label, time]) => label + " " + time.replace(/:00(?=\s)/, "")).join(" &middot; ");
   const sections = [["Stay","index.html"],["Rooms","rooms.html"],["Property","property.html"],
     ["Gallery","gallery.html"],["Reviews","index.html#reviews-section"],["Nearby","nearby.html"],["Contact","contact.html"]];
-  return '<svg class="footer-wave" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q100 25 200 10T400 10T600 10T800 10T1000 10T1200 10T1400 10T1600 10"/><path d="M0 17Q100 2 200 17T400 17T600 17T800 17T1000 17T1200 17T1400 17T1600 17"/></svg><div class="wrap footer-inner"><div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
+  return '<div class="coastal-art coastal-art-footer" aria-hidden="true">' +
+    '<img class="coastal-illustration decor-coastal-shoreline" src="/assets/decorations/webp/coastal-shoreline.webp" alt="" width="1280" height="404" loading="lazy" decoding="async">' +
+    '<img class="coastal-illustration decor-coastal-seabed" src="/assets/decorations/webp/coastal-seabed.webp" alt="" width="420" height="157" loading="lazy" decoding="async"></div>' +
+    '<svg class="footer-wave" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q100 25 200 10T400 10T600 10T800 10T1000 10T1200 10T1400 10T1600 10"/><path d="M0 17Q100 2 200 17T400 17T600 17T800 17T1000 17T1200 17T1400 17T1600 17"/></svg><div class="wrap footer-inner"><div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
     '<img src="assets/img/logo-mark.png" srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="56" height="56" alt=""></a>' +
     '<div><strong>' + esc(config.name) + '</strong><p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p>' +
     (confirmed(config.tagline) ? '<p>' + esc(config.tagline.replace(/\.?$/, ".")) + '</p>' : '') + '</div></div>' +

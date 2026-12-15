@@ -4,6 +4,7 @@ from html import escape
 from datetime import date
 import json
 from build_nearby_pages import card, index_groups, whatsapp_link
+from site_decorations import decorate
 
 
 def save_text(path, text):
@@ -182,6 +183,7 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
               link(config["map"]["directionsLink"], "Get directions", "btn") +
               '</div><a href="nearby.html">Nearby</a></div></noscript>')
     document = re.sub(r'<!-- fallback-footer:start -->.*?<!-- fallback-footer:end -->', '', document, flags=re.S)
-    return document.replace('<footer class="site-footer dark" id="site-footer">',
+    document = document.replace('<footer class="site-footer dark" id="site-footer">',
         '<footer class="site-footer dark" id="site-footer"><!-- fallback-footer:start -->' +
         footer + '<!-- fallback-footer:end -->', 1)
+    return decorate(document, file)
