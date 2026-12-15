@@ -818,3 +818,25 @@ html { scroll-padding-top:env(safe-area-inset-top,0px); }
     gap: 2px;
   }
 }
+
+/* Temple distance beneath the hero tagline. */
+.hero-copy .hero-location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: 16px;
+  color: var(--pearl);
+  font: 600 12px/1.5 var(--sans);
+  letter-spacing: .08em;
+  text-shadow: 0 2px 8px var(--abyss), 0 0 16px var(--abyss);
+}
+.hero-location > svg { flex: none; color: var(--coral); }
+.hero-location-distance { display: block; white-space: nowrap; }
+.hero-location-distance strong {
+  color: var(--coral);
+  font-size: clamp(18px, 1.6vw, 23px);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.hero-location-temple { display: block; margin-top: 2px; font-size: clamp(10px, .85vw, 12px); }

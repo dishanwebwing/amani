@@ -174,6 +174,20 @@ def sync(root):
                 subline += " " + tagline.rstrip(".") + "."
             document = re.sub(r'<p id="hero-subline">[^<]*</p>',
                               lambda _: f'<p id="hero-subline">{html.escape(subline)}</p>', document, count=1)
+            location = (
+                '<p class="hero-location" id="hero-location">'
+                '<svg width="20" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/>'
+                '<circle cx="12" cy="10" r="2.5"/></svg>'
+                '<span><span class="hero-location-distance"><strong>500 M</strong> &bull; '
+                '<strong>5 MIN WALK</strong></span> '
+                '<span class="hero-location-temple">FROM MURUDESHWAR TEMPLE</span></span></p>'
+            )
+            document = re.sub(r'\n    <p class="hero-location" id="hero-location">.*?</p>', '',
+                              document, count=1, flags=re.S)
+            document = document.replace('</p>\n    <p class="kannada" id="hero-kannada"',
+                                        '</p>\n    ' + location + '\n    <p class="kannada" id="hero-kannada"', 1)
             document = re.sub(r'(<p class="kannada" id="hero-kannada" lang="kn">)[^<]*</p>',
                               lambda match: match[1] + html.escape(config["kannadaName"]) + "</p>", document, count=1)
             markup, preload = hero_markup(hero) if hero else ('<div class="hero-photo" id="hero-photo" hidden></div>', "")
