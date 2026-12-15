@@ -847,121 +847,142 @@ html { scroll-padding-top:env(safe-area-inset-top,0px); }
 .site-footer > .footer-inner,
 .site-footer .fallback-footer { position: relative; z-index: 1; }
 .coastal-art {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  overflow: clip;
-  pointer-events: none;
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden; overflow: clip; pointer-events: none;
 }
 .coastal-illustration {
-  position: absolute;
-  width: var(--art-size);
-  max-width: none;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
+  position: absolute; width: var(--art-size); max-width: none; height: auto;
+  pointer-events: none; user-select: none;
 }
 .decor-palm-frond {
-  --art-size: clamp(140px, 12vw, 180px);
-  top: -70px; left: -45px; opacity: .4;
+  --art-size: clamp(220px, 17vw, 245px);
+  top: -140px; left: -60px; opacity: .4;
 }
 .decor-seabirds {
-  --art-size: clamp(70px, 7vw, 105px);
-  top: 18px; right: 14px; opacity: .65;
+  --art-size: clamp(110px, 10vw, 140px);
+  top: 8px; right: 8px; opacity: .65;
 }
 .decor-conch-starfish {
-  --art-size: clamp(80px, 7vw, 105px);
-  top: 18px; right: 12px; opacity: .7;
+  --art-size: clamp(120px, 10vw, 145px);
+  top: 4px; right: 6px; opacity: .7;
 }
 .decor-tropical-fish {
-  --art-size: clamp(70px, 6vw, 95px);
-  bottom: 12px; left: 8px; opacity: .7;
+  --art-size: clamp(110px, 9vw, 130px);
+  bottom: 8px; left: 4px; opacity: .7;
 }
 .decor-turquoise-wave {
-  --art-size: clamp(100px, 11vw, 155px);
-  bottom: 8px; left: 6px; opacity: .45;
+  --art-size: clamp(160px, 15vw, 210px);
+  bottom: 4px; left: 4px; opacity: .45;
 }
 .decor-hibiscus-leaves {
-  --art-size: clamp(100px, 10vw, 135px);
-  top: 6px; right: -12px; opacity: .4;
+  --art-size: clamp(150px, 13vw, 185px);
+  top: -35px; right: -16px; opacity: .4;
 }
 .decor-orange-starfish {
-  --art-size: clamp(45px, 4vw, 60px);
-  top: 22px; right: 22px; opacity: .75;
+  --art-size: clamp(75px, 6vw, 85px);
+  top: 8px; right: 12px; opacity: .75;
 }
 .decor-seashell-trio {
-  --art-size: clamp(70px, 7vw, 95px);
-  bottom: 10px; left: 10px; opacity: .65;
+  --art-size: clamp(110px, 9vw, 130px);
+  bottom: 2px; left: 4px; opacity: .65;
 }
 .decor-seaweed-bubbles {
-  --art-size: clamp(90px, 9vw, 125px);
-  top: 12px; right: -12px; opacity: .45;
+  --art-size: clamp(140px, 12vw, 170px);
+  top: 2px; right: -18px; opacity: .45;
 }
 .decor-fishing-boat {
-  --art-size: clamp(180px, 18vw, 250px);
-  bottom: 12px; right: 8px; opacity: .65;
+  --art-size: clamp(280px, 24vw, 335px);
+  bottom: 6px; right: 4px; opacity: .65;
 }
 .decor-nautical-rope {
-  --art-size: clamp(100px, 10vw, 145px);
-  bottom: 18px; left: 12px; opacity: .45;
+  --art-size: clamp(160px, 15vw, 200px);
+  top: 20px; right: 12px; opacity: .45;
 }
-[data-page="index.html"] .decor-fishing-boat { top: 2px; bottom: auto; right: 4px; }
-[data-page="index.html"] .decor-nautical-rope { top: 28px; bottom: auto; right: 280px; left: auto; }
 .decor-kelp-shells {
-  --art-size: clamp(100px, 7vw, 110px);
-  bottom: 2px; left: -20px; opacity: .4;
+  --art-size: clamp(150px, 11vw, 155px);
+  bottom: 2px; right: -18px; opacity: .4;
 }
-.coastal-art-footer { top: -88px; mask-image: linear-gradient(to bottom, transparent, #000 36px); }
+[data-page="index.html"] .decor-fishing-boat { top: 0; bottom: auto; }
+[data-page="index.html"] .decor-nautical-rope { top: 28px; right: 375px; }
+[data-page="contact.html"] [data-coastal="page-contact"] .decor-fishing-boat { left: 6px; right: auto; }
+[data-coastal="page-property"] .decor-seabirds { top: auto; bottom: 4px; right: 6px; }
+[data-coastal="page-gallery"] .decor-palm-frond { top: -55px; left: auto; right: -35px; }
+[data-coastal="page-404"] .decor-turquoise-wave { right: 6px; left: auto; }
+/* Destination imagery uses the page margins and the clear space beside stay actions. */
+[data-coastal^="destination-"] > .coastal-art .decor-palm-frond {
+  top: 8px;
+  left: calc(max(var(--gutter), (100% - 1240px) / 2) - var(--art-size) - 10px);
+}
+[data-coastal^="destination-"] > .coastal-art .decor-hibiscus-leaves { top: -100px; }
+[data-coastal^="destination-"] > .coastal-art .decor-seabirds { top: -8px; }
+[data-coastal^="destination-"] > .coastal-art .decor-tropical-fish { top: 0; bottom: auto; left: auto; right: 6px; }
+[data-coastal^="destination-"] > .coastal-art .decor-kelp-shells { top: -25px; bottom: auto; }
+[data-coastal^="stay-"] .coastal-illustration { top: auto; bottom: 4px; left: auto; right: 8px; }
+[data-coastal="stay-karikal"] .decor-turquoise-wave,
+[data-coastal="stay-jog"] .decor-turquoise-wave { right: -12px; }
+/* Keep both footer accents inside its existing height on every public page. */
+.coastal-art-footer { inset: 0; }
 .decor-coastal-shoreline {
-  --art-size: clamp(400px, 40vw, 600px);
-  bottom: calc(100% - 88px); right: -12px; opacity: .65;
+  --art-size: clamp(650px, 57vw, 810px);
+  top: 0; right: -30px; transform: translateY(calc(56px - 100%)); opacity: .65;
+  mask-image: linear-gradient(to top, #000 24px, transparent 56px);
 }
 .decor-coastal-seabed {
-  --art-size: clamp(150px, 14vw, 200px);
-  top: 94px; left: -12px; opacity: .45;
+  --art-size: clamp(240px, 19vw, 270px);
+  top: 0; left: -22px; opacity: .45;
 }
-/* These pages end with links or cards, leaving no clear space above the footer. */
-body:not([data-page="index.html"]):not([data-page="contact.html"]) .decor-coastal-shoreline { display: none; }
 @media (min-width: 640px) and (max-width: 1100px) {
-  .decor-palm-frond { --art-size: 125px; top: -60px; left: -30px; }
-  .decor-seabirds { --art-size: 75px; }
-  .decor-conch-starfish { --art-size: 75px; }
-  .decor-tropical-fish { --art-size: 65px; }
-  .decor-turquoise-wave { --art-size: 110px; }
-  .decor-hibiscus-leaves { --art-size: 90px; }
-  .decor-orange-starfish { --art-size: 45px; }
-  .decor-seashell-trio { --art-size: 65px; }
-  .decor-seaweed-bubbles { --art-size: 85px; }
-  .decor-fishing-boat { --art-size: 175px; }
-  .decor-nautical-rope { --art-size: 100px; }
-  .decor-kelp-shells { --art-size: 75px; }
-  .coastal-art-footer { top: -44px; }
-  .decor-coastal-shoreline { --art-size: 400px; bottom: calc(100% - 44px); }
-  .decor-coastal-seabed { top: 50px; }
-  .decor-coastal-seabed { --art-size: 150px; }
+  .decor-palm-frond { --art-size: 185px; top: -115px; left: -40px; }
+  .decor-seabirds { --art-size: 105px; }
+  .decor-conch-starfish { --art-size: 110px; }
+  .decor-tropical-fish { --art-size: 100px; }
+  .decor-turquoise-wave { --art-size: 155px; }
+  .decor-hibiscus-leaves { --art-size: 140px; top: -35px; }
+  .decor-orange-starfish { --art-size: 65px; }
+  .decor-seashell-trio { --art-size: 95px; }
+  .decor-seaweed-bubbles { --art-size: 125px; }
+  .decor-fishing-boat { --art-size: 250px; }
+  .decor-nautical-rope { --art-size: 150px; }
+  .decor-kelp-shells { --art-size: 115px; }
+  .decor-coastal-shoreline {
+    --art-size: 600px; transform: translateY(calc(24px - 100%));
+    mask-image: linear-gradient(to top, #000 8px, transparent 24px);
+  }
+  .decor-coastal-seabed { --art-size: 190px; top: -2px; }
+  [data-page="index.html"] .decor-nautical-rope { right: 275px; }
+  [data-page="index.html"] .decor-tropical-fish { left: auto; right: 4px; }
+}
+@media (max-width: 1100px) {
+  /* The destination photos occupy this upper corner at tablet and phone widths. */
+  [data-coastal^="destination-"] > .coastal-art { display: none; }
+}
+@media (min-width: 640px) and (max-width: 850px) {
+  [data-page="index.html"] .decor-turquoise-wave { --art-size: 135px; bottom: 0; }
+  [data-coastal="page-contact"] .decor-kelp-shells { top: 0; bottom: auto; right: -15px; }
 }
 @media (max-width: 850px) {
   [data-page="index.html"] .decor-nautical-rope { display: none; }
 }
 @media (max-width: 639px) {
-  .decor-palm-frond { --art-size: 95px; top: -35px; left: -25px; }
-  .decor-seabirds { --art-size: 55px; top: 8px; right: 6px; }
-  .decor-conch-starfish { --art-size: 48px; top: 4px; right: 6px; }
-  .decor-tropical-fish { --art-size: 50px; bottom: 6px; left: 4px; }
-  .decor-turquoise-wave { --art-size: 85px; bottom: 4px; }
-  .decor-hibiscus-leaves { --art-size: 50px; top: 0; right: -6px; }
-  .decor-orange-starfish { --art-size: 36px; top: 4px; right: 6px; }
-  .decor-seashell-trio { --art-size: 45px; bottom: 4px; left: 4px; }
-  .decor-seaweed-bubbles { --art-size: 55px; top: 4px; right: -6px; }
-  .decor-fishing-boat { --art-size: 90px; bottom: 5px; right: 4px; }
+  .decor-palm-frond { --art-size: 125px; top: -70px; left: -35px; }
+  .decor-seabirds { --art-size: 75px; top: 0; right: 4px; }
+  .decor-conch-starfish { --art-size: 75px; top: -10px; right: 4px; }
+  .decor-tropical-fish { --art-size: 70px; bottom: 4px; left: 2px; }
+  .decor-turquoise-wave { --art-size: 110px; bottom: 2px; }
+  .decor-hibiscus-leaves { --art-size: 95px; top: -48px; right: -8px; }
+  .decor-orange-starfish { --art-size: 45px; top: 0; right: 6px; }
+  .decor-seashell-trio { --art-size: 70px; bottom: 2px; left: 2px; }
+  .decor-seaweed-bubbles { --art-size: 90px; top: -8px; right: -10px; }
+  .decor-fishing-boat { --art-size: 170px; bottom: 4px; right: -45px; }
   [data-page="index.html"] .decor-fishing-boat { top: auto; bottom: 4px; }
-  .decor-nautical-rope { --art-size: 70px; bottom: 6px; }
-  .decor-kelp-shells { --art-size: 65px; bottom: 2px; left: -15px; }
-  .coastal-art-footer { top: -44px; mask-image: linear-gradient(to bottom, transparent, #000 20px); }
+  .decor-nautical-rope { --art-size: 100px; top: 4px; right: 6px; }
+  .decor-kelp-shells { --art-size: 85px; bottom: 2px; right: -15px; }
+  [data-page="contact.html"] [data-coastal="page-contact"] .decor-fishing-boat { left: -35px; }
+  [data-coastal^="stay-"] .coastal-illustration { top: auto; bottom: 4px; right: 0; left: auto; }
   .decor-coastal-shoreline {
-    --art-size: clamp(240px, 80vw, 340px);
-    bottom: calc(100% - 44px);
+    --art-size: clamp(360px, 100vw, 420px);
+    right: -12px; transform: translateY(calc(44px - 100%));
+    mask-image: linear-gradient(to top, #000 18px, transparent 44px);
   }
-  .decor-coastal-seabed { --art-size: 80px; top: 150px; left: -16px; }
+  .decor-coastal-seabed { --art-size: 135px; top: 105px; left: -65px; }
 }

@@ -30,11 +30,27 @@ SECTIONS = {
 }
 
 PAGES = {
-    "rooms.html": "rooms-preview",
-    "property.html": "property-preview",
-    "gallery.html": "film-section",
-    "nearby.html": "nearby-section",
-    "contact.html": "find-us-section",
+    "rooms.html": ("palm-frond", "conch-starfish", "tropical-fish"),
+    "property.html": ("hibiscus-leaves", "seabirds"),
+    "gallery.html": ("palm-frond", "turquoise-wave"),
+    "nearby.html": ("fishing-boat", "nautical-rope"),
+    "contact.html": ("kelp-shells", "fishing-boat"),
+    "404.html": ("seabirds", "turquoise-wave"),
+}
+
+# Each destination has a corner accent and a separate, compact stay-section accent.
+DESTINATIONS = {
+    "beach": ("palm-frond", "conch-starfish"),
+    "karikal": ("seabirds", "turquoise-wave"),
+    "gokarna": ("palm-frond", "seashell-trio"),
+    "netrani": ("tropical-fish", "seaweed-bubbles"),
+    "temple": ("palm-frond", "seabirds"),
+    "idagunji": ("hibiscus-leaves", "seashell-trio"),
+    "kollur": ("hibiscus-leaves", "seabirds"),
+    "mirjan": ("hibiscus-leaves", "nautical-rope"),
+    "apsarakonda": ("hibiscus-leaves", "seabirds"),
+    "mangrove": ("kelp-shells", "seabirds"),
+    "jog": ("seabirds", "turquoise-wave"),
 }
 
 
@@ -56,18 +72,32 @@ def layer(names, footer=False):
 def decorate(document, file):
     document = re.sub(r'<!-- coastal-art:start -->.*?<!-- coastal-art:end -->',
                       '', document, flags=re.S)
+    document = re.sub(r' data-coastal="[^"]*"', '', document)
+    destination = file.removeprefix("nearby-").removesuffix(".html")
+    destination_art = DESTINATIONS.get(destination)
 
     def section(match):
         tag = match[0]
         ident = re.search(r'id="([^"]+)"', tag)
         key = ident[1] if ident else ""
-        if file in PAGES and re.search(r'class="[^"]*\bpage-section\b', tag):
-            key = PAGES[file]
-        if key not in SECTIONS:
+        names = SECTIONS.get(key)
+        if re.search(r'class="[^"]*\bpage-section\b', tag):
+            key = "page-" + file.removesuffix(".html")
+            names = PAGES.get(file, ("seabirds", "seashell-trio"))
+        if destination_art and "destination-stay" in tag:
+            key = "stay-" + destination
+            names = (destination_art[1],)
+        if not names:
             return tag
-        tag = re.sub(r' data-coastal="[^"]*"', '', tag)
-        return tag[:-1] + f' data-coastal="{key}">' + layer(SECTIONS[key])
+        return tag[:-1] + f' data-coastal="{key}">' + layer(names)
 
     document = re.sub(r'<section\b[^>]*>', section, document)
+    if destination_art:
+        document = re.sub(
+            r'<main\b[^>]*>',
+            lambda match: match[0][:-1] + f' data-coastal="destination-{destination}">'
+            + layer((destination_art[0],)),
+            document, count=1,
+        )
     footer = '<footer class="site-footer dark" id="site-footer">'
     return document.replace(footer, footer + layer(("coastal-shoreline", "coastal-seabed"), footer=True), 1)
