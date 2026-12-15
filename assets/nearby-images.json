@@ -46,5 +46,95 @@
     "width": 640,
     "height": 360,
     "focus": "50% 40%"
+  },
+  "idagunji": {
+    "file": "assets/img/nearby/idagunji.webp",
+    "jpeg": "assets/img/nearby/idagunji.jpg",
+    "alt": "Entrance of the Idagunji Mahaganapati Temple",
+    "focus": "50% 45%",
+    "width": 400,
+    "height": 711,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "karikal": {
+    "file": "assets/img/nearby/karikal.webp",
+    "jpeg": "assets/img/nearby/karikal.jpg",
+    "alt": "Palm trees and rocks along the shore at Karikal Beach",
+    "focus": "50% 50%",
+    "width": 335,
+    "height": 597,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "apsarakonda": {
+    "file": "assets/img/nearby/apsarakonda.webp",
+    "jpeg": "assets/img/nearby/apsarakonda.jpg",
+    "alt": "Apsarakonda Falls dropping into a green pool in the forest",
+    "focus": "50% 40%",
+    "width": 335,
+    "height": 597,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "mangrove": {
+    "file": "assets/img/nearby/mangrove.webp",
+    "jpeg": "assets/img/nearby/mangrove.jpg",
+    "alt": "Boats on a river lined with coconut palms near Honnavar",
+    "focus": "50% 50%",
+    "width": 335,
+    "height": 597,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "netrani": {
+    "file": "assets/img/nearby/netrani.webp",
+    "jpeg": "assets/img/nearby/netrani.jpg",
+    "alt": "Divers and coral underwater near Netrani Island",
+    "focus": "50% 50%",
+    "width": 447,
+    "height": 447,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "mirjan": {
+    "file": "assets/img/nearby/mirjan.webp",
+    "jpeg": "assets/img/nearby/mirjan.jpg",
+    "alt": "Aerial view of Mirjan Fort and the green land around it",
+    "focus": "50% 55%",
+    "width": 494,
+    "height": 619,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "kollur": {
+    "file": "assets/img/nearby/kollur.webp",
+    "jpeg": "assets/img/nearby/kollur.jpg",
+    "alt": "Front of the Kollur Mookambika Temple with devotees",
+    "focus": "50% 55%",
+    "width": 515,
+    "height": 388,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "gokarna": {
+    "file": "assets/img/nearby/gokarna.webp",
+    "jpeg": "assets/img/nearby/gokarna.jpg",
+    "alt": "Aerial view of a curved beach on the Gokarna coast",
+    "focus": "50% 50%",
+    "width": 491,
+    "height": 623,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
+  },
+  "jog": {
+    "file": "assets/img/nearby/jog.webp",
+    "jpeg": "assets/img/nearby/jog.jpg",
+    "alt": "Jog Falls dropping into the gorge",
+    "focus": "50% 45%",
+    "width": 400,
+    "height": 500,
+    "credit": "Web image supplied by the owner, photographer unknown",
+    "licence": "Unknown"
   }
 }

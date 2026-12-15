@@ -129,11 +129,6 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
         ]
         story += '<dl class="guest-types">' + "".join(f'<dt>{label}</dt><dd>{line}</dd>' for label,line in profiles) + '</dl>'
         document = fill(document, "story-copy", story)
-        excerpt = next((r["text"].split("the beach is opposite",1)[1] for r in listing["reviews"]
-                        if "the beach is opposite" in r["text"]), "")
-        property_quote = ('<blockquote class="property-pull">“&hellip;the beach is opposite' +
-                          escape(excerpt) + '”<footer>Yumna K., Google review</footer></blockquote>') if excerpt else ""
-        document = fill(document, "property-quote", property_quote)
         document = fill(document, "review-summary", f'<span class="rating-number" aria-hidden="true">{rating}</span>'
                         f'<div>{stars(rating, "rating-stars")}<p>{rating} out of {listing["ratingScale"]} on Google, '
                         f'from {count:,} reviews</p><small>{checked}</small></div><a href="#reviews-section">Read what guests say</a>')
@@ -143,8 +138,13 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
                         link(listing["listingUrl"], f"Read all {count:,} reviews on Google"))
         document = fill(document, "review-cards", "".join(review_cards(listing["reviews"])))
         document = fill(document, "reel-cards", "".join(reel_cards(config)))
+        film_copy = re.search(r'<h2 id="film-heading">[^<]+</h2><p class="lead">([^<]+)</p>', document)[1]
         document = fill(document, "fallback-film",
-                        f'<noscript>{link("https://www.youtube.com/watch?v=" + config["film"]["id"], "Play the Amani film", "btn")}</noscript>',
+                        ('<noscript><section class="section dark"><div class="wrap">'
+                         '<h2>A glimpse of Amani</h2>'
+                         f'<p>{film_copy}</p>'
+                         + link("https://www.youtube.com/watch?v=" + config["film"]["id"], "Play the Amani film", "btn")
+                         + '</div></section></noscript>'),
                         '  </main>')
     if file in ("gallery.html", "property.html", "rooms.html"):
         selection = photos if file == "gallery.html" else [p for p in photos if p["section"] + ".html" == file]
