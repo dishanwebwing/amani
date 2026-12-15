@@ -1,6 +1,6 @@
 # Amani Beach Home Stay
 
-This static site includes Home, Rooms, Property, Gallery and Contact Us. It uses an availability enquiry dialog and a photo gallery with keyboard controls.
+This static site includes Home, Rooms, Property, Gallery and Contact Us. It handles availability enquiries on WhatsApp and includes a photo gallery with keyboard controls.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ From the project folder, run `python -m http.server 8000`, then open [http://loc
 ## Edit property details and colours
 
 - Edit `site.config.json` for the confirmed URL, tagline, story, address, directions, map link, contacts, check-in and check-out times, social links and booking settings.
-- Set WhatsApp to an international number with the country code. The forms use WhatsApp first, with email as the fallback. A populated `bookingLink` sends availability buttons directly to the booking engine.
+- Set WhatsApp to an international number with the country code. All Check availability buttons open a chat with that number. After changing it, run `python scripts/site_metadata.py` to refresh links in the static HTML.
 - Optional room prices use an object whose keys match the room group names and whose values are strings. Set `bestPriceOffer` only after the owner confirms the wording.
 - Flag an approved exterior photo as a hero in the photo catalogue to change the fallback still when the local montage is disabled.
 - Change the public name in `site.config.json`. Run `python scripts/site_metadata.py` to refresh page metadata, Hotel JSON-LD, the homepage hero preload, robots.txt and the sitemap before deployment.

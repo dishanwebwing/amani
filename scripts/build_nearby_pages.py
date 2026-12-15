@@ -21,6 +21,11 @@ def external(url, label, css=""):
     return f'<a href="{escape(url)}" target="_blank" rel="noopener"{classes}>{escape(label)}</a>'
 
 
+def whatsapp_link(config, label="Check availability", css="btn btn-book"):
+    number = re.sub(r"\D", "", config.get("whatsapp") or "")
+    return external(f"https://wa.me/{number}", label, css) if number else ""
+
+
 def structured(data):
     encoded = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("<", r"\u003c")
     return f'<script type="application/ld+json">{encoded}</script>'
@@ -70,7 +75,7 @@ def article(place, photo, previous, following, config):
     directions = "https://www.google.com/maps/dir/?" + urlencode(
         {"api": 1, "origin": "14.1007547,74.4874186", "destination": query})
     directions_link = external(directions, "Directions from Amani")
-    booking = external(config["bookingLink"], "Check availability", "btn btn-book")
+    booking = whatsapp_link(config)
     phone = escape(config["phone"])
     tel = re.sub(r"[^+\d]", "", config["phone"])
     name = escape(place["name"])

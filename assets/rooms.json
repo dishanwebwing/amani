@@ -1,6 +1,5 @@
 {
-  "_readme": "Room categories copied from the hotel's own booking engine (read on 15 Dec 2026). Prices are deliberately NOT stored: the booking engine shows live prices and they change by date and guests. 'images' are file stems in assets/img (they resolve through assets/images.json). photoConfirmed=false means the photo was matched by look only, because the room-named Drive folders hold videos, not stills. The site shows a small 'Representative photo' caption on those cards. Set photoConfirmed to true once the owner confirms the photo shows that room; the caption then disappears. All 8 categories are shown on both the Home and Rooms pages.",
-  "source": "https://www.secure-booking-engine.com/accounts/sij6ZONfohnjwKaAv7OpNA/properties/wjwvHmo8fgV0U9BfRg3L3w/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/hFlVqltl5j-TP5o2cNwYsg/#!/rooms",
+  "_readme": "Room categories copied from the hotel's own booking engine (read on 15 Dec 2026). Prices are deliberately not stored. Ask us about rates and availability on WhatsApp. 'images' are file stems in assets/img (they resolve through assets/images.json). photoConfirmed=false means the photo was matched by look only, because the room-named Drive folders hold videos, not stills. The site shows a small 'Representative photo' caption on those cards. Set photoConfirmed to true once the owner confirms the photo shows that room; the caption then disappears. All 8 categories are shown on both the Home and Rooms pages.",
   "captionWhenUnconfirmed": "Representative photo",
   "rooms": [
     {

@@ -9,10 +9,10 @@ from site_fallbacks import add_page_features, save_text
 
 PAGES = {
     "index.html": ("", "{name}, {locality}: eight room types for 2 to 14 guests, Arabian Sea views, near the beach and the Murudeshwar temple. {rating} on Google."),
-    "rooms.html": ("Rooms", "Eight room types at {name}, {locality}, sleeping 2 to 14 guests. See photos and capacity, then check prices on our booking page."),
+    "rooms.html": ("Rooms", "Eight room types at {name}, {locality}, sleeping 2 to 14 guests. See photos and capacity. Ask us about rates and availability on WhatsApp."),
     "property.html": ("Property", "Photos of {name} in {locality}: the building, the courtyard and fire pit, the entrance sign and aerial views of the shore."),
     "gallery.html": ("Gallery", "Photos of the rooms, bathrooms, reception and Murudeshwar surroundings at {name}."),
-    "contact.html": ("Contact and directions", "Call, WhatsApp or email {name} on Naveen Beach Road, {locality}. Find us on the map and check availability online."),
+    "contact.html": ("Contact and directions", "Call, WhatsApp or email {name} on Naveen Beach Road, {locality}. Find us on the map. Ask us about rates and availability on WhatsApp."),
     "nearby.html": ("Around Murudeshwar", "Murudeshwar Temple, the beach, Netrani Island, Idagunji, Gokarna, Kollur and Jog Falls: distances from {name}, with visiting tips."),
     "404.html": ("Page not found", "The requested page could not be found."),
 }

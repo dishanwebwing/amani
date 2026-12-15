@@ -24,7 +24,7 @@ function external(href, label, attrs = "") {
 }
 
 function booking(label = "Check availability") {
-  return confirmed(config.bookingLink) ? external(config.bookingLink, label, 'class="btn btn-book"') : "";
+  return whatsapp(label, 'class="btn btn-book"');
 }
 
 function call(label = config.phone) {
@@ -32,7 +32,8 @@ function call(label = config.phone) {
 }
 
 function whatsapp(label = "Ask on WhatsApp", attrs = "") {
-  return confirmed(config.whatsapp) ? external("https://wa.me/" + config.whatsapp.replace(/\D/g, ""), label, attrs) : "";
+  const number = confirmed(config.whatsapp) ? config.whatsapp.replace(/\D/g, "") : "";
+  return number ? external("https://wa.me/" + number, label, attrs) : "";
 }
 
 function socials() {

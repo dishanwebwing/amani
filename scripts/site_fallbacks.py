@@ -3,7 +3,7 @@ import re
 from html import escape
 from datetime import date
 import json
-from build_nearby_pages import card, index_groups
+from build_nearby_pages import card, index_groups, whatsapp_link
 
 
 def save_text(path, text):
@@ -38,8 +38,9 @@ def contacts(config):
     if config["phone"] not in ("", "TODO"):
         number = re.sub(r"[^+\d]", "", config["phone"])
         details.append(f'<a href="tel:{number}">{escape(config["phone"])}</a>')
-    if config["whatsapp"] not in ("", "TODO"):
-        details.append(link("https://wa.me/" + re.sub(r"\D", "", config["whatsapp"]), "Ask on WhatsApp"))
+    chat = whatsapp_link(config, "Ask on WhatsApp", "")
+    if chat:
+        details.append(chat)
     if config["email"] not in ("", "TODO"):
         address = escape(config["email"])
         details.append(f'<a href="mailto:{address}">{address}</a>')
@@ -86,7 +87,7 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
              ("Gallery","gallery.html"),("Reviews","index.html#reviews-section"),("Contact","contact.html")]
     nav = "".join(f'<a href="{path}">{label}</a>' for label, path in paths)
     document = fill(document, "fallback-nav", f'<noscript><nav class="wrap fallback-nav" aria-label="Main navigation">'
-                    f'{nav}</nav></noscript>', '  <p class="wrap" id="load-error"')
+                    f'{nav}{whatsapp_link(config)}</nav></noscript>', '  <p class="wrap" id="load-error"')
     if file == "index.html":
         chosen = {re.sub(r"-\d+\.[^.]+$", "", p["file"].rsplit("/",1)[-1]):p for p in photos}
         def photo_grid(stems):
@@ -95,7 +96,7 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
             return fill(doc,key,'<noscript>' + body + '</noscript>',anchor)
         cards = "".join(f'<article><h3>{escape(r["name"])}</h3>{image(chosen[r["images"][0]])}'
                         f'<p>Sleeps up to {r["sleeps"]}. {escape("Representative photo" if not r["photoConfirmed"] else "")}</p>'
-                        f'{link(config["bookingLink"], "Check availability", "btn btn-book")}</article>'
+                        f'{whatsapp_link(config)}</article>'
                         for r in rooms if r["images"][0] in chosen)
         for key,anchor,body in [
             ("home-story-photo", '<div class="story-visual" id="story-photo">', photo_grid(["exterior-front-sunny-01"])),
@@ -112,8 +113,7 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
                  ("Guests", f"Sleeps {floor} to {ceiling} per room"))
         entries = "".join(f'<div><span>{label}</span><strong>{escape(value)}</strong></div>'
                           for label, value in facts if value not in ("TODO", ""))
-        if config["bookingLink"] not in ("TODO", ""):
-            entries += link(config["bookingLink"], "Check availability", "btn btn-book")
+        entries += whatsapp_link(config)
         document = fill(document, "hero-facts", entries)
         from_date = date.fromisoformat(listing["capturedOn"])
         checked = f"Google rating, checked {from_date.day} {from_date:%b %Y}"
@@ -164,17 +164,17 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
                    '<li><strong>By air.</strong> The nearest airport is Mangaluru.</li></ul>'
                    '<a class="btn" href="nearby.html">Places to visit near Murudeshwar</a>'
                    '<h2>Booking tips</h2><ul><li>Book early for weekends, long weekends, Diwali, Christmas and New Year.</li>'
-                   '<li>Call or WhatsApp if you have questions about a group stay.</li>'
-                   '<li>Prices and live availability are on our booking page.</li></ul><h2>Questions guests ask</h2>' +
+                   '<li>Message us on WhatsApp if you have questions about a group stay.</li>'
+                   '<li>Ask us about rates and availability on WhatsApp.</li></ul><h2>Questions guests ask</h2>' +
                    details + '</section>' + structured_data("FAQPage", faq))
         document = fill(document, "contact-guide", content)
     if file == "nearby.html":
         grids, item_list = index_groups(places, nearby_images, config["url"].rstrip("/") + "/")
         intro = ('<p class="lead">Amani Beach Home Stay is on Naveen Beach Road in Murudeshwar (also spelled Murdeshwar). Distances below are from Amani, taken from Google Maps on 15 December 2026. Travel times change with traffic and season, so check before you set out.</p>'
                  '<p>October to February is the pleasant season, with calmer seas. In the monsoon, from June to September, the sea is rough, and swimming and water sports are restricted.</p>')
-        closing = '<p>Planning your trip? Call or WhatsApp us, or check availability online.</p>'
+        closing = '<p>Ask us about rates and availability on WhatsApp.</p>'
         document = fill(document, "local-guide", '<div class="guide">' + intro + grids + closing +
-                        contacts(config) + link(config["bookingLink"], "Check availability", "btn btn-book") +
+                        contacts(config) + whatsapp_link(config) +
                         '</div>' + item_list)
         document = re.sub(r'<!-- contact-(?:guide|times):start -->.*?<!-- contact-(?:guide|times):end -->', '', document, flags=re.S)
     footer = ('<noscript><div class="wrap fallback-footer"><p>' + escape(config["name"]) +

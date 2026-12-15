@@ -196,7 +196,7 @@ dialog::backdrop { background: rgb(11 31 51 / .86); }
   .mobile-actions { display: flex; position: fixed; bottom: 0; left:0;right:0; z-index: 6; min-height: calc(56px + env(safe-area-inset-bottom)); align-items: center; gap: 6px; padding: 5px 10px calc(5px + env(safe-area-inset-bottom)); }
   .mobile-actions a { display: grid; place-items: center; min-height: 44px; text-decoration: none; font-size: 13px; font-weight: 700; border: 1px solid var(--label); border-radius: var(--button); line-height: 1.2; }
   .mobile-actions a[href^="tel:"] { width: 84px; }
-  .mobile-actions a[href^="https://wa.me/"] { width: 104px; }
+  .mobile-actions a[href^="https://wa.me/"]:not(.btn-book) { width: 104px; }
   .mobile-actions .btn-book { flex: 1; border-color: var(--coral); padding: 5px; }
   .hero { min-height:clamp(575px,79vh,690px);min-height:clamp(575px,79svh,690px); padding-bottom: 120px; }
   .hero-facts { bottom: -96px; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px; gap: 4px; }
@@ -222,7 +222,7 @@ dialog::backdrop { background: rgb(11 31 51 / .86); }
 }
 @media (max-width: 375px) {
   .mobile-actions a[href^="tel:"] { width: 62px; }
-  .mobile-actions a[href^="https://wa.me/"] { width: 82px; }
+  .mobile-actions a[href^="https://wa.me/"]:not(.btn-book) { width: 82px; }
 }
 #rooms-preview .room-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 30px 20px; }
 #rooms-preview .room-card { display: flex; flex-direction: column; align-items: flex-start; }
