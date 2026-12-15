@@ -47,11 +47,16 @@ function byStem(stem) {
 function picture(photo, sizes = imageSizes, { eager = false, frame = false } = {}) {
   const variants = photo.variants;
   const srcset = format => variants.map(v => esc(v[format]) + " " + v.width + "w").join(", ");
-  const standard = variants.find(v => v.width >= 1200) || variants.at(-1);
+  const standard = variants.find(v => v.width >= 1200) || variants[variants.length - 1];
+  // Small card images use at most the 1200px candidate, including on high-DPR phones.
+  const mobile = frame ? variants.filter(v => v.width <= 1200) : [];
+  const mobileSources = mobile.length ? ["webp", "jpeg"].map(format =>
+    '<source media="(max-width: 850px)" type="image/' + format + '" srcset="' +
+    mobile.map(v => esc(v[format]) + " " + v.width + "w").join(", ") + '" sizes="' + sizes + '">').join("") : "";
   const ratio = Number(photo.width) + " / " + Number(photo.height);
   const focus = /^\d{1,3}% \d{1,3}%$/.test(photo.focus || "") ? ";--focus:" + photo.focus : "";
   return '<picture style="--photo-ratio:' + ratio + focus + '"' + (frame ? ' class="photo-frame"' : '') +
-    '><source type="image/webp" srcset="' + srcset("webp") + '" sizes="' + sizes
+    '>' + mobileSources + '<source type="image/webp" srcset="' + srcset("webp") + '" sizes="' + sizes
     + '"><img src="' + esc(standard.jpeg) + '" srcset="' + srcset("jpeg") + '" sizes="' + sizes
     + '" width="' + photo.width + '" height="' + photo.height + '" alt="' + esc(photo.alt) + '" '
     + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async"></picture>';
@@ -100,8 +105,12 @@ function shell() {
     nav + '<a class="menu-gallery" href="gallery.html">Gallery</a></nav><div class="header-call">' + call("Call " + config.phone) +
     '</div><div class="header-book">' + booking() + '</div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button></div>';
   const toggle = query(".menu-toggle");
-  const closeMenu = () => toggle.setAttribute("aria-expanded", "false");
-  toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", toggle.getAttribute("aria-expanded") === "false"));
+  const setMenu = open => {
+    toggle.setAttribute("aria-expanded", open);
+    header.classList.toggle("menu-open", open);
+  };
+  const closeMenu = () => setMenu(false);
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") === "false"));
   query("#main-menu").addEventListener("click", event => { if (event.target.closest("a")) closeMenu(); });
   addEventListener("keydown", event => {
     if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { closeMenu(); toggle.focus(); }
@@ -111,12 +120,38 @@ function shell() {
   const mobile = query("#mobile-actions");
   mobile.innerHTML = call("Call") + whatsapp("WhatsApp") + booking();
   mobile.hidden = !mobile.firstElementChild;
-  const footer = query("#site-footer");
-  footer.innerHTML = '<div class="wrap footer-inner"><div><a class="footer-logo" href="index.html"><img src="assets/img/logo-full.png" width="499" height="403" alt="' +
-    esc(config.name) + '"></a><p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p>' +
-    call() + (confirmed(config.email) ? '<br><a href="mailto:' + esc(config.email) + '">' + esc(config.email) + '</a>' : '') +
-    '</div><nav aria-label="Footer navigation"><a href="index.html">Stay</a><a href="rooms.html">Rooms</a><a href="property.html">Property</a><a href="gallery.html">Gallery</a><a href="index.html#reviews-section">Reviews</a><a href="contact.html">Contact</a></nav>' +
-    '<div class="footer-social">' + socials() + '<button class="link-button" type="button" data-privacy>Privacy</button></div></div>';
+  query("#site-footer").innerHTML = footerMarkup();
+}
+
+function footerMarkup() {
+  const icons = {
+    Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+    YouTube: '<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+    Facebook: '<path d="M14 21v-8h3l.5-3H14V8c0-1 .5-2 2-2h2V3h-2c-3 0-5 2-5 5v2H8v3h3v8"/>',
+  };
+  const follow = config.socialLinks.filter(item => confirmed(item.url) && icons[item.label]).map(item =>
+    '<a href="' + esc(item.url) + '" target="_blank" rel="noopener" aria-label="' + esc(item.label) +
+    '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    icons[item.label] + '</svg></a>').join("");
+  const email = confirmed(config.email) ? '<a href="mailto:' + esc(config.email) + '">' + esc(config.email) + '</a>' : "";
+  const address = confirmed(config.address) ? '<address>' + esc(config.address) + '</address>' : "";
+  const map = confirmed(config.mapLink) ? external(config.mapLink, "Open in Google Maps") : "";
+  const times = [["Check-in", config.checkIn], ["Check-out", config.checkOut]]
+    .filter(([, time]) => confirmed(time)).map(([label, time]) => label + " " + time.replace(/:00(?=\s)/, "")).join(" · ");
+  const sections = [["Stay","index.html"],["Rooms","rooms.html"],["Property","property.html"],
+    ["Gallery","gallery.html"],["Reviews","index.html#reviews-section"],["Contact","contact.html"]];
+  return '<div class="wrap footer-inner"><div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
+    '<img src="assets/img/logo-mark.png" srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="56" height="56" alt=""></a>' +
+    '<div><strong>' + esc(config.name) + '</strong><p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p>' +
+    (confirmed(config.tagline) ? '<p>' + esc(config.tagline.replace(/\.?$/, ".")) + '</p>' : '') + '</div></div>' +
+    '<nav class="footer-explore" aria-label="Explore"><h2>Explore</h2><div>' +
+    sections.map(([name, url]) => '<a href="' + url + '">' + name + '</a>').join("") + '</div></nav>' +
+    '<div class="footer-contact"><h2>Contact</h2><div class="footer-call">' + call() + whatsapp("WhatsApp") +
+    '</div>' + email + address + map + '</div>' +
+    '<div class="footer-follow"><h2>Follow</h2><div class="footer-social">' + follow + '</div></div>' +
+    '<div class="footer-book">' + booking() + '</div>' +
+    '<div class="footer-bottom"><span>© 2026 ' + esc(config.name) + ', ' + esc(config.location.addressLocality) +
+    '</span><span>' + esc(times) + '</span><button class="link-button" type="button" data-privacy>Privacy</button></div></div>';
 }
 
 function renderRooms() {
@@ -210,9 +245,16 @@ function home() {
   if (storyPhoto) query("#story-photo").innerHTML = picture(storyPhoto, roomSizes, {frame: true});
   else query("#story-photo").hidden = true;
   renderRooms();
-  const featured = ["exterior-aerial-beach-01", "exterior-aerial-property-01", "exterior-sign-01"].map(byStem).filter(Boolean);
-  query("#property-preview-photo").insertAdjacentHTML("afterbegin", featured.map(photo => '<figure>' +
-    imageButton(photo, roomSizes) + '<figcaption>' + esc(photo.alt) + '</figcaption></figure>').join(""));
+  const featured = ["exterior-aerial-property-01", "exterior-firepit-01", "exterior-aerial-night-01",
+    "exterior-sign-01", "exterior-aerial-beach-01"];
+  query("#property-preview-photo").innerHTML = featured.map((stem, i) => {
+    const photo = byStem(stem);
+    if (!photo) return "";
+    const caption = stem === "exterior-firepit-01" ? '<figcaption>The courtyard fire pit at night</figcaption>' : "";
+    const sizes = i === 0 ? "(max-width: 640px) 90vw, (max-width: 1380px) 45vw, 620px" :
+      "(max-width: 640px) 45vw, (max-width: 1380px) 23vw, 310px";
+    return '<figure>' + imageButton(photo, sizes) + caption + '</figure>';
+  }).join("");
   query("#reels-follow").innerHTML = external(config.instagram.url, "Follow on Instagram");
   query("#find-us").innerHTML = contactDetails();
 
@@ -220,22 +262,98 @@ function home() {
   query("#nearby-cards").innerHTML = config.nearby.map(place => '<li><h3>' + esc(place.name) + '</h3>' +
     (confirmed(place.distance) ? '<p>' + esc(place.distance) + '</p>' : '') +
     external(maps + encodeURIComponent(place.mapQuery), "Open in Google Maps", 'aria-label="Open ' + esc(place.name) + ' in Google Maps"') + '</li>').join("");
-  query("#nearby-photos").innerHTML = ["nearby-hill-view-01", "nearby-temple-statue-02", "nearby-headland-aerial-01"]
-    .map(byStem).filter(Boolean).map(photo => imageButton(photo, "(max-width: 850px) 45vw, 300px")).join("");
+  query("#nearby-photos").innerHTML = ["nearby-shiva-statue-01", "nearby-hill-view-01", "nearby-temple-statue-02", "nearby-headland-aerial-01"]
+    .map(byStem).filter(Boolean).map(photo => imageButton(photo, "(max-width: 640px) 78vw, (max-width: 850px) 44vw, 310px")).join("");
+  reviewSlider();
+}
 
-  for (const button of document.querySelectorAll("[data-review-more]")) {
-    const copy = document.getElementById(button.getAttribute("aria-controls"));
-    button.addEventListener("click", () => {
-      const expanded = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", !expanded);
-      copy.classList.toggle("expanded", !expanded);
-      button.textContent = expanded ? "Read more" : "Read less";
-    });
-    const update = () => { button.hidden = !copy.classList.contains("expanded") && copy.scrollHeight <= copy.clientHeight + 1; };
-    new ResizeObserver(update).observe(copy);
-    document.fonts.ready.then(update);
-    update();
+function reviewSlider() {
+  const track = query("#review-track");
+  const cards = [...track.children];
+  const controls = query(".review-controls");
+  const previous = controls.querySelector('[data-review-step="-1"]');
+  const next = controls.querySelector('[data-review-step="1"]');
+  const counter = query(".review-counter");
+  const dialog = query("#review-dialog");
+  const nativeDialog = typeof HTMLDialogElement !== "undefined" && typeof dialog.showModal === "function";
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const buttons = cards.map(card => card.querySelector("[data-review-more]"));
+  let current = 0;
+  let target = null;
+
+  function syncPosition() {
+    const step = cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const limit = track.scrollWidth - track.clientWidth;
+    current = Math.min(cards.length - 1, Math.max(0, Math.floor((track.scrollLeft + step / 2) / step)));
+    if (target !== null && Math.abs(track.scrollLeft - target) < 2) target = null;
+    const text = (current + 1) + " of " + cards.length;
+    if (counter.textContent !== text) counter.textContent = text;
+    const focused = document.activeElement;
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= limit - 1;
+    if ((focused === previous || focused === next) && focused.disabled) {
+      const alternate = focused === previous ? next : previous;
+      (alternate.disabled ? track : alternate).focus({preventScroll: true});
+    }
   }
+
+  function move(direction) {
+    const first = cards[0].offsetLeft;
+    const step = cards[1] ? cards[1].offsetLeft - first : track.clientWidth;
+    const index = target === null ? current : Math.round(target / step);
+    const card = cards[Math.max(0, Math.min(cards.length - 1, index + direction))];
+    target = Math.min(track.scrollWidth - track.clientWidth, card.offsetLeft - first);
+    track.scrollTo({left: target, behavior: reduced.matches ? "auto" : "smooth"});
+    syncPosition();
+  }
+
+  function syncClamping() {
+    buttons.forEach(button => {
+      const copy = button.closest(".review-card").querySelector("blockquote");
+      button.hidden = !copy.classList.contains("expanded") && copy.scrollHeight <= copy.clientHeight + 1;
+    });
+  }
+
+  track.classList.add("is-enhanced");
+  controls.hidden = false;
+  track.addEventListener("scroll", syncPosition, {passive: true});
+  track.addEventListener("pointerdown", () => { target = null; }, {passive: true});
+  track.addEventListener("keydown", event => {
+    if (event.target !== track || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  previous.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  buttons.forEach(button => {
+    const copy = document.getElementById(button.getAttribute("aria-controls"));
+    if (nativeDialog) {
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", dialog.id);
+    } else {
+      button.setAttribute("aria-expanded", "false");
+    }
+    button.addEventListener("click", () => {
+      if (nativeDialog) {
+        dialog.querySelector("blockquote").textContent = copy.textContent;
+        dialog.querySelector(".review-author").textContent = button.closest(".review-card").querySelector("footer").textContent;
+        showDialog(dialog, button);
+      } else {
+        const expanded = copy.classList.toggle("expanded");
+        button.setAttribute("aria-expanded", expanded);
+        button.textContent = expanded ? "Read less" : "Read more";
+        button.hidden = !expanded && copy.scrollHeight <= copy.clientHeight + 1;
+      }
+    });
+  });
+  const resize = () => {
+    target = null;
+    syncPosition();
+    syncClamping();
+  };
+  new ResizeObserver(resize).observe(track);
+  document.fonts.ready.then(syncClamping);
+  resize();
 }
 
 function category(photo) {
@@ -270,17 +388,32 @@ function gallery() {
 function showDialog(dialog, trigger) {
   dialogTrigger = trigger;
   document.body.classList.add("modal-open");
-  dialog.showModal();
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else {
+    dialog.setAttribute("open", "");
+    dialog.querySelector("[data-close]").focus();
+  }
 }
 
 function dialogs() {
   const lightbox = query("#lightbox");
   for (const dialog of document.querySelectorAll("dialog")) {
-    dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => {
+    const restoreFocus = () => {
       document.body.classList.remove("modal-open");
       dialogTrigger?.focus({preventScroll: true});
+    };
+    const close = () => {
+      if (typeof dialog.close === "function") dialog.close();
+      else {
+        dialog.removeAttribute("open");
+        restoreFocus();
+      }
+    };
+    dialog.querySelector("[data-close]").addEventListener("click", close);
+    dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
+    dialog.addEventListener("close", restoreFocus);
+    if (typeof dialog.close !== "function") dialog.addEventListener("keydown", event => {
+      if (event.key === "Escape") close();
     });
   }
   document.addEventListener("click", event => {

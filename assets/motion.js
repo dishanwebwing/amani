@@ -9,7 +9,7 @@
       scheduled = false;
       header.classList.toggle("is-floating", scrollY >= 80);
       if (!home) return;
-      const active = nav.findLast(link => document.getElementById(link.dataset.section).getBoundingClientRect().top <= 180);
+      const active = nav.slice().reverse().find(link => document.getElementById(link.dataset.section).getBoundingClientRect().top <= 180);
       for (const link of nav) {
         if (link === (active || nav[0])) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");

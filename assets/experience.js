@@ -155,6 +155,7 @@
       frame.src = "https://www.youtube-nocookie.com/embed/" + film.id + "?autoplay=1&rel=0&mute=1&playsinline=1";
       poster.hidden = true;
       inline.hidden = false;
+      section.classList.add("film-open");
       inlineClose.hidden = false;
       inlinePlayer.append(frame);
       section.scrollIntoView({behavior:motion.matches ? "instant" : "smooth"});
@@ -164,6 +165,7 @@
     function closeFilm() {
       inlinePlayer.replaceChildren();
       inline.hidden = true;
+      section.classList.remove("film-open");
       inlineClose.hidden = true;
       poster.hidden = false;
       poster.focus({preventScroll:true});

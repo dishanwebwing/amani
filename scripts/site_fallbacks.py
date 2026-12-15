@@ -53,11 +53,11 @@ def stars(rating, style):
 def review_cards(reviews):
     for index, review in enumerate(reviews, 1):
         ident = f"review-copy-{index}"
-        yield (f'<article class="review-card">{stars(review["stars"], "review-stars")}'
+        yield (f'<li class="review-card">{stars(review["stars"], "review-stars")}'
                f'<blockquote id="{ident}">{escape(review["text"])}</blockquote>'
-               f'<button class="link-button" type="button" data-review-more aria-expanded="false" '
-               f'aria-controls="{ident}" hidden>Read more</button>'
-               f'<footer>{escape(review["name"])}, Google review</footer></article>')
+               f'<div class="review-more"><button class="link-button" type="button" data-review-more '
+               f'aria-controls="{ident}" hidden>Read more</button></div>'
+               f'<footer>{escape(review["name"])}, Google review</footer></li>')
 
 
 def reel_cards(config):
@@ -89,22 +89,12 @@ def add_page_features(document, file, config, photos, listing, rooms, pages):
         document = fill(document, "review-summary", f'<span class="rating-number" aria-hidden="true">{rating}</span>'
                         f'<div>{stars(rating, "rating-stars")}<p>{rating} out of {listing["ratingScale"]} on Google, '
                         f'from {count:,} reviews</p></div><a href="#reviews-section">Read what guests say</a>')
-        reviews = list(listing["reviews"])
-        featured = next((review for review in reviews if review["name"] == "Anjali N."), reviews[0])
-        document = fill(document, "review-feature", '<blockquote class="review-feature">'
-                        f'<p>{escape(featured["text"])}</p><footer>{stars(featured["stars"], "review-stars")}'
-                        f'{escape(featured["name"])}, Google review</footer></blockquote>')
-        document = fill(document, "review-cards", "".join(review_cards(r for r in reviews if r is not featured)))
-        document = fill(document, "review-listing", link(listing["listingUrl"], f"Read all {count:,} reviews on Google"))
+        document = fill(document, "slider-rating",
+                        f'<strong>{rating}</strong>{stars(rating, "rating-stars")}'
+                        f'<span>out of {listing["ratingScale"]} on Google, from {count:,} reviews</span>' +
+                        link(listing["listingUrl"], f"Read all {count:,} reviews"))
+        document = fill(document, "review-cards", "".join(review_cards(listing["reviews"])))
         document = fill(document, "reel-cards", "".join(reel_cards(config)))
-        property_review = next((review for review in reviews if "the beach is opposite to the homestay" in review["text"]), None)
-        property_quote = ""
-        if property_review:
-            excerpt = property_review["text"].split("the beach is opposite", 1)[1]
-            property_quote = ('<blockquote class="property-quote"><p>&ldquo;'
-                              f'{escape("the beach is opposite" + excerpt)}&rdquo;</p>'
-                              f'<footer>{escape(property_review["name"])}, Google review</footer></blockquote>')
-        document = fill(document, "property-quote", property_quote)
         document = fill(document, "fallback-film",
                         f'<noscript>{link("https://www.youtube.com/watch?v=" + config["film"]["id"], "Watch the film", "btn")}</noscript>',
                         '  </main>')
