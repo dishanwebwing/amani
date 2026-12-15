@@ -17,3 +17,5 @@
 - Confirm the distance to the Murudeshwar railway station.
 - Confirm whether Amani helps arrange cabs, temple timings or Netrani trips.
 - Share a brief history of the home stay and confirm group rates, extra beds, breakfast inclusion and cancellation terms.
+
+- Send your own photos of Netrani, Idagunji, Apsarakonda, Gokarna, Kollur, Jog Falls and the mangrove boardwalk, if you have them. Photos you took are better than anyone else's.

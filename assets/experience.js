@@ -138,7 +138,7 @@
     }
     if (posterFallback) posterImage.alt = posterFallback.alt;
     document.querySelector("#film-duration").textContent = film.duration;
-    poster.setAttribute("aria-label", "Watch the Amani film (" + film.duration + ")");
+    poster.setAttribute("aria-label", "Play the Amani film");
     section.hidden = false;
     function openFilm(event) {
       event.preventDefault();

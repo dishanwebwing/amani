@@ -13,16 +13,16 @@
       "The beach lies beside Kanduka Hill, with the temple and the statue behind it. Guests describe it as easy to reach from Amani. Sunrise and sunset are the best times. Swim only in marked, safe areas, follow lifeguard and local advice, and avoid swimming in the monsoon months."
     ],
     [
-      "netrani",
-      "Netrani Island",
-      "About 19 km out to sea, about 1.5 hours by boat from Murudeshwar.",
-      "Netrani Island, also called Pigeon Island, is known for scuba diving and snorkelling. Boats leave from Murudeshwar. The usual season is October to May, and trips stop in the monsoon. Book with a licensed operator, carry sunscreen and a change of clothes, and keep your plans flexible, because the weather decides whether boats sail."
-    ],
-    [
       "idagunji",
       "Idagunji Mahaganapati Temple",
       "About 20 km from Amani, about 29 minutes by road.",
       "Idagunji is home to a well-known Ganesha temple that draws devotees through the year. It makes an easy half-day trip. Check current timings before you go."
+    ],
+    [
+      "karikal",
+      "Karikal Beach, Bhatkal",
+      "About 20 km, 34 min",
+      "A beach near Bhatkal, on the coast south of Murudeshwar."
     ],
     [
       "apsarakonda",
@@ -31,16 +31,34 @@
       "Apsarakonda is a small waterfall near Honnavar. It pairs well with a visit to Idagunji."
     ],
     [
-      "gokarna",
-      "Gokarna",
-      "About 79 km from Amani, about 1 hour 40 minutes by road.",
-      "Gokarna combines the Mahabaleshwar Temple with beaches such as Om Beach and Kudle Beach. It is a longer drive, so start early. Many travellers stop here on the way to or from Goa."
+      "mangrove",
+      "Sharavati Kandla Mangrove Boardwalk and Kasarkod Eco Beach",
+      "About 23 to 24 km, 29 min",
+      "A wooden boardwalk through mangroves near Honnavar, close to Kasarkod Eco Beach."
+    ],
+    [
+      "netrani",
+      "Netrani Island",
+      "About 19 km out to sea, about 1.5 hours by boat from Murudeshwar.",
+      "Netrani Island, also called Pigeon Island, is known for scuba diving and snorkelling. Boats leave from Murudeshwar. The usual season is October to May, and trips stop in the monsoon. Book with a licensed operator, carry sunscreen and a change of clothes, and keep your plans flexible, because the weather decides whether boats sail."
+    ],
+    [
+      "mirjan",
+      "Mirjan Fort",
+      "About 57 km, 1 hr 7 min",
+      "A historic laterite fort near Kumta and Gokarna."
     ],
     [
       "kollur",
       "Kollur Mookambika Temple",
       "About 62 km from Amani, about 1 hour 30 minutes by road.",
       "The Sri Mookambika Devi Temple at Kollur, in Udupi district, is a major pilgrimage temple. Many pilgrims combine Murudeshwar and Kollur in one trip."
+    ],
+    [
+      "gokarna",
+      "Gokarna",
+      "About 79 km from Amani, about 1 hour 40 minutes by road.",
+      "Gokarna combines the Mahabaleshwar Temple with beaches such as Om Beach and Kudle Beach. It is a longer drive, so start early. Many travellers stop here on the way to or from Goa."
     ],
     [
       "jog-falls",

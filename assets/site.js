@@ -103,20 +103,40 @@ function shell() {
     '<span><strong>' + esc(first) + '</strong><small>' + esc(rest.join(" ")) + '</small></span></a>';
   const header = query("#site-header");
   header.innerHTML = '<div class="header-inner">' + brand + '<nav class="primary-nav" id="main-menu" aria-label="Main navigation">' +
-    nav + '</nav><div class="header-call">' + call("Call " + config.phone) +
+    nav + '<div class="menu-actions">' + call("Call") + booking() + '</div></nav><div class="header-call">' + call("Call " + config.phone) +
     '</div><div class="header-book">' + booking() + '</div><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button></div>';
   const toggle = query(".menu-toggle");
-  const setMenu = open => {
+  const menu = query("#main-menu");
+  const setMenu = (open, restore = true) => {
     toggle.setAttribute("aria-expanded", open);
+    toggle.textContent = open ? "Close" : "Menu";
     header.classList.toggle("menu-open", open);
+    if (!open && restore) toggle.focus({preventScroll: true});
   };
-  const closeMenu = () => setMenu(false);
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") === "false"));
-  query("#main-menu").addEventListener("click", event => { if (event.target.closest("a")) closeMenu(); });
-  addEventListener("keydown", event => {
-    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { closeMenu(); toggle.focus(); }
+  menu.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!header.classList.contains("menu-open") || !link) return;
+    const target = link.getAttribute("href");
+    if (target.startsWith("#")) {
+      const section = document.getElementById(target.slice(1));
+      if (section) {
+        event.preventDefault();
+        history.pushState(null, "", target);
+        setMenu(false);
+        section.scrollIntoView({block:"start"});
+        return;
+      }
+    }
+    setMenu(false);
   });
-  matchMedia("(min-width: 851px)").addEventListener("change", closeMenu);
+  document.addEventListener("click", event => {
+    if (header.classList.contains("menu-open") && !menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
+  });
+  addEventListener("keydown", event => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) setMenu(false);
+  });
+  matchMedia("(min-width: 851px)").addEventListener("change", () => setMenu(false, false));
 
   const mobile = query("#mobile-actions");
   mobile.innerHTML = call("Call") + whatsapp("WhatsApp") + booking();
@@ -135,25 +155,22 @@ function footerMarkup() {
     '<a href="' + esc(item.url) + '" target="_blank" rel="noopener" aria-label="' + esc(item.label) +
     '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     icons[item.label] + '</svg></a>').join("");
-  const email = confirmed(config.email) ? '<a href="mailto:' + esc(config.email) + '">' + esc(config.email) + '</a>' : "";
-  const address = confirmed(config.address) ? '<address>' + esc(config.address) + '</address>' : "";
-  const map = confirmed(config.map.placeLink) ? external(config.map.placeLink, "Open in Google Maps") : "";
   const times = [["Check-in", config.checkIn], ["Check-out", config.checkOut]]
-    .filter(([, time]) => confirmed(time)).map(([label, time]) => label + " " + time.replace(/:00(?=\s)/, "")).join(" · ");
+    .filter(([, time]) => confirmed(time)).map(([label, time]) => label + " " + time.replace(/:00(?=\s)/, "")).join(" &middot; ");
   const sections = [["Stay","index.html"],["Rooms","rooms.html"],["Property","property.html"],
-    ["Gallery","gallery.html"],["Reviews","index.html#reviews-section"],["Contact","contact.html"],["Nearby","nearby.html"]];
-  return '<svg class="footer-wave" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q100 25 200 10T400 10T600 10T800 10T1000 10T1200 10T1400 10T1600 10"/><path d="M0 17Q100 2 200 17T400 17T600 17T800 17T1000 17T1200 17T1400 17T1600 17"/></svg><div class="wrap footer-inner">' + footerMap() + '<div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
+    ["Gallery","gallery.html"],["Reviews","index.html#reviews-section"],["Nearby","nearby.html"],["Contact","contact.html"]];
+  return '<svg class="footer-wave" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q100 25 200 10T400 10T600 10T800 10T1000 10T1200 10T1400 10T1600 10"/><path d="M0 17Q100 2 200 17T400 17T600 17T800 17T1000 17T1200 17T1400 17T1600 17"/></svg><div class="wrap footer-inner"><div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
     '<img src="assets/img/logo-mark.png" srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="56" height="56" alt=""></a>' +
     '<div><strong>' + esc(config.name) + '</strong><p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p>' +
     (confirmed(config.tagline) ? '<p>' + esc(config.tagline.replace(/\.?$/, ".")) + '</p>' : '') + '</div></div>' +
-    '<nav class="footer-explore" aria-label="Explore"><h2>Explore</h2><div>' +
+    '<div class="footer-links"><nav class="footer-explore" aria-label="Explore"><h2 class="footer-title">Explore</h2><div>' +
     sections.map(([name, url]) => '<a href="' + url + '">' + name + '</a>').join("") + '</div></nav>' +
-    '<div class="footer-contact"><h2>Find us</h2>' + address + '<div class="footer-call">' + call() + whatsapp("WhatsApp") +
-    '</div>' + email + '<div class="footer-map-links">' + external(config.map.directionsLink, "Get directions", 'class="btn"') + map + '</div><p>Check in ' + esc(config.checkIn) + '. Check out ' + esc(config.checkOut.replace(":00 "," ")) + '.</p></div>' +
-    '<div class="footer-follow"><h2>Follow</h2><div class="footer-social">' + follow + '</div></div>' +
-    '<div class="footer-book">' + booking() + '</div>' +
-    '<div class="footer-bottom"><span>&copy; 2026 ' + esc(config.name) + ', ' + esc(config.location.addressLocality) +
-    '</span><span>' + esc(times) + '</span><button class="link-button" type="button" data-privacy>Privacy</button></div></div>';
+    '<div class="footer-follow"><h2 class="footer-title">Follow</h2><div class="footer-social">' + follow + '</div></div></div>' +
+    '<div class="footer-map-column">' + footerMap() + '<p class="footer-address">' + esc(config.address) + '</p>' +
+    external(config.map.directionsLink, "Get directions") + '</div>' +
+    '<div class="footer-bottom"><span>&copy; 2026 ' + esc(config.name) +
+    '</span><span>' + times + '</span><button class="link-button" type="button" data-privacy>Privacy</button></div></div>';
+
 }
 
 function footerMap() {
@@ -222,12 +239,8 @@ function renderRooms() {
         '</div>';
       if (hasSlides) {
         const controls = ' aria-controls="' + esc(railId) + '"';
-        const dots = images.map((_, index) => '<button type="button" data-slide="' + index + '"' + controls +
-          ' aria-label="Show photo ' + (index + 1) + ' of ' + images.length + '" aria-pressed="' +
-          (index === 0) + '"></button>').join("");
         visual += '<div class="room-controls" role="group" aria-label="' + esc(room.name) + ' photo controls">' +
           '<button class="btn" type="button" data-room-step="-1"' + controls + ' aria-disabled="true">Previous</button>' +
-          '<div class="room-dots">' + dots + '</div>' +
           '<button class="btn" type="button" data-room-step="1"' + controls + ' aria-disabled="false">Next</button></div>';
       }
     }
@@ -244,16 +257,15 @@ function renderRooms() {
 
   for (const controls of document.querySelectorAll(".room-controls")) {
     const rail = controls.closest(".room-card").querySelector(".room-rail");
-    const dots = [...controls.querySelectorAll("[data-slide]")];
+    const slideCount = rail.children.length;
     const previous = controls.querySelector('[data-room-step="-1"]');
     const next = controls.querySelector('[data-room-step="1"]');
     const current = () => Math.round(rail.scrollLeft / rail.clientWidth);
-    const show = index => rail.scrollTo({left: Math.max(0, Math.min(index, dots.length - 1)) * rail.clientWidth});
+    const show = index => rail.scrollTo({left: Math.max(0, Math.min(index, slideCount - 1)) * rail.clientWidth});
     const sync = () => {
       const index = current();
-      dots.forEach((dot, i) => dot.setAttribute("aria-pressed", i === index));
       previous.setAttribute("aria-disabled", index === 0);
-      next.setAttribute("aria-disabled", index === dots.length - 1);
+      next.setAttribute("aria-disabled", index === slideCount - 1);
     };
 
     rail.addEventListener("scroll", sync, {passive: true});
@@ -265,7 +277,7 @@ function renderRooms() {
     controls.addEventListener("click", event => {
       const button = event.target.closest("button");
       if (!button || button.getAttribute("aria-disabled") === "true") return;
-      show(button.hasAttribute("data-slide") ? Number(button.dataset.slide) : current() + Number(button.dataset.roomStep));
+      show(current() + Number(button.dataset.roomStep));
     });
     new ResizeObserver(sync).observe(rail);
   }
@@ -279,7 +291,7 @@ function contactDetails() {
   const callButton = call("Call now").replace("<a ", '<a class="btn" ');
   return '<div class="contact-info"><div class="contact-phone">' + phone + '</div>' + address + email + '</div>' +
     '<div class="contact-links"><div class="contact-actions">' + whatsapp("Ask on WhatsApp", 'class="btn"') + callButton +
-    booking() + '</div><div class="contact-socials">' + external(config.map.directionsLink, "Get directions", 'class="btn"') + map + socials() + '</div></div>';
+    booking() + '</div><div class="contact-socials">' + external(config.map.directionsLink, "Get directions", homePage ? "" : 'class="btn"') + (homePage ? "" : map) + socials() + '</div></div>';
 }
 
 function home() {
@@ -306,16 +318,9 @@ function home() {
   query("#reels-follow").innerHTML = external(config.instagram.url, "Follow on Instagram");
   query("#find-us").innerHTML = contactDetails();
 
-  const maps = "https://www.google.com/maps/search/?api=1&query=";
-  query("#nearby-cards").innerHTML = config.nearby.map(place => '<li><h3>' + esc(place.name) + '</h3>' +
-    (confirmed(place.note) ? '<p>' + esc(place.note) + '</p>' : '') +
-    (confirmed(place.distance) ? '<p><strong>' + esc(place.distance) + '</strong></p>' : '') +
-    external(maps + encodeURIComponent(place.mapQuery), "Open in Google Maps", 'aria-label="Open ' + esc(place.name) + ' in Google Maps"') + '</li>').join("");
-  query("#nearby-photos").innerHTML = ["nearby-shiva-statue-01", "nearby-hill-view-01", "nearby-temple-statue-02", "nearby-headland-aerial-01"]
-    .map(byStem).filter(Boolean).map(photo => imageButton(photo, "(max-width: 640px) 78vw, (max-width: 850px) 44vw, 310px")).join("");
   reviewSlider();
   stripArrows(query("#reel-strip"), "reel");
-  stripArrows(query("#nearby-photos"), "nearby photo");
+  stripArrows(query("#nearby-cards"), "nearby place");
 }
 
 function stripArrows(track, label) {

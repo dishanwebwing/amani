@@ -86,7 +86,36 @@ def structured_data(kind, items):
     return f'<script type="application/ld+json">{encoded}</script>'
 
 
-def add_page_features(document, file, config, photos, listing, rooms, guide, pages):
+def distance_line(distance):
+    return f'<p class="place-distance"><strong>{escape(distance)}</strong></p>' if distance else ""
+
+
+def place_photo(photo):
+    if not photo:
+        return ""
+    variants = photo.get("variants", [])
+    if variants:
+        base = variants[0]
+        webp = ", ".join(f'{v["webp"]} {v["width"]}w' for v in variants)
+        jpeg = ", ".join(f'{v["jpeg"]} {v["width"]}w' for v in variants)
+        markup = (f'<picture><source type="image/webp" srcset="{escape(webp)}" sizes="300px">'
+                  f'<img src="{escape(base["jpeg"])}" srcset="{escape(jpeg)}" sizes="300px" '
+                  f'width="{base["width"]}" height="{base["height"]}" alt="{escape(photo["alt"])}" loading="lazy"></picture>')
+    else:
+        markup = (f'<img src="{escape(photo["file"])}" width="{photo["width"]}" height="{photo["height"]}" '
+                  f'alt="{escape(photo["alt"])}" loading="lazy">')
+    return (f'<figure class="place-photo">{markup}<figcaption>Photo: {escape(photo["credit"])}, '
+            f'{escape(photo["licence"])}</figcaption></figure>')
+
+
+def place_cards(guide, nearby_images):
+    return "".join(f'<li class="place-card">{place_photo(nearby_images.get(slug))}<h3>{escape(name)}</h3>'
+                   f'{distance_line(distance)}<p>{escape(copy)}</p>'
+                   f'<a href="nearby.html#{escape(slug)}">Visit details</a></li>'
+                   for slug, name, distance, copy in guide["spots"])
+
+
+def add_page_features(document, file, config, photos, listing, rooms, guide, pages, nearby_images):
     paths = [("Stay","index.html"),("Rooms","rooms.html"),("Property","property.html"),
              ("Gallery","gallery.html"),("Reviews","index.html#reviews-section"),("Contact","contact.html")]
     nav = "".join(f'<a href="{path}">{label}</a>' for label, path in paths)
@@ -106,11 +135,11 @@ def add_page_features(document, file, config, photos, listing, rooms, guide, pag
             ("home-story-photo", '<div class="story-visual" id="story-photo">', photo_grid(["exterior-front-sunny-01"])),
             ("home-rooms", '<div class="room-grid" id="room-tiles"', '<div class="fallback-photos">' + cards + '</div>'),
             ("home-property", '<div class="property-preview" id="property-preview-photo"', photo_grid(["exterior-aerial-property-01","exterior-firepit-01","exterior-aerial-night-01","exterior-sign-01","exterior-aerial-beach-01"])),
-            ("home-nearby", '<div class="nearby-photos" id="nearby-photos"', photo_grid(["nearby-shiva-statue-01","nearby-hill-view-01","nearby-temple-statue-02","nearby-headland-aerial-01"])),
             ("home-reels", '<div id="reels-follow">', '<div>' + " ".join(link(r["url"], "Watch on Instagram") for r in config["reels"]) + '</div>'),
             ("home-contact", '<div class="split contact-layout" id="find-us">', contacts(config)),
         ]:
             document = insert_noscript(document,key,anchor,body)
+        document = fill(document, "place-cards", place_cards(guide, nearby_images))
         floor = min(room["sleeps"] for room in rooms)
         ceiling = max(room["sleeps"] for room in rooms)
         facts = (("Check in", config["checkIn"]), ("Check out", config["checkOut"]),
@@ -149,7 +178,7 @@ def add_page_features(document, file, config, photos, listing, rooms, guide, pag
         document = fill(document, "review-cards", "".join(review_cards(listing["reviews"])))
         document = fill(document, "reel-cards", "".join(reel_cards(config)))
         document = fill(document, "fallback-film",
-                        f'<noscript>{link("https://www.youtube.com/watch?v=" + config["film"]["id"], "Watch the film", "btn")}</noscript>',
+                        f'<noscript>{link("https://www.youtube.com/watch?v=" + config["film"]["id"], "Play the Amani film", "btn")}</noscript>',
                         '  </main>')
     if file in ("gallery.html", "property.html", "rooms.html"):
         selection = photos if file == "gallery.html" else [p for p in photos if p["section"] + ".html" == file]
@@ -176,7 +205,8 @@ def add_page_features(document, file, config, photos, listing, rooms, guide, pag
     if file == "nearby.html":
         pin = config["map"]
         route = f'https://www.google.com/maps/dir/?api=1&origin={pin["lat"]},{pin["lng"]}&destination='
-        spots = ''.join(f'<section class="guide-stop" id="{slug}"><h2>{escape(name)}</h2><p><strong>{escape(distance)}</strong></p>'
+        spots = ''.join(f'<section class="guide-stop" id="{slug}"><h2>{escape(name)}</h2>'
+                        f'{distance_line(distance)}{place_photo(nearby_images.get(slug))}'
                         f'<p>{escape(copy)}</p>{link(route + quote(name), "Open in Google Maps", "btn")}'
                         '<a class="btn" href="rooms.html">See rooms</a></section>' for slug,name,distance,copy in guide["spots"])
         intro = ('<p class="lead">Amani Beach Home Stay is on Naveen Beach Road in Murudeshwar (also spelled Murdeshwar). Distances below are from Amani, taken from Google Maps on 15 December 2026. Travel times change with traffic and season, so check before you set out.</p>'
@@ -186,9 +216,10 @@ def add_page_features(document, file, config, photos, listing, rooms, guide, pag
                         contacts(config) + link(config["bookingLink"], "Check availability", "btn btn-book") +
                         '</div>' + structured_data("ItemList", guide["spots"]))
         document = re.sub(r'<!-- contact-(?:guide|times):start -->.*?<!-- contact-(?:guide|times):end -->', '', document, flags=re.S)
-    footer = ('<noscript><div class="wrap fallback-footer"><h2>Find us</h2><p>' + escape(config["address"]) + '</p>' +
-              '<div class="map-no-script">' + link(config["map"]["placeLink"], "Open in Google Maps", "btn") + '</div>' + contacts(config) +
-              '<a href="nearby.html">Around Murudeshwar</a></div></noscript>')
+    footer = ('<noscript><div class="wrap fallback-footer"><p>' + escape(config["name"]) +
+              '</p><div class="map-no-script"><p>' + escape(config["address"]) + '</p>' +
+              link(config["map"]["directionsLink"], "Get directions", "btn") +
+              '</div><a href="nearby.html">Nearby</a></div></noscript>')
     document = re.sub(r'<!-- fallback-footer:start -->.*?<!-- fallback-footer:end -->', '', document, flags=re.S)
     return document.replace('<footer class="site-footer dark" id="site-footer">',
         '<footer class="site-footer dark" id="site-footer"><!-- fallback-footer:start -->' +

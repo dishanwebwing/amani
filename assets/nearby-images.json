@@ -1,0 +1,42 @@
+{
+  "temple": {
+    "file": "assets/img/nearby-temple-statue-02-640.webp",
+    "credit": "Amani Beach Home Stay (owner-supplied)",
+    "licence": "Owner-supplied for this site",
+    "alt": "The Rajagopuram stands beside the seated Shiva statue, with the Arabian Sea behind.",
+    "variants": [
+      {
+        "webp": "assets/img/nearby-temple-statue-02-640.webp",
+        "jpeg": "assets/img/nearby-temple-statue-02-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/nearby-temple-statue-02-1200.webp",
+        "jpeg": "assets/img/nearby-temple-statue-02-1200.jpg",
+        "width": 1200,
+        "height": 900
+      }
+    ]
+  },
+  "beach": {
+    "file": "assets/img/exterior-aerial-beach-01-640.webp",
+    "credit": "Amani Beach Home Stay (owner-supplied)",
+    "licence": "Owner-supplied for this site",
+    "alt": "Aerial view of white surf crossing a broad stretch of sand in Murudeshwar.",
+    "variants": [
+      {
+        "webp": "assets/img/exterior-aerial-beach-01-640.webp",
+        "jpeg": "assets/img/exterior-aerial-beach-01-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/exterior-aerial-beach-01-1200.webp",
+        "jpeg": "assets/img/exterior-aerial-beach-01-1200.jpg",
+        "width": 1200,
+        "height": 675
+      }
+    ]
+  }
+}

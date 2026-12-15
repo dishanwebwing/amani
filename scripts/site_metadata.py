@@ -112,6 +112,7 @@ def sync(root):
     hotel["geo"] = {"@type": "GeoCoordinates", "latitude": pin["lat"], "longitude": pin["lng"]}
     hotel["hasMap"] = pin["placeLink"]
     guide = json.loads((root / "assets" / "local-guide.json").read_text(encoding="utf-8"))
+    nearby_images = json.loads((root / "assets" / "nearby-images.json").read_text(encoding="utf-8"))
     schema = json.dumps(hotel, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     public_urls = []
     for file, (label, summary) in PAGES.items():
@@ -194,7 +195,7 @@ def sync(root):
             document = document.replace("  <title>", preload + "  <title>", 1)
             document = re.sub(r'<section class="hero(?: has-photo)?" id="hero-layout">',
                               lambda _: '<section class="hero' + (' has-photo' if hero else '') + '" id="hero-layout">', document, count=1)
-        save_text(path, add_page_features(document, file, config, manifest, listing, rooms, guide, PAGES))
+        save_text(path, add_page_features(document, file, config, manifest, listing, rooms, guide, PAGES, nearby_images))
 
     (root / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n", encoding="utf-8"

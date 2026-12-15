@@ -15,6 +15,8 @@
       capsule.style.setProperty("--nav-x", link.offsetLeft + "px");
       capsule.style.setProperty("--nav-width", link.offsetWidth + "px");
     }
+    document.fonts.ready.then(alignCapsule);
+    addEventListener("resize", alignCapsule, {passive:true});
     const watchSize = new ResizeObserver(alignCapsule);
     watchSize.observe(menu);
     menu.querySelectorAll("a").forEach(link => watchSize.observe(link));
@@ -101,23 +103,7 @@
       new ResizeObserver(schedule).observe(rooms);
       syncRooms();
     }
-    const reels = document.querySelector("#reel-strip");
-    if (reels) {
-      const progress = document.createElement("div");
-      progress.className = "reel-progress";
-      progress.setAttribute("aria-hidden","true");
-      reels.after(progress);
-      let pending = false;
-      const sync = () => {
-        const distance = reels.scrollWidth-reels.clientWidth;
-        progress.style.setProperty("--reel-progress",distance>0 ? reels.scrollLeft/distance : 0);
-      };
-      reels.addEventListener("scroll",() => {
-        if (pending) return;
-        pending = true;
-        requestAnimationFrame(() => { pending = false; sync(); });
-      },{passive:true});
-    }
+
   }
 
   if (document.documentElement.dataset.ready === "true") start();

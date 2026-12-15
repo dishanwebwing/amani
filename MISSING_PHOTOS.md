@@ -23,3 +23,7 @@ Folder A lists 69 HEIC files. This first build uses the 50 available originals. 
 - `IMG_6666.HEIC`
 
 Folder B photos are pending an owner-supplied image-only copy. The available set has no property exterior, beach, temple or aerial stills.
+
+## Nearby place cards
+
+These places currently use text cards: Netrani Island, Idagunji, Karikal Beach, Apsarakonda Falls, Sharavati Kandla Mangrove Boardwalk and Kasarkod Eco Beach, Mirjan Fort, Gokarna, Kollur, and Jog Falls. No external photos were added because a reuse licence has not been verified for these cards.
