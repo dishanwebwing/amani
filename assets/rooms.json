@@ -1,0 +1,121 @@
+{
+  "_readme": "Room categories copied from the hotel's own booking engine (read on 15 Dec 2026). Prices are deliberately NOT stored: the booking engine shows live prices and they change by date and guests. 'images' are file stems in assets/img (they resolve through assets/images.json). photoConfirmed=false means the photo was matched by look only, because the room-named Drive folders hold videos, not stills. The site shows a small 'Representative photo' caption on those cards. Set photoConfirmed to true once the owner confirms the photo shows that room; the caption then disappears. All 8 categories are shown on both the Home and Rooms pages.",
+  "source": "https://www.secure-booking-engine.com/accounts/sij6ZONfohnjwKaAv7OpNA/properties/wjwvHmo8fgV0U9BfRg3L3w/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/hFlVqltl5j-TP5o2cNwYsg/#!/rooms",
+  "captionWhenUnconfirmed": "Representative photo",
+  "rooms": [
+    {
+      "slug": "compact-room",
+      "name": "Compact Room",
+      "sleeps": 2,
+      "maxAdults": 2,
+      "maxChildren": 0,
+      "featured": true,
+      "images": [
+        "room-bed-gold-02",
+        "room-bed-gold-01",
+        "room-window-palms-01"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    },
+    {
+      "slug": "deluxe-room-2nd-floor",
+      "name": "Deluxe Room, 2nd Floor",
+      "sleeps": 3,
+      "maxAdults": 3,
+      "maxChildren": 1,
+      "featured": true,
+      "images": [
+        "room-bed-pattern-01",
+        "room-bed-pattern-02"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    },
+    {
+      "slug": "deluxe-sea-view-room",
+      "name": "Deluxe Sea View Room",
+      "sleeps": 3,
+      "maxAdults": 3,
+      "maxChildren": 1,
+      "featured": true,
+      "images": [
+        "double-room-02",
+        "double-room-01",
+        "double-room-05"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    },
+    {
+      "slug": "1-bh-sea-view",
+      "name": "1 BH Sea View",
+      "sleeps": 9,
+      "maxAdults": 6,
+      "maxChildren": 4,
+      "featured": true,
+      "images": [
+        "room-sofa-bed-01",
+        "double-room-03"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    },
+    {
+      "slug": "suite-room",
+      "name": "Suite Room",
+      "sleeps": 6,
+      "maxAdults": 4,
+      "maxChildren": 2,
+      "featured": true,
+      "images": [
+        "room-bed-lamps-01"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    },
+    {
+      "slug": "quadruple-family-room",
+      "name": "Quadruple Family Room",
+      "sleeps": 5,
+      "maxAdults": 5,
+      "maxChildren": 2,
+      "featured": true,
+      "images": [
+        "double-room-04",
+        "double-room-06"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    },
+    {
+      "slug": "ac-deluxe-room-1st-floor",
+      "name": "AC Deluxe Room, 1st Floor",
+      "sleeps": 3,
+      "maxAdults": 3,
+      "maxChildren": 1,
+      "featured": true,
+      "images": [
+        "double-room-07",
+        "sitting-area-01"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    },
+    {
+      "slug": "group-stay-12-pax-ac-room",
+      "name": "Group Stay, 12 Pax AC Room",
+      "sleeps": 14,
+      "maxAdults": 14,
+      "maxChildren": 5,
+      "featured": true,
+      "images": [
+        "dormitory-01",
+        "dormitory-02",
+        "dormitory-03"
+      ],
+      "photoConfirmed": false,
+      "board": "Room only"
+    }
+  ]
+}

@@ -120,10 +120,4 @@
     ring(reels, -1, load);
   }
 
-  const reviews = document.querySelector(".review-strip");
-  if (reviews) observe(reviews, (entry, observer) => {
-    if (!entry.isIntersecting) return;
-    observer?.disconnect();
-    ring(reviews, 1);
-  }, {rootMargin:"280px"});
 })();

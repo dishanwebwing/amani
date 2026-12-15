@@ -624,5 +624,382 @@
         "jpeg": "assets/img/nearby-shiva-statue-01-495.jpg"
       }
     ]
+  },
+  {
+    "file": "assets/img/nearby-hill-view-01-1920.webp",
+    "alt": "The Murudeshwar temple tower and Shiva statue across the bay, with coconut palms and a blue-roofed house in the foreground.",
+    "section": "gallery",
+    "group": "Murudeshwar",
+    "width": 1920,
+    "height": 1440,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/nearby-hill-view-01-640.webp",
+        "jpeg": "assets/img/nearby-hill-view-01-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/nearby-hill-view-01-1200.webp",
+        "jpeg": "assets/img/nearby-hill-view-01-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/nearby-hill-view-01-1920.webp",
+        "jpeg": "assets/img/nearby-hill-view-01-1920.jpg",
+        "width": 1920,
+        "height": 1440
+      }
+    ]
+  },
+  {
+    "file": "assets/img/nearby-temple-statue-02-1920.webp",
+    "alt": "The Rajagopuram stands beside the seated Shiva statue, with the Arabian Sea behind.",
+    "section": "gallery",
+    "group": "Murudeshwar",
+    "width": 1920,
+    "height": 1440,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/nearby-temple-statue-02-640.webp",
+        "jpeg": "assets/img/nearby-temple-statue-02-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/nearby-temple-statue-02-1200.webp",
+        "jpeg": "assets/img/nearby-temple-statue-02-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/nearby-temple-statue-02-1920.webp",
+        "jpeg": "assets/img/nearby-temple-statue-02-1920.jpg",
+        "width": 1920,
+        "height": 1440
+      }
+    ]
+  },
+  {
+    "file": "assets/img/nearby-headland-aerial-01-1920.webp",
+    "alt": "Aerial view of the Murudeshwar headland with the temple tower, the Shiva statue and surf on both sides.",
+    "section": "gallery",
+    "group": "Murudeshwar",
+    "width": 1920,
+    "height": 1440,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/nearby-headland-aerial-01-640.webp",
+        "jpeg": "assets/img/nearby-headland-aerial-01-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/nearby-headland-aerial-01-1200.webp",
+        "jpeg": "assets/img/nearby-headland-aerial-01-1200.jpg",
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "webp": "assets/img/nearby-headland-aerial-01-1920.webp",
+        "jpeg": "assets/img/nearby-headland-aerial-01-1920.jpg",
+        "width": 1920,
+        "height": 1440
+      }
+    ]
+  },
+  {
+    "file": "assets/img/exterior-firepit-01-1920.webp",
+    "alt": "A fire burns in a metal pit in the courtyard at night, with two black chairs and string lights behind.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-firepit-01-640.webp",
+        "jpeg": "assets/img/exterior-firepit-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/exterior-firepit-01-1200.webp",
+        "jpeg": "assets/img/exterior-firepit-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/exterior-firepit-01-1920.webp",
+        "jpeg": "assets/img/exterior-firepit-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-bed-gold-01-1920.webp",
+    "alt": "A double bed with white linen, a gold runner and folded towels, beside a window with a small table and kettle tray.",
+    "section": "gallery",
+    "group": "Rooms",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-bed-gold-01-640.webp",
+        "jpeg": "assets/img/room-bed-gold-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-bed-gold-01-1200.webp",
+        "jpeg": "assets/img/room-bed-gold-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/room-bed-gold-01-1920.webp",
+        "jpeg": "assets/img/room-bed-gold-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/exterior-front-sunny-01-1920.webp",
+    "alt": "The Amani building in daylight, with white and grey walls, potted plants along the base and a coconut palm beside the paved courtyard.",
+    "section": "property",
+    "group": "exterior",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/exterior-front-sunny-01-640.webp",
+        "jpeg": "assets/img/exterior-front-sunny-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/exterior-front-sunny-01-1200.webp",
+        "jpeg": "assets/img/exterior-front-sunny-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/exterior-front-sunny-01-1920.webp",
+        "jpeg": "assets/img/exterior-front-sunny-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-bed-gold-02-1920.webp",
+    "alt": "A double bed with a gold runner and folded towels, beside a window with an air conditioner and a wall-mounted television.",
+    "section": "gallery",
+    "group": "Rooms",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-bed-gold-02-640.webp",
+        "jpeg": "assets/img/room-bed-gold-02-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-bed-gold-02-1200.webp",
+        "jpeg": "assets/img/room-bed-gold-02-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/room-bed-gold-02-1920.webp",
+        "jpeg": "assets/img/room-bed-gold-02-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-window-palms-01-1920.webp",
+    "alt": "A sliding window frames coconut palms beside a wooden door, a wall mirror and a small table with a kettle tray.",
+    "section": "gallery",
+    "group": "Rooms",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-window-palms-01-640.webp",
+        "jpeg": "assets/img/room-window-palms-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-window-palms-01-1200.webp",
+        "jpeg": "assets/img/room-window-palms-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/room-window-palms-01-1920.webp",
+        "jpeg": "assets/img/room-window-palms-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-bed-pattern-01-1920.webp",
+    "alt": "A double bed with a patterned gold runner, cushions and towels folded into swans.",
+    "section": "gallery",
+    "group": "Rooms",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-bed-pattern-01-640.webp",
+        "jpeg": "assets/img/room-bed-pattern-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-bed-pattern-01-1200.webp",
+        "jpeg": "assets/img/room-bed-pattern-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/room-bed-pattern-01-1920.webp",
+        "jpeg": "assets/img/room-bed-pattern-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-bed-pattern-02-1920.webp",
+    "alt": "A double bed with a dark wooden headboard, patterned gold cushions and two towel swans.",
+    "section": "gallery",
+    "group": "Rooms",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-bed-pattern-02-640.webp",
+        "jpeg": "assets/img/room-bed-pattern-02-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-bed-pattern-02-1200.webp",
+        "jpeg": "assets/img/room-bed-pattern-02-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/room-bed-pattern-02-1920.webp",
+        "jpeg": "assets/img/room-bed-pattern-02-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-bed-lamps-01-1920.webp",
+    "alt": "A large double bed between two lit bedside lamps, with a wooden headboard, a wardrobe and towel swans.",
+    "section": "gallery",
+    "group": "Rooms",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-bed-lamps-01-640.webp",
+        "jpeg": "assets/img/room-bed-lamps-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-bed-lamps-01-1200.webp",
+        "jpeg": "assets/img/room-bed-lamps-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/room-bed-lamps-01-1920.webp",
+        "jpeg": "assets/img/room-bed-lamps-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-sofa-bed-01-1920.webp",
+    "alt": "A sofa bed beneath a window, with a wall-mounted television on a wooden shelf and a mirror showing the corridor door.",
+    "section": "gallery",
+    "group": "Rooms",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-sofa-bed-01-640.webp",
+        "jpeg": "assets/img/room-sofa-bed-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-sofa-bed-01-1200.webp",
+        "jpeg": "assets/img/room-sofa-bed-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/room-sofa-bed-01-1920.webp",
+        "jpeg": "assets/img/room-sofa-bed-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
+  },
+  {
+    "file": "assets/img/interior-reception-01-1920.webp",
+    "alt": "The reception desk and a wooden sofa in front of a marble wall that carries the Amani Beach Home Stay name.",
+    "section": "gallery",
+    "group": "Reception",
+    "width": 1920,
+    "height": 1920,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/interior-reception-01-640.webp",
+        "jpeg": "assets/img/interior-reception-01-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/interior-reception-01-1200.webp",
+        "jpeg": "assets/img/interior-reception-01-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      },
+      {
+        "webp": "assets/img/interior-reception-01-1920.webp",
+        "jpeg": "assets/img/interior-reception-01-1920.jpg",
+        "width": 1920,
+        "height": 1920
+      }
+    ]
   }
 ]

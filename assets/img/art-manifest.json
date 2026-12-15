@@ -361,6 +361,44 @@
     "height": 498,
     "colour": "light"
    }
+  ],
+  "shiva": [
+   {
+    "file": "assets/img/art/shiva-ink-900.webp",
+    "width": 900,
+    "height": 1008,
+    "colour": "ink"
+   },
+   {
+    "file": "assets/img/art/shiva-ink-450.webp",
+    "width": 450,
+    "height": 504,
+    "colour": "ink"
+   },
+   {
+    "file": "assets/img/art/shiva-light-900.webp",
+    "width": 900,
+    "height": 1008,
+    "colour": "light"
+   },
+   {
+    "file": "assets/img/art/shiva-light-450.webp",
+    "width": 450,
+    "height": 504,
+    "colour": "light"
+   },
+   {
+    "file": "assets/img/art/shiva-amber-900.webp",
+    "width": 900,
+    "height": 1008,
+    "colour": "amber"
+   },
+   {
+    "file": "assets/img/art/shiva-amber-450.webp",
+    "width": 450,
+    "height": 504,
+    "colour": "amber"
+   }
   ]
  },
  "textures": {

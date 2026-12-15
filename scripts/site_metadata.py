@@ -8,7 +8,7 @@ from site_fallbacks import add_page_features, save_text
 
 PAGES = {
     "index.html": ("", "{name} is a beachfront stay in {locality}, {region}, with Arabian Sea views and cosy rooms near the temple, Shiva statue and Rajagopuram."),
-    "rooms.html": ("Rooms", "View photographs of the dormitory and double room at {name} in {locality}."),
+    "rooms.html": ("Rooms", "Explore room types, guest capacity and photographs at {name} in {locality}."),
     "property.html": ("Property", "See the beachfront setting, grounds and aerial views of {name} in {locality}."),
     "gallery.html": ("Gallery", "Browse photographs of the rooms, bathrooms and coastal setting of {name} in {locality}."),
     "contact.html": ("Contact Us", "Call or WhatsApp {name} in {locality} to enquire about a stay."),
@@ -62,27 +62,7 @@ def sync(root):
     config = json.loads((root / "site.config.json").read_text(encoding="utf-8"))
     manifest = json.loads((root / "assets" / "images.json").read_text(encoding="utf-8"))
     listing = json.loads((root / "assets" / "reviews.json").read_text(encoding="utf-8"))
-    decoration = json.loads((root / "assets" / "img" / "art-manifest.json").read_text(encoding="utf-8"))
-    art = {}
-    for entries in decoration["art"].values():
-        for entry in entries:
-            stem = re.sub(r"-\d+$", "", Path(entry["file"]).stem)
-            art.setdefault(stem, []).append(entry)
-
-    def add_art(match):
-        opening, name, sizes = match.groups()
-        variants = sorted(art[name], key=lambda entry: entry["width"])
-        small, large = variants[0], variants[-1]
-        srcset = ", ".join(f'{entry["file"]} {entry["width"]}w' for entry in variants)
-        candidates = f' data-srcset="{srcset}" sizes="{sizes}"' if len(variants) > 1 else ""
-        return (f'{opening}<img data-src="{small["file"]}"{candidates} alt="" aria-hidden="true" '
-                f'width="{large["width"]}" height="{large["height"]}" '
-                f'style="--art-ratio:{large["width"]}/{large["height"]}" loading="lazy" decoding="async"></span>')
-
-    def add_texture(match):
-        tag, name = match.groups()
-        variants = sorted(decoration["textures"][name], key=lambda entry: entry["width"])
-        return f'{tag} data-small="{variants[0]["file"]}" data-large="{variants[-1]["file"]}"'
+    rooms = json.loads((root / "assets" / "rooms.json").read_text(encoding="utf-8"))["rooms"]
     name = config["name"]
     locality = config["location"]["addressLocality"]
     base = config["url"].rstrip("/") + "/"
@@ -93,10 +73,31 @@ def sync(root):
     image, width, height, alt = (og_photo["file"], og_photo["width"], og_photo["height"], og_photo["alt"]) if og_photo else (logo, 499, 403, name)
     image_url = urljoin(base, image)
     hotel = {
-        "@context": "https://schema.org", "@type": "LodgingBusiness", "name": name, "alternateName": config["kannadaName"],
+        "@context": "https://schema.org", "@type": "Hotel", "name": name, "alternateName": config["kannadaName"],
         "description": PAGES["index.html"][1].format(**common), "url": base,
         "image": image_url, "logo": urljoin(base, logo),
     }
+    if config.get("address") not in (None, "", "TODO"):
+        hotel["address"] = {
+            "@type": "PostalAddress", "streetAddress": "Naveen Beach Road",
+            "addressLocality": locality, "addressRegion": common["region"],
+            "postalCode": "581350", "addressCountry": "IN",
+        }
+    if config.get("email") not in (None, "", "TODO"):
+        hotel["email"] = config["email"]
+    if config.get("checkIn") == "12:00 noon":
+        hotel["checkinTime"] = "12:00"
+    if config.get("checkOut") == "11:00 AM":
+        hotel["checkoutTime"] = "11:00"
+    hotel["aggregateRating"] = {
+        "@type": "AggregateRating", "ratingValue": listing["ratingValue"],
+        "ratingCount": listing["ratingCount"], "bestRating": listing["ratingScale"],
+    }
+    hotel["containsPlace"] = [
+        {"@type": "HotelRoom", "name": room["name"],
+         "occupancy": {"@type": "QuantitativeValue", "maxValue": room["sleeps"]}}
+        for room in rooms
+    ]
     phone = config.get("phone", "")
     if phone and phone != "TODO":
         digits = re.sub(r"\D", "", phone)
@@ -111,10 +112,6 @@ def sync(root):
     for file, (label, summary) in PAGES.items():
         path = root / file
         document = path.read_text(encoding="utf-8")
-        document = re.sub(r'(<span [^>]*data-art="([^"]+)" data-sizes="([^"]+)"[^>]*>)(?:<img [^>]*>)?</span>',
-                          add_art, document)
-        document = re.sub(r'(<span [^>]*data-texture="([^"]+)")(?: data-small="[^"]+" data-large="[^"]+")?',
-                          add_texture, document)
         title = html.escape(f"{label + ' | ' if label else ''}{name} — {locality}")
         description = html.escape(summary.format(**common))
         canonical = urljoin(base, "" if file == "index.html" else file)
@@ -153,8 +150,7 @@ def sync(root):
             words = config["heroHeadline"].split()
             half = len(words) // 2
             lead, rest = " ".join(words[:half]), " ".join(words[half:])
-            heading = (f'<h1 id="hero-heading"><span class="hero-line"><span>{html.escape(lead)}</span></span> '
-                       f'<span class="hero-line"><span>{html.escape(rest)}</span></span></h1>')
+            heading = f'<h1 id="hero-heading">{html.escape(lead)} <em>{html.escape(rest)}</em></h1>'
             document = re.sub(r'<h1 id="hero-heading">.*?</h1>', lambda _: heading, document, count=1)
             tagline = config.get("tagline", "")
             subline = f"{name}, {locality}."
@@ -185,7 +181,7 @@ def sync(root):
             document = document.replace("  <title>", preload + "  <title>", 1)
             document = re.sub(r'<section class="hero(?: has-photo)?" id="hero-layout">',
                               lambda _: '<section class="hero' + (' has-photo' if hero else '') + '" id="hero-layout">', document, count=1)
-        save_text(path, add_page_features(document, file, config, manifest, listing, PAGES))
+        save_text(path, add_page_features(document, file, config, manifest, listing, rooms, PAGES))
 
     (root / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n", encoding="utf-8"

@@ -99,21 +99,6 @@
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const connection = navigator.connection;
     const home = document.body.dataset.page === "index.html";
-    const textureWidth = matchMedia("(max-width: 699px)");
-    const textures = [...document.querySelectorAll("[data-texture][data-small]")];
-    const artwork = document.querySelectorAll(".art-slot img[data-src]");
-    const photos = document.querySelectorAll("picture img[data-src]");
-    const paintTexture = node => {
-      const source = new URL(node.dataset[textureWidth.matches ? "small" : "large"], document.baseURI);
-      node.style.setProperty("--texture", 'url("' + source.href + '")');
-      node.classList.add("texture-ready");
-    };
-    const revealImage = img => {
-      const source = img.previousElementSibling;
-      if (source?.dataset.srcset) source.srcset = source.dataset.srcset;
-      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-      img.src = img.dataset.src;
-    };
     const observeAssets = (nodes, paint, rootMargin) => {
       if (!("IntersectionObserver" in window)) return nodes.forEach(paint);
       const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -123,21 +108,10 @@
       }), {rootMargin});
       nodes.forEach(node => watcher.observe(node));
     };
-    observeAssets(textures, paintTexture, "600px");
-    observeAssets(artwork, revealImage, "600px");
-    observeAssets(photos, revealImage, "160px");
-    textureWidth.addEventListener("change", () => textures.filter(node => node.classList.contains("texture-ready")).forEach(paintTexture));
-    const enquiry = document.querySelector("#enquiry");
-    if (enquiry && "IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => {
-        document.body.classList.toggle("enquiry-visible", entry.isIntersecting);
-      }, { threshold: .12 }).observe(enquiry);
-    }
-
     if (home) {
       localHero(motion, connection);
       measureReels(document.querySelector("#reel-strip"));
-      observeAssets(document.querySelectorAll("#reels-section,#reviews-section"), () => {
+      observeAssets(document.querySelectorAll("#reels-section"), () => {
         if (document.querySelector("script[data-strips]")) return;
         const script = document.createElement("script");
         script.src = "assets/strips.js";

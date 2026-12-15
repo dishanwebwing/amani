@@ -43,16 +43,16 @@
   "heroVideo": true,
   "showTodos": false,
   "url": "https://amanibeachhomestay.vercel.app",
-  "tagline": "Stay in Tranquility",
+  "tagline": "Stay in tranquility",
   "story": "TODO",
-  "address": "TODO",
-  "mapLink": "TODO",
+  "address": "Naveen Beach Road, Murudeshwar, Karnataka 581350, India",
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=Amani+Beach+Home+Stay+Murudeshwar",
   "directions": "TODO",
   "phone": "+91 90361 78588",
   "whatsapp": "+91 90361 78588",
-  "email": "TODO",
-  "checkIn": "TODO",
-  "checkOut": "TODO",
+  "email": "amanibeachh@gmail.com",
+  "checkIn": "12:00 noon",
+  "checkOut": "11:00 AM",
   "socialLinks": [
     {
       "label": "Instagram",
@@ -123,11 +123,11 @@
       "poster": ""
     }
   ],
-  "bookingLink": "TODO",
+  "bookingLink": "https://www.secure-booking-engine.com/accounts/sij6ZONfohnjwKaAv7OpNA/properties/wjwvHmo8fgV0U9BfRg3L3w/booking-engine/web/source/4wsctBw6Oq6j-g9XuxeRzQ/cart/hFlVqltl5j-TP5o2cNwYsg/#!/rooms",
   "roomPrices": "TODO",
   "bestPriceOffer": "TODO",
   "reviews": "TODO",
   "privacyContact": "TODO",
-  "heroHeadline": "Where Waves Meet Worship!",
+  "heroHeadline": "Where waves meet worship",
   "kannadaName": "ಅಮಾನಿ ಬೀಚ್ ಹೋಮ್ ಸ್ಟೇ"
 }
