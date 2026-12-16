@@ -83,7 +83,13 @@ def decorate(document, file):
         names = SECTIONS.get(key)
         if re.search(r'class="[^"]*\bpage-section\b', tag):
             key = "page-" + file.removesuffix(".html")
-            names = PAGES.get(file, ("seabirds", "seashell-trio"))
+            if file.startswith("room-"):
+                names = ("seabirds", "seashell-trio")
+            else:
+                names = PAGES.get(file, ("seabirds", "seashell-trio"))
+        if re.search(r'class="[^"]*\broom-related-section\b', tag):
+            key = "room-related"
+            names = ("tropical-fish",)
         if destination_art and "destination-stay" in tag:
             key = "stay-" + destination
             names = (destination_art[1],)

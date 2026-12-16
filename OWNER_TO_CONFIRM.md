@@ -1,15 +1,19 @@
 # Owner to confirm
 
-- The eight room types come from the owner's booking engine page. The room folders in the owner's Google Drive hold videos, so the still photos were matched to rooms by appearance. Confirm which room each photo shows, then set that room's `photoConfirmed` to `true` in `assets/rooms.json` to remove the “Representative photo” caption.
-- The booking engine has no room category named Dormitory. The dormitory photos currently stand in for “Group Stay, 12 Pax AC Room”.
+- **Nine room types & reference photograph permissions (updated from `references/Amani Beach Homestay.html`):** Confirm that Amani Beach Home Stay holds permission to publish the 13 room photographs extracted from the Expedia listing (`references/Amani Beach Homestay_files/`) across the website (`Basic Room`, `Deluxe Room`, `Deluxe Double Room`, `Deluxe Double Room, Sea View`, `Family Quadruple Room`, `Deluxe Apartment — 2 Bedrooms`, `Deluxe Apartment — 1 Bedroom`, `Deluxe Suite`, `Shared Dormitory`).
+- **Missing Sea View gallery photos:** In the Expedia listing gallery, `Deluxe Double Room, Sea View` indicates 6 images, but two gallery IDs (`51193800` and `6a8cc0ef`) were missing from `references/Amani Beach Homestay_files/`. Confirm whether to supply the remaining two Sea View photos or keep the 4 verified local photos.
+- **Shared photo between Deluxe Room and Deluxe Double Room:** In the Expedia reference HTML, `cd7f8967.jpg` appears as photo 2 of `Deluxe Room` and photo 1 of `Deluxe Double Room`. Confirm whether a distinct photograph should be supplied for `Deluxe Double Room`.
+- **Shared Dormitory guest capacity & bed configuration (10 vs 12 vs 14):** The Expedia listing states `Sleeps 10` and `12 Single Bunk Beds` for `Shared Dormitory`, whereas the previous booking engine / site listed `14` guests for `Group Stay, 12 Pax AC Room` and a published Google review mentions `14 adults`. Confirm the exact maximum occupancy.
+- **Deluxe Apartment capacities & bedroom counts:** In the Expedia reference HTML, `Deluxe Apartment — 2 Bedrooms` (`430 sq ft`, `2 Queen Beds and 1 Single Sofa Bed`) lists `Sleeps 4`, while `Deluxe Apartment — 1 Bedroom` (`300 sq ft`, `1 Queen Bed and 2 Single Sofa Beds`) lists `Sleeps 5`. Confirm whether the 2-bedroom apartment capacity should be higher than 4.
+- **Temple proximity discrepancy:** The homepage hero highlights **`500 M • 5 MIN WALK FROM MURUDESHWAR TEMPLE`**, whereas Google Maps distances in the story section, FAQ (`contact.html`), and `nearby-temple.html` state **`About 1 km, a 13-minute walk`**. Confirm the exact walking route and distance before public deployment.
 
 - Fire pit: Confirm whether guests can use it and whether it is offered every evening. The site shows only a photo and a descriptive caption.
 - Reception photo: A faint reflection of a person is visible in the glass. Confirm whether the photo can stay published.
 - Check-in and check-out: Confirm 12 noon check-in and 11 AM check-out, as shown on the reception sign and in the footer.
 
-- Google lists check-in at 2:00 PM. The reception sign says 12 noon. Confirm which is current. Both show 11 AM check-out.
+- Check-in and check-out: Expedia reference HTML lists `Check-in start time: noon; check-in end time: 9:00 PM` and `Check-out before 11:00 AM`; reception sign and site footer show `12 noon` check-in and `11:00 AM` check-out; Google lists check-in at `2:00 PM`. Confirm which check-in time is current.
 - Confirm the Arabian Sea views, proximity to the beach, its position relative to Amani, and the walking time.
-- Confirm whether Group Stay, 12 Pax AC Room can sleep 14 guests, and whether the eight booking categories are the complete list.
+- Confirm whether the nine verified room categories (replacing the earlier eight booking-engine categories) are the complete current room inventory, and confirm room-by-room amenities beyond `Free Wi-Fi` and `Parking included` (e.g., AC, TV, kettle, sea view).
 - Confirm the Facebook profile is suitable for guests or provide a business Page.
 - Confirm the pin shown in the footer map and refresh the 4.6 rating and 1,006 review count periodically.
 - Confirm whether Amani serves meals or breakfast, whether guests need to order ahead, and whether fish curry is offered. Please share authentic reviews about food that we have permission to quote.

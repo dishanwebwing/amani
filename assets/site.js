@@ -23,17 +23,19 @@ function external(href, label, attrs = "") {
   return '<a href="' + esc(href) + '" target="_blank" rel="noopener" ' + attrs + '>' + esc(label) + '</a>';
 }
 
-function booking(label = "Check availability") {
-  return whatsapp(label, 'class="btn btn-book"');
+function booking(label = "Check availability", message = "") {
+  return whatsapp(label, 'class="btn btn-book"', message);
 }
 
 function call(label = config.phone) {
   return confirmed(config.phone) ? '<a href="tel:' + config.phone.replace(/[^+\d]/g, "") + '">' + esc(label) + '</a>' : "";
 }
 
-function whatsapp(label = "Ask on WhatsApp", attrs = "") {
+function whatsapp(label = "Ask on WhatsApp", attrs = "", message = "") {
   const number = confirmed(config.whatsapp) ? config.whatsapp.replace(/\D/g, "") : "";
-  return number ? external("https://wa.me/" + number, label, attrs) : "";
+  if (!number) return "";
+  const href = "https://wa.me/" + number + (message ? "?text=" + encodeURIComponent(message) : "");
+  return external(href, label, attrs);
 }
 
 function socials() {
@@ -94,14 +96,15 @@ function shell() {
     ["Reviews", "index.html", "reviews-section"],
     ["Contact", "contact.html", "find-us-section"],
   ];
+  const isRoomDetail = page && page.startsWith("room-");
   const nav = links.map(([label, destination, section]) => {
-    const isPage = !homePage && page === destination && label !== "Reviews";
+    const isPage = !homePage && ((page === destination && label !== "Reviews") || (isRoomDetail && destination === "rooms.html"));
     const href = homePage && section ? "#" + section : destination + (label === "Reviews" ? "#" + section : "");
     return '<a data-section="' + section + '" href="' + href + '"' + (isPage ? ' aria-current="page"' : '') + '>' + label + '</a>';
   }).join("");
-  const [first, ...rest] = config.name.split(" ");
-  const brand = '<a class="brand" href="index.html"><img src="assets/img/logo-mark.png" srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="36" height="36" alt="">' +
-    '<span><strong>' + esc(first) + '</strong><small>' + esc(rest.join(" ")) + '</small></span></a>';
+  const brand = '<a class="brand" href="index.html" aria-label="' + esc(config.name) + ' — home">' +
+    '<img class="brand-logo" src="assets/img/logo-full.png" srcset="assets/img/logo-full.png 1x, assets/img/logo-full-2x.png 2x" width="499" height="403" alt="' +
+    esc(config.name) + ' — Stay in Tranquility"></a>';
   const header = query("#site-header");
   header.innerHTML = '<div class="header-inner">' + brand + '<nav class="primary-nav" id="main-menu" aria-label="Main navigation">' +
     nav + '<div class="menu-actions">' + call("Call") + booking() + '</div></nav><div class="header-call">' + call("Call " + config.phone) +
@@ -163,10 +166,8 @@ function footerMarkup() {
   return '<div class="coastal-art coastal-art-footer" aria-hidden="true">' +
     '<img class="coastal-illustration decor-coastal-shoreline" src="/assets/decorations/webp/coastal-shoreline.webp" alt="" width="1280" height="404" loading="lazy" decoding="async">' +
     '<img class="coastal-illustration decor-coastal-seabed" src="/assets/decorations/webp/coastal-seabed.webp" alt="" width="420" height="157" loading="lazy" decoding="async"></div>' +
-    '<svg class="footer-wave" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q100 25 200 10T400 10T600 10T800 10T1000 10T1200 10T1400 10T1600 10"/><path d="M0 17Q100 2 200 17T400 17T600 17T800 17T1000 17T1200 17T1400 17T1600 17"/></svg><div class="wrap footer-inner"><div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="Amani home">' +
-    '<img src="assets/img/logo-mark.png" srcset="assets/img/logo-mark.png 1x, assets/img/logo-mark-2x.png 2x" width="56" height="56" alt=""></a>' +
-    '<div><strong>' + esc(config.name) + '</strong><p class="kannada" lang="kn">' + esc(config.kannadaName) + '</p>' +
-    (confirmed(config.tagline) ? '<p>' + esc(config.tagline.replace(/\.?$/, ".")) + '</p>' : '') + '</div></div>' +
+    '<svg class="footer-wave" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q100 25 200 10T400 10T600 10T800 10T1000 10T1200 10T1400 10T1600 10"/><path d="M0 17Q100 2 200 17T400 17T600 17T800 17T1000 17T1200 17T1400 17T1600 17"/></svg><div class="wrap footer-inner"><div class="footer-brand"><a class="footer-logo" href="index.html" aria-label="' + esc(config.name) + ' — home">' +
+    '<img class="brand-logo footer-brand-logo" src="assets/img/logo-full.png" srcset="assets/img/logo-full.png 1x, assets/img/logo-full-2x.png 2x" width="499" height="403" alt="' + esc(config.name) + ' — Stay in Tranquility"></a></div>' +
     '<nav class="footer-explore" aria-label="Explore"><h2 class="footer-title">Explore</h2><div>' +
     sections.map(([name, url]) => '<a href="' + url + '">' + name + '</a>').join("") + '</div></nav>' +
     '<div class="footer-follow"><h2 class="footer-title">Follow</h2><div class="footer-social">' + follow + '</div></div>' +
@@ -222,69 +223,109 @@ function initFooterMap() {
 }
 
 function renderRooms() {
-  const homeSizes = "(max-width: 650px) min(76vw, 320px), (max-width: 1023px) 44vw, (max-width: 1380px) 22vw, 295px";
+  const homeSizes = "(max-width: 650px) 82vw, (max-width: 1120px) 44vw, 295px";
+  const gridSizes = "(max-width: 650px) 92vw, (max-width: 1023px) 46vw, 390px";
   const roomTitle = homePage ? "h3" : "h2";
-  const firstRowSize = matchMedia("(max-width: 650px)").matches ? 1 : 2;
-  query("#room-tiles").innerHTML = roomData.rooms.map((room, roomIndex) => {
+  const items = homePage ? roomData.rooms.filter(r => r.featured) : roomData.rooms;
+  const firstRowSize = matchMedia("(max-width: 650px)").matches ? 1 : 3;
+
+  query("#room-tiles").innerHTML = items.map((room, roomIndex) => {
     const images = room.images.map(byStem).filter(Boolean);
-    const caption = !room.photoConfirmed && images.length
-      ? '<p class="room-caption">' + esc(roomData.captionWhenUnconfirmed) + '</p>' : "";
-    const limits = !homePage
-      ? '. <span>Up to ' + room.maxAdults + ' adults' + (room.maxChildren ? ' and ' + room.maxChildren + (room.maxChildren === 1 ? ' child' : ' children') : '') + '.</span>' : "";
-    let visual = "";
-    if (homePage) {
-      if (images.length) visual = imageButton(images[0], homeSizes);
-    } else if (images.length) {
-      const hasSlides = images.length > 1;
-      const railId = "room-photos-" + room.slug;
-      visual = '<div class="room-rail" id="' + esc(railId) + '" data-photo-set' +
-        (hasSlides ? ' tabindex="0" role="region" aria-label="' + esc(room.name) + ' photos"' : '') + '>' +
-        images.map((photo, index) => imageButton(photo, roomSizes, {eager: roomIndex < firstRowSize && index === 0})).join("") +
+    const sizes = homePage ? homeSizes : gridSizes;
+    let media = "";
+    if (images.length) {
+      media = '<div class="room-card-media">' +
+        imageButton(images[0], sizes, { eager: !homePage }) +
         '</div>';
-      if (hasSlides) {
-        const controls = ' aria-controls="' + esc(railId) + '"';
-        visual += '<div class="room-controls" role="group" aria-label="' + esc(room.name) + ' photo controls">' +
-          '<button class="btn" type="button" data-room-step="-1"' + controls + ' aria-disabled="true">Previous</button>' +
-          '<button class="btn" type="button" data-room-step="1"' + controls + ' aria-disabled="false">Next</button></div>';
-      }
     }
-    if (images.length > 1) {
-      const hoverPhoto = picture(images[1], homePage ? homeSizes : roomSizes, {frame: true})
-        .replace(/alt="[^"]*"/, 'alt=""');
-      visual = '<div class="room-visual">' + visual + '<div class="room-crossfade" aria-hidden="true">' +
-        hoverPhoto + '</div></div>';
-    }
-    return '<article class="room-card" id="' + esc(room.slug) + '">' + visual + caption +
-      '<' + roomTitle + '>' + esc(room.name) + '</' + roomTitle + '><p class="room-capacity">Sleeps up to ' +
-      room.sleeps + limits + '</p><div class="room-booking">' + booking() + '</div></article>';
+    const bedroomsLabel = room.bedrooms === 1 ? "1 bedroom" : room.bedrooms + " bedrooms";
+    const specs = homePage
+      ? '<ul class="room-specs"><li>Sleeps ' + room.sleeps + '</li><li>' + room.sizeSqFt + ' sq ft</li><li>' + esc(bedroomsLabel) + '</li></ul>' +
+        '<p class="room-beds">' + esc(room.beds) + '</p>'
+      : '<ul class="room-specs"><li>Sleeps ' + room.sleeps + '</li><li>' + room.sizeSqFt + ' sq ft</li><li>' + esc(bedroomsLabel) + '</li></ul>' +
+        '<p class="room-beds">' + esc(room.beds) + '</p>' +
+        '<ul class="room-amenities">' + room.amenities.map(a => '<li>' + esc(a) + '</li>').join("") + '</ul>' +
+        '<p class="room-rate-note">' + esc(roomData.rateNote || "Contact us for current rates and availability.") + '</p>';
+    const detailLink = '<a class="btn" href="' + esc(room.url) + '">View Room Details</a>';
+    const availLink = booking("Check Availability", room.whatsappMessage);
+    return '<article class="room-card" id="' + esc(room.slug) + '">' + media +
+      '<div class="room-card-body"><' + roomTitle + '>' + esc(room.name) + '</' + roomTitle + '>' +
+      specs +
+      '<div class="room-actions">' + detailLink + availLink + '</div></div></article>';
   }).join("");
 
-  for (const controls of document.querySelectorAll(".room-controls")) {
-    const rail = controls.closest(".room-card").querySelector(".room-rail");
-    const slideCount = rail.children.length;
-    const previous = controls.querySelector('[data-room-step="-1"]');
-    const next = controls.querySelector('[data-room-step="1"]');
-    const current = () => Math.round(rail.scrollLeft / rail.clientWidth);
-    const show = index => rail.scrollTo({left: Math.max(0, Math.min(index, slideCount - 1)) * rail.clientWidth});
-    const sync = () => {
-      const index = current();
-      previous.setAttribute("aria-disabled", index === 0);
-      next.setAttribute("aria-disabled", index === slideCount - 1);
+  if (!homePage && location.hash) {
+    const legacy = {
+      "#compact-room": "basic-room",
+      "#deluxe-room-2nd-floor": "deluxe-room",
+      "#deluxe-sea-view-room": "deluxe-double-room-sea-view",
+      "#1-bh-sea-view": "deluxe-apartment-1-bedroom",
+      "#suite-room": "deluxe-suite",
+      "#quadruple-family-room": "family-quadruple-room",
+      "#ac-deluxe-room-1st-floor": "deluxe-double-room",
+      "#group-stay-12-pax-ac-room": "shared-dormitory",
     };
-
-    rail.addEventListener("scroll", sync, {passive: true});
-    rail.addEventListener("keydown", event => {
-      if (event.target !== rail || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-      event.preventDefault();
-      show(current() + (event.key === "ArrowLeft" ? -1 : 1));
-    });
-    controls.addEventListener("click", event => {
-      const button = event.target.closest("button");
-      if (!button || button.getAttribute("aria-disabled") === "true") return;
-      show(current() + Number(button.dataset.roomStep));
-    });
-    new ResizeObserver(sync).observe(rail);
+    const mapped = legacy[location.hash];
+    if (mapped) document.getElementById(mapped)?.scrollIntoView();
   }
+}
+
+function renderStorySlideshow() {
+  const container = query("#story-photo");
+  const stems = Array.isArray(config.storyPhotos) && config.storyPhotos.length === 4
+    ? config.storyPhotos
+    : ["exterior-front-sunny-01", "exterior-aerial-property-01", "exterior-aerial-beach-01", "exterior-firepit-01"];
+  const slides = stems.map(byStem).filter(Boolean);
+  if (!slides.length) { container.hidden = true; return; }
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  container.innerHTML = '<div class="story-slideshow" role="region" aria-roledescription="carousel" aria-label="Amani Beach Home Stay property photographs">' +
+    slides.map((photo, idx) =>
+      '<figure class="story-slide' + (idx === 0 ? " is-active" : "") + '" aria-hidden="' + (idx !== 0) + '">' +
+      picture(photo, roomSizes, { eager: idx === 0, frame: false }) + '</figure>'
+    ).join("") +
+    '<button type="button" class="story-pause" aria-pressed="false" aria-label="Pause property photo slideshow">Pause slideshow</button>' +
+    '</div>';
+
+  // Preload all 4 slideshow images for flicker-free crossfades
+  slides.forEach(photo => {
+    const standard = photo.variants.find(v => v.width >= 1200) || photo.variants[photo.variants.length - 1];
+    const webp = photo.variants.find(v => v.width >= 1200)?.webp || standard.webp;
+    const img = new Image();
+    img.src = webp;
+  });
+
+  if (slides.length < 2) return;
+  const figures = [...container.querySelectorAll(".story-slide")];
+  const pauseBtn = container.querySelector(".story-pause");
+  let index = 0;
+  let userPaused = false;
+  let timer = null;
+
+  function showSlide(next) {
+    figures[index].classList.remove("is-active");
+    figures[index].setAttribute("aria-hidden", "true");
+    index = next % figures.length;
+    figures[index].classList.add("is-active");
+    figures[index].setAttribute("aria-hidden", "false");
+  }
+
+  function syncTimer() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (reduced.matches || userPaused || document.hidden) return;
+    timer = setInterval(() => showSlide(index + 1), 4000);
+  }
+
+  pauseBtn?.addEventListener("click", () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute("aria-pressed", String(userPaused));
+    pauseBtn.setAttribute("aria-label", userPaused ? "Resume property photo slideshow" : "Pause property photo slideshow");
+    pauseBtn.textContent = userPaused ? "Resume slideshow" : "Pause slideshow";
+    syncTimer();
+  });
+
+  reduced.addEventListener("change", syncTimer);
+  document.addEventListener("visibilitychange", syncTimer);
+  syncTimer();
 }
 
 function contactDetails() {
@@ -305,9 +346,7 @@ function home() {
     if (frame.dataset.heroFile !== hero.file) frame.innerHTML = picture(hero, "100vw", {eager: true});
     frame.hidden = false;
   }
-  const storyPhoto = byStem("exterior-front-sunny-01") || exteriorPhotos()[0];
-  if (storyPhoto) query("#story-photo").innerHTML = picture(storyPhoto, roomSizes, {frame: true});
-  else query("#story-photo").hidden = true;
+  renderStorySlideshow();
   renderRooms();
   const featured = ["exterior-aerial-property-01", "exterior-firepit-01", "exterior-aerial-night-01",
     "exterior-sign-01", "exterior-aerial-beach-01"];
@@ -546,14 +585,21 @@ function dialogs() {
     });
   }
   document.addEventListener("click", event => {
-    const trigger = event.target.closest("[data-photo]");
+    const trigger = event.target.closest("[data-photo], [data-photo-stem]");
     const privacy = event.target.closest("[data-privacy]");
     if (privacy) showDialog(query("#privacy"), privacy);
     if (!trigger) return;
-    const pool = trigger.closest("[data-photo-set]")?.querySelectorAll("[data-photo]") ||
+    const pool = trigger.closest("[data-photo-set]")?.querySelectorAll("[data-photo], [data-photo-stem]") ||
       (page === "gallery.html" ? query("#gallery-photos").querySelectorAll("[data-group]:not([hidden]) [data-photo]") : [trigger]);
-    const ids = [...pool].map(button => Number(button.dataset.photo));
-    lightboxState = {ids, index: ids.indexOf(Number(trigger.dataset.photo))};
+    const toIdx = button => {
+      if (button.hasAttribute("data-photo")) return Number(button.dataset.photo);
+      const found = byStem(button.dataset.photoStem);
+      return found ? photos.indexOf(found) : -1;
+    };
+    const ids = [...pool].map(toIdx).filter(idx => idx >= 0);
+    const currentId = toIdx(trigger);
+    if (!ids.length || currentId < 0) return;
+    lightboxState = {ids, index: Math.max(0, ids.indexOf(currentId))};
     stepPhoto(0);
     showDialog(lightbox, trigger);
   });

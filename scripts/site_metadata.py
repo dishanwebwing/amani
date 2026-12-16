@@ -5,11 +5,12 @@ import re
 from pathlib import Path
 from urllib.parse import urljoin
 from build_nearby_pages import build_pages
+from build_room_pages import build_room_pages
 from site_fallbacks import add_page_features, save_text
 
 PAGES = {
-    "index.html": ("", "{name}, {locality}: eight room types for 2 to 14 guests, Arabian Sea views, near the beach and the Murudeshwar temple. {rating} on Google."),
-    "rooms.html": ("Rooms", "Eight room types at {name}, {locality}, sleeping 2 to 14 guests. See photos and capacity. Ask us about rates and availability on WhatsApp."),
+    "index.html": ("", "{name}, {locality}: nine room types for 2 to 10 guests, Arabian Sea views, near the beach and the Murudeshwar temple. {rating} on Google."),
+    "rooms.html": ("Rooms", "Nine verified room types at {name}, {locality}, sleeping 2 to 10 guests. View room details, capacities and photos. Contact us on WhatsApp for availability."),
     "property.html": ("Property", "Photos of {name} in {locality}: the building, the courtyard and fire pit, the entrance sign and aerial views of the shore."),
     "gallery.html": ("Gallery", "Photos of the rooms, bathrooms, reception and Murudeshwar surroundings at {name}."),
     "contact.html": ("Contact and directions", "Call, WhatsApp or email {name} on Naveen Beach Road, {locality}. Find us on the map. Ask us about rates and availability on WhatsApp."),
@@ -122,7 +123,7 @@ def sync(root):
         document = path.read_text(encoding="utf-8")
         title = html.escape(f"{label + ' | ' if label else ''}{name} — {locality}")
         if file == "index.html":
-            title = html.escape(f"{name}, {locality} | Rooms for 2 to 14 guests")
+            title = html.escape(f"{name}, {locality} | 9 Room Types for 2 to 10 Guests")
         elif file == "nearby.html":
             title = html.escape(f"Places near {locality} | {name}")
         elif file != "404.html":
@@ -168,10 +169,7 @@ def sync(root):
             lead, rest = " ".join(words[:half]), " ".join(words[half:])
             heading = f'<h1 id="hero-heading">{html.escape(lead)} <em>{html.escape(rest)}</em></h1>'
             document = re.sub(r'<h1 id="hero-heading">.*?</h1>', lambda _: heading, document, count=1)
-            tagline = config.get("tagline", "")
-            subline = f"{name}, {locality}."
-            if tagline and tagline != "TODO":
-                subline += " " + tagline.rstrip(".") + "."
+            subline = f"Coastal homestay on Naveen Beach Road, {locality}."
             document = re.sub(r'<p id="hero-subline">[^<]*</p>',
                               lambda _: f'<p id="hero-subline">{html.escape(subline)}</p>', document, count=1)
             location = (
@@ -216,6 +214,7 @@ def sync(root):
     def render_shell(document, file):
         return add_page_features(document, file, config, manifest, listing, rooms, places, faq, nearby_images)
 
+    public_urls.extend(build_room_pages(root, rooms, manifest, config, image_url, FAVICONS, render_shell))
     public_urls.extend(build_pages(root, places, nearby_images, config, image_url, FAVICONS, render_shell))
     (root / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: " + urljoin(base, "sitemap.xml") + "\n", encoding="utf-8"

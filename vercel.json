@@ -1,0 +1,13 @@
+{
+  "redirects": [
+    { "source": "/compact-room", "destination": "/room-basic-room.html", "permanent": true },
+    { "source": "/compact-room.html", "destination": "/room-basic-room.html", "permanent": true },
+    { "source": "/deluxe-room-2nd-floor", "destination": "/room-deluxe-room.html", "permanent": true },
+    { "source": "/deluxe-sea-view-room", "destination": "/room-deluxe-double-room-sea-view.html", "permanent": true },
+    { "source": "/1-bh-sea-view", "destination": "/room-deluxe-apartment-1-bedroom.html", "permanent": true },
+    { "source": "/suite-room", "destination": "/room-deluxe-suite.html", "permanent": true },
+    { "source": "/quadruple-family-room", "destination": "/room-family-quadruple-room.html", "permanent": true },
+    { "source": "/ac-deluxe-room-1st-floor", "destination": "/room-deluxe-double-room.html", "permanent": true },
+    { "source": "/group-stay-12-pax-ac-room", "destination": "/room-shared-dormitory.html", "permanent": true }
+  ]
+}

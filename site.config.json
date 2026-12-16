@@ -8,7 +8,7 @@
   "facts": {
     "stay": "Stay by the sea",
     "view": "Arabian Sea views",
-    "rooms": "Eight room types",
+    "rooms": "Nine room types",
     "nearby": "near the Murudeshwar temple, Shiva statue and Rajagopuram"
   },
   "film": {
@@ -20,7 +20,13 @@
   "showTodos": false,
   "url": "https://amanibeachhomestay.vercel.app",
   "tagline": "Stay in tranquility",
-  "story": "Amani Beach Home Stay is on Naveen Beach Road in Murudeshwar, close to the beach, with views of the Arabian Sea. The Murudeshwar temple, the Shiva statue and the Rajagopuram are nearby.\n\nChoose from eight room types, from a compact room for 2 guests to a group stay for 14. Ask us about rates and availability on WhatsApp.",
+  "story": "Experience a peaceful coastal stay at Amani Beach Home Stay, nestled along the Arabian Sea in Murudeshwar. Whether you're visiting with family, travelling with friends or exploring the sacred Murudeshwar Temple, Amani offers a comfortable place to unwind by the coast.\n\nChoose from nine verified room types — from cosy rooms for couples to spacious one- and two-bedroom apartments, a deluxe suite and a shared dormitory for groups of up to 10 guests. Contact us for current rates and availability on WhatsApp.",
+  "storyPhotos": [
+    "exterior-front-sunny-01",
+    "exterior-aerial-property-01",
+    "exterior-aerial-beach-01",
+    "exterior-firepit-01"
+  ],
   "address": "Naveen Beach Road, Murudeshwar, Karnataka 581350, India",
   "directions": "TODO",
   "phone": "+91 90361 78588",

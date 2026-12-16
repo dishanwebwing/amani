@@ -95,12 +95,14 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
             return '<div class="fallback-photos">' + "".join(image(chosen[n]) for n in stems if n in chosen) + '</div>'
         def insert_noscript(doc,key,anchor,body):
             return fill(doc,key,'<noscript>' + body + '</noscript>',anchor)
+        featured_rooms = [r for r in rooms if r.get("featured")] or rooms[:4]
         cards = "".join(f'<article><h3>{escape(r["name"])}</h3>{image(chosen[r["images"][0]])}'
-                        f'<p>Sleeps up to {r["sleeps"]}. {escape("Representative photo" if not r["photoConfirmed"] else "")}</p>'
-                        f'{whatsapp_link(config)}</article>'
-                        for r in rooms if r["images"][0] in chosen)
+                        f'<p>Sleeps {r["sleeps"]} &middot; {r["sizeSqFt"]} sq ft &middot; {escape(r["beds"])}</p>'
+                        f'<a href="{escape(r["url"])}">View Room Details</a> '
+                        f'{whatsapp_link(config, "Check Availability")}</article>'
+                        for r in featured_rooms if r["images"][0] in chosen)
         for key,anchor,body in [
-            ("home-story-photo", '<div class="story-visual" id="story-photo">', photo_grid(["exterior-front-sunny-01"])),
+            ("home-story-photo", '<div class="story-visual" id="story-photo">', photo_grid(config.get("storyPhotos", ["exterior-front-sunny-01"]))),
             ("home-rooms", '<div class="room-grid" id="room-tiles"', '<div class="fallback-photos">' + cards + '</div>'),
             ("home-property", '<div class="property-preview" id="property-preview-photo"', photo_grid(["exterior-aerial-property-01","exterior-firepit-01","exterior-aerial-night-01","exterior-sign-01","exterior-aerial-beach-01"])),
             ("home-reels", '<div id="reels-follow">', '<div>' + " ".join(link(r["url"], "Watch on Instagram") for r in config["reels"]) + '</div>'),
@@ -122,11 +124,11 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
         paragraphs = [line for line in config["story"].splitlines() if line.strip()]
         story = "".join(f'<p{" class=lead" if i == 0 else ""}>{escape(p)}</p>' for i,p in enumerate(paragraphs))
         profiles = [
-            ("Families","Room types for 3, 5, 6 and 9 guests."),
-            ("Friends and groups", f'A group stay for up to {ceiling} guests.'),
-            ("Couples", f'A compact room for {floor}.'),
-            ("Pilgrims","About 1 km from Murudeshwar Temple, a 13-minute walk."),
-            ("On the coast road","Murudeshwar is on the NH 66 coastal route between Mangaluru and Goa."),
+            ("Families", "Family Quadruple Room, 1- & 2-bedroom Deluxe Apartments and Deluxe Suite (4 to 5 guests)."),
+            ("Friends and groups", f'Shared Dormitory for up to {ceiling} guests.'),
+            ("Couples", f'Basic, Deluxe, Deluxe Double and Sea View rooms for {floor}.'),
+            ("Pilgrims", "About 1 km from Murudeshwar Temple, a 13-minute walk."),
+            ("On the coast road", "Murudeshwar is on the NH 66 coastal route between Mangaluru and Goa."),
         ]
         story += '<dl class="guest-types">' + "".join(f'<dt>{label}</dt><dd>{line}</dd>' for label,line in profiles) + '</dl>'
         document = fill(document, "story-copy", story)

@@ -1,0 +1,11 @@
+references/
+qa-screens/
+source-photos/
+*.heic
+*.HEIC
+*.heif
+*.zip
+__pycache__/
+scripts/
+*.md
+*.csv
