@@ -233,9 +233,25 @@ function renderRooms() {
     const images = room.images.map(byStem).filter(Boolean);
     const sizes = homePage ? homeSizes : gridSizes;
     let media = "";
-    if (images.length) {
-      media = '<div class="room-card-media">' +
-        imageButton(images[0], sizes, { eager: !homePage }) +
+    if (images.length === 1) {
+      media = '<div class="room-card-media" data-photo-set>' +
+        imageButton(images[0], sizes, { eager: !homePage && roomIndex < firstRowSize }) +
+        '</div>';
+    } else if (images.length > 1) {
+      const slides = images.map((photo, idx) =>
+        '<div class="room-slider-slide">' +
+        imageButton(photo, sizes, { eager: !homePage && roomIndex < firstRowSize && idx === 0 }) +
+        '</div>'
+      ).join("");
+      const dots = images.map((_, idx) =>
+        '<button type="button" class="room-slider-dot" data-slide-to="' + idx + '" aria-label="Show photo ' + (idx + 1) + ' of ' + images.length + '" aria-pressed="' + (idx === 0) + '"></button>'
+      ).join("");
+      media = '<div class="room-card-media room-slider" data-photo-set data-slide-index="0" role="region" aria-roledescription="carousel" aria-label="' + esc(room.name) + ' photos">' +
+        '<div class="room-slider-track">' + slides + '</div>' +
+        '<span class="room-slider-count" aria-live="polite">1 / ' + images.length + '</span>' +
+        '<button type="button" class="room-slider-btn prev" data-slide-step="-1" aria-label="Previous photo of ' + esc(room.name) + '">&#8249;</button>' +
+        '<button type="button" class="room-slider-btn next" data-slide-step="1" aria-label="Next photo of ' + esc(room.name) + '">&#8250;</button>' +
+        '<div class="room-slider-dots">' + dots + '</div>' +
         '</div>';
     }
     const bedroomsLabel = room.bedrooms === 1 ? "1 bedroom" : room.bedrooms + " bedrooms";
@@ -253,6 +269,73 @@ function renderRooms() {
       specs +
       '<div class="room-actions">' + detailLink + availLink + '</div></div></article>';
   }).join("");
+
+  document.querySelectorAll("#room-tiles .room-slider").forEach(slider => {
+    const track = slider.querySelector(".room-slider-track");
+    const slideBtns = [...slider.querySelectorAll(".room-slider-slide .photo-button")];
+    const dots = [...slider.querySelectorAll(".room-slider-dot")];
+    const countEl = slider.querySelector(".room-slider-count");
+    const total = slideBtns.length;
+    let index = 0;
+
+    function go(next) {
+      index = ((next % total) + total) % total;
+      slider.dataset.slideIndex = String(index);
+      track.style.transform = "translate3d(-" + (index * 100) + "%, 0, 0)";
+      countEl.textContent = (index + 1) + " / " + total;
+      dots.forEach((dot, i) => dot.setAttribute("aria-pressed", String(i === index)));
+      slideBtns.forEach((btn, i) => { btn.tabIndex = i === index ? 0 : -1; });
+    }
+    go(0);
+
+    slider.addEventListener("click", event => {
+      const step = event.target.closest("[data-slide-step]");
+      if (step) {
+        event.stopPropagation();
+        go(index + Number(step.dataset.slideStep));
+        return;
+      }
+      const dot = event.target.closest("[data-slide-to]");
+      if (dot) {
+        event.stopPropagation();
+        go(Number(dot.dataset.slideTo));
+      }
+    });
+
+    slider.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") { event.preventDefault(); go(index - 1); }
+      else if (event.key === "ArrowRight") { event.preventDefault(); go(index + 1); }
+    });
+
+    let sx = 0;
+    let sy = 0;
+    let tracking = false;
+    let blockClick = false;
+    slider.addEventListener("touchstart", event => {
+      if (event.touches.length !== 1) return;
+      sx = event.touches[0].clientX;
+      sy = event.touches[0].clientY;
+      tracking = true;
+      blockClick = false;
+    }, { passive: true });
+    slider.addEventListener("touchend", event => {
+      if (!tracking || !event.changedTouches.length) return;
+      tracking = false;
+      const dx = event.changedTouches[0].clientX - sx;
+      const dy = event.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy)) {
+        blockClick = true;
+        go(index + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+    slider.addEventListener("click", event => {
+      if (blockClick && event.target.closest(".photo-button")) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        blockClick = false;
+      }
+    }, true);
+  });
 
   if (!homePage && location.hash) {
     const legacy = {
