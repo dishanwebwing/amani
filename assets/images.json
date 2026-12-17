@@ -1,739 +1,5 @@
 [
   {
-    "file": "assets/img/room-basic-01-1200.webp",
-    "alt": "A neatly made bed with a wooden headboard, a bedside table with a kettle, a water bottle, and a tray with a remote control and two mugs.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-basic-01-640.webp",
-        "jpeg": "assets/img/room-basic-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-basic-01-1200.webp",
-        "jpeg": "assets/img/room-basic-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-01-1200.webp",
-    "alt": "A neatly made bed with a wooden headboard, white bedding, and a brown throw blanket.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-01-640.webp",
-        "jpeg": "assets/img/room-deluxe-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-01-1200.webp",
-        "jpeg": "assets/img/room-deluxe-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-02-1200.webp",
-    "alt": "A hotel room with a double bed, two pillows, a headboard, a bedside table, and a wall socket.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-02-640.webp",
-        "jpeg": "assets/img/room-deluxe-02-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-02-1200.webp",
-        "jpeg": "assets/img/room-deluxe-02-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-sea-view-01-1200.webp",
-    "alt": "A hotel room with a bed, a TV mounted on the wall, a window with curtains, a small table with toiletries, and a chair.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-sea-view-01-640.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-sea-view-01-1200.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-sea-view-02-1200.webp",
-    "alt": "A neatly made bed with a headboard, pillows, and a blanket.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-sea-view-02-640.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-02-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-sea-view-02-1200.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-02-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-sea-view-03-1200.webp",
-    "alt": "A neatly made bed with a wooden headboard, a window with curtains, and a wall socket.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-sea-view-03-640.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-03-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-sea-view-03-1200.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-03-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-sea-view-04-1200.webp",
-    "alt": "A bathroom with a toilet, a trash bin, and patterned walls.",
-    "section": "rooms",
-    "group": "Bathroom",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-sea-view-04-640.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-04-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-sea-view-04-1200.webp",
-        "jpeg": "assets/img/room-deluxe-sea-view-04-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-family-quadruple-01-1200.webp",
-    "alt": "A hotel room with two beds, a window with curtains, an air conditioning unit, and a ceiling fan.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-family-quadruple-01-640.webp",
-        "jpeg": "assets/img/room-family-quadruple-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-family-quadruple-01-1200.webp",
-        "jpeg": "assets/img/room-family-quadruple-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-apartment-2br-01-1200.webp",
-    "alt": "A hotel room with a bed, a window with curtains, an air conditioning unit, and a small table with bottles.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-apartment-2br-01-640.webp",
-        "jpeg": "assets/img/room-deluxe-apartment-2br-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-apartment-2br-01-1200.webp",
-        "jpeg": "assets/img/room-deluxe-apartment-2br-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-apartment-1br-01-1200.webp",
-    "alt": "A room with a flat-screen TV mounted on the wall, a ceiling fan, a window with curtains, a dark-colored sofa, and a tiled floor.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-apartment-1br-01-640.webp",
-        "jpeg": "assets/img/room-deluxe-apartment-1br-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-apartment-1br-01-1200.webp",
-        "jpeg": "assets/img/room-deluxe-apartment-1br-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-apartment-1br-02-1200.webp",
-    "alt": "A single bed with two pillows, a blanket, and two towels.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-apartment-1br-02-640.webp",
-        "jpeg": "assets/img/room-deluxe-apartment-1br-02-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-apartment-1br-02-1200.webp",
-        "jpeg": "assets/img/room-deluxe-apartment-1br-02-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-deluxe-suite-01-1200.webp",
-    "alt": "A neatly made bed with white linens and two pillows, flanked by bedside lamps, in a room with wooden flooring and a large wardrobe.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-deluxe-suite-01-640.webp",
-        "jpeg": "assets/img/room-deluxe-suite-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-deluxe-suite-01-1200.webp",
-        "jpeg": "assets/img/room-deluxe-suite-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-shared-dormitory-01-1200.webp",
-    "alt": "A bunk bed room with wooden walls, a ladder, and curtains.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 800,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-shared-dormitory-01-640.webp",
-        "jpeg": "assets/img/room-shared-dormitory-01-640.jpg",
-        "width": 640,
-        "height": 427
-      },
-      {
-        "webp": "assets/img/room-shared-dormitory-01-1200.webp",
-        "jpeg": "assets/img/room-shared-dormitory-01-1200.jpg",
-        "width": 1200,
-        "height": 800
-      }
-    ]
-  },
-  {
-    "file": "assets/img/dormitory-01-2000.webp",
-    "alt": "Curtained wooden bunks line two walls above a tiled floor.",
-    "section": "rooms",
-    "group": "Dormitory",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/dormitory-01-640.webp",
-        "jpeg": "assets/img/dormitory-01-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/dormitory-01-1200.webp",
-        "jpeg": "assets/img/dormitory-01-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/dormitory-01-2000.webp",
-        "jpeg": "assets/img/dormitory-01-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/dormitory-02-2000.webp",
-    "alt": "Wooden bunks and metal ladders face the open centre of the room.",
-    "section": "rooms",
-    "group": "Dormitory",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/dormitory-02-640.webp",
-        "jpeg": "assets/img/dormitory-02-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/dormitory-02-1200.webp",
-        "jpeg": "assets/img/dormitory-02-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/dormitory-02-2000.webp",
-        "jpeg": "assets/img/dormitory-02-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/dormitory-03-2000.webp",
-    "alt": "A close view shows the corner bunks, curtains and a small window.",
-    "section": "rooms",
-    "group": "Dormitory",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/dormitory-03-640.webp",
-        "jpeg": "assets/img/dormitory-03-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/dormitory-03-1200.webp",
-        "jpeg": "assets/img/dormitory-03-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/dormitory-03-2000.webp",
-        "jpeg": "assets/img/dormitory-03-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/double-room-01-2000.webp",
-    "alt": "A double bed with white linen sits beside a window and a wooden door.",
-    "section": "rooms",
-    "group": "Double Room",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/double-room-01-640.webp",
-        "jpeg": "assets/img/double-room-01-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/double-room-01-1200.webp",
-        "jpeg": "assets/img/double-room-01-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/double-room-01-2000.webp",
-        "jpeg": "assets/img/double-room-01-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/double-room-02-2000.webp",
-    "alt": "A double bed faces a wall-mounted television beside two windows.",
-    "section": "rooms",
-    "group": "Double Room",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": true,
-    "variants": [
-      {
-        "webp": "assets/img/double-room-02-640.webp",
-        "jpeg": "assets/img/double-room-02-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/double-room-02-1200.webp",
-        "jpeg": "assets/img/double-room-02-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/double-room-02-2000.webp",
-        "jpeg": "assets/img/double-room-02-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/double-room-03-2000.webp",
-    "alt": "A double bed sits beneath a ceiling fan in a room with a wall-mounted television.",
-    "section": "rooms",
-    "group": "Double Room",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/double-room-03-640.webp",
-        "jpeg": "assets/img/double-room-03-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/double-room-03-1200.webp",
-        "jpeg": "assets/img/double-room-03-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/double-room-03-2000.webp",
-        "jpeg": "assets/img/double-room-03-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/double-room-04-2000.webp",
-    "alt": "A double bed with a tan runner sits against a dark headboard.",
-    "section": "rooms",
-    "group": "Double Room",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/double-room-04-640.webp",
-        "jpeg": "assets/img/double-room-04-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/double-room-04-1200.webp",
-        "jpeg": "assets/img/double-room-04-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/double-room-04-2000.webp",
-        "jpeg": "assets/img/double-room-04-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/double-room-05-2000.webp",
-    "alt": "A double bed sits beside a curtained window in a room with wood-patterned flooring.",
-    "section": "rooms",
-    "group": "Double Room",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/double-room-05-640.webp",
-        "jpeg": "assets/img/double-room-05-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/double-room-05-1200.webp",
-        "jpeg": "assets/img/double-room-05-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/double-room-05-2000.webp",
-        "jpeg": "assets/img/double-room-05-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/double-room-06-2000.webp",
-    "alt": "A double bed with folded towels stands beside a window with dark horizontal bars.",
-    "section": "rooms",
-    "group": "Double Room",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/double-room-06-640.webp",
-        "jpeg": "assets/img/double-room-06-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/double-room-06-1200.webp",
-        "jpeg": "assets/img/double-room-06-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/double-room-06-2000.webp",
-        "jpeg": "assets/img/double-room-06-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/double-room-07-2000.webp",
-    "alt": "A double bed with rolled towels sits near a curtained window.",
-    "section": "rooms",
-    "group": "Double Room",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/double-room-07-640.webp",
-        "jpeg": "assets/img/double-room-07-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/double-room-07-1200.webp",
-        "jpeg": "assets/img/double-room-07-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/double-room-07-2000.webp",
-        "jpeg": "assets/img/double-room-07-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
-    "file": "assets/img/bathroom-01-2000.webp",
-    "alt": "A wall-mounted basin and toilet sit beside a tiled shower area.",
-    "section": "gallery",
-    "group": "Bathroom",
-    "width": 2000,
-    "height": 2667,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/bathroom-01-640.webp",
-        "jpeg": "assets/img/bathroom-01-640.jpg",
-        "width": 640,
-        "height": 853
-      },
-      {
-        "webp": "assets/img/bathroom-01-1200.webp",
-        "jpeg": "assets/img/bathroom-01-1200.jpg",
-        "width": 1200,
-        "height": 1600
-      },
-      {
-        "webp": "assets/img/bathroom-01-2000.webp",
-        "jpeg": "assets/img/bathroom-01-2000.jpg",
-        "width": 2000,
-        "height": 2667
-      }
-    ]
-  },
-  {
-    "file": "assets/img/bathroom-02-2000.webp",
-    "alt": "Patterned blue wall tiles border a bathroom with a toilet and basin.",
-    "section": "gallery",
-    "group": "Bathroom",
-    "width": 2000,
-    "height": 2667,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/bathroom-02-640.webp",
-        "jpeg": "assets/img/bathroom-02-640.jpg",
-        "width": 640,
-        "height": 853
-      },
-      {
-        "webp": "assets/img/bathroom-02-1200.webp",
-        "jpeg": "assets/img/bathroom-02-1200.jpg",
-        "width": 1200,
-        "height": 1600
-      },
-      {
-        "webp": "assets/img/bathroom-02-2000.webp",
-        "jpeg": "assets/img/bathroom-02-2000.jpg",
-        "width": 2000,
-        "height": 2667
-      }
-    ]
-  },
-  {
-    "file": "assets/img/bathroom-03-2000.webp",
-    "alt": "A shower fitting and toilet sit against beige wall tiles.",
-    "section": "gallery",
-    "group": "Bathroom",
-    "width": 2000,
-    "height": 2667,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/bathroom-03-640.webp",
-        "jpeg": "assets/img/bathroom-03-640.jpg",
-        "width": 640,
-        "height": 853
-      },
-      {
-        "webp": "assets/img/bathroom-03-1200.webp",
-        "jpeg": "assets/img/bathroom-03-1200.jpg",
-        "width": 1200,
-        "height": 1600
-      },
-      {
-        "webp": "assets/img/bathroom-03-2000.webp",
-        "jpeg": "assets/img/bathroom-03-2000.jpg",
-        "width": 2000,
-        "height": 2667
-      }
-    ]
-  },
-  {
-    "file": "assets/img/bathroom-04-2000.webp",
-    "alt": "A basin and toilet stand above a patterned tile floor.",
-    "section": "gallery",
-    "group": "Bathroom",
-    "width": 2000,
-    "height": 2667,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/bathroom-04-640.webp",
-        "jpeg": "assets/img/bathroom-04-640.jpg",
-        "width": 640,
-        "height": 853
-      },
-      {
-        "webp": "assets/img/bathroom-04-1200.webp",
-        "jpeg": "assets/img/bathroom-04-1200.jpg",
-        "width": 1200,
-        "height": 1600
-      },
-      {
-        "webp": "assets/img/bathroom-04-2000.webp",
-        "jpeg": "assets/img/bathroom-04-2000.jpg",
-        "width": 2000,
-        "height": 2667
-      }
-    ]
-  },
-  {
-    "file": "assets/img/sitting-area-01-2000.webp",
-    "alt": "Two sofas and a small table furnish an indoor sitting area.",
-    "section": "gallery",
-    "group": "Sitting area",
-    "width": 2000,
-    "height": 1500,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/sitting-area-01-640.webp",
-        "jpeg": "assets/img/sitting-area-01-640.jpg",
-        "width": 640,
-        "height": 480
-      },
-      {
-        "webp": "assets/img/sitting-area-01-1200.webp",
-        "jpeg": "assets/img/sitting-area-01-1200.jpg",
-        "width": 1200,
-        "height": 900
-      },
-      {
-        "webp": "assets/img/sitting-area-01-2000.webp",
-        "jpeg": "assets/img/sitting-area-01-2000.jpg",
-        "width": 2000,
-        "height": 1500
-      }
-    ]
-  },
-  {
     "file": "assets/img/exterior-aerial-beach-01-1920.webp",
     "alt": "Aerial view of white surf crossing a broad stretch of sand in Murudeshwar.",
     "section": "property",
@@ -1047,35 +313,6 @@
     "caption": "The courtyard fire pit at night."
   },
   {
-    "file": "assets/img/room-bed-gold-01-1920.webp",
-    "alt": "A double bed with white linen, a gold runner and folded towels, beside a window with a small table and kettle tray.",
-    "section": "gallery",
-    "group": "Rooms",
-    "width": 1920,
-    "height": 1920,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-bed-gold-01-640.webp",
-        "jpeg": "assets/img/room-bed-gold-01-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-bed-gold-01-1200.webp",
-        "jpeg": "assets/img/room-bed-gold-01-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "webp": "assets/img/room-bed-gold-01-1920.webp",
-        "jpeg": "assets/img/room-bed-gold-01-1920.jpg",
-        "width": 1920,
-        "height": 1920
-      }
-    ]
-  },
-  {
     "file": "assets/img/exterior-front-sunny-01-1920.webp",
     "alt": "The Amani building in daylight, with white and grey walls, potted plants along the base and a coconut palm beside the paved courtyard.",
     "section": "property",
@@ -1104,180 +341,6 @@
       }
     ],
     "caption": "The building in daylight, with the courtyard and a coconut palm."
-  },
-  {
-    "file": "assets/img/room-bed-gold-02-1920.webp",
-    "alt": "A double bed with a gold runner and folded towels, beside a window with an air conditioner and a wall-mounted television.",
-    "section": "gallery",
-    "group": "Rooms",
-    "width": 1920,
-    "height": 1920,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-bed-gold-02-640.webp",
-        "jpeg": "assets/img/room-bed-gold-02-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-bed-gold-02-1200.webp",
-        "jpeg": "assets/img/room-bed-gold-02-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "webp": "assets/img/room-bed-gold-02-1920.webp",
-        "jpeg": "assets/img/room-bed-gold-02-1920.jpg",
-        "width": 1920,
-        "height": 1920
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-window-palms-01-1920.webp",
-    "alt": "A sliding window frames coconut palms beside a wooden door, a wall mirror and a small table with a kettle tray.",
-    "section": "gallery",
-    "group": "Rooms",
-    "width": 1920,
-    "height": 1920,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-window-palms-01-640.webp",
-        "jpeg": "assets/img/room-window-palms-01-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-window-palms-01-1200.webp",
-        "jpeg": "assets/img/room-window-palms-01-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "webp": "assets/img/room-window-palms-01-1920.webp",
-        "jpeg": "assets/img/room-window-palms-01-1920.jpg",
-        "width": 1920,
-        "height": 1920
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-bed-pattern-01-1920.webp",
-    "alt": "A double bed with a patterned gold runner, cushions and towels folded into swans.",
-    "section": "gallery",
-    "group": "Rooms",
-    "width": 1920,
-    "height": 1920,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-bed-pattern-01-640.webp",
-        "jpeg": "assets/img/room-bed-pattern-01-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-bed-pattern-01-1200.webp",
-        "jpeg": "assets/img/room-bed-pattern-01-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "webp": "assets/img/room-bed-pattern-01-1920.webp",
-        "jpeg": "assets/img/room-bed-pattern-01-1920.jpg",
-        "width": 1920,
-        "height": 1920
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-bed-pattern-02-1920.webp",
-    "alt": "A double bed with a dark wooden headboard, patterned gold cushions and two towel swans.",
-    "section": "gallery",
-    "group": "Rooms",
-    "width": 1920,
-    "height": 1920,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-bed-pattern-02-640.webp",
-        "jpeg": "assets/img/room-bed-pattern-02-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-bed-pattern-02-1200.webp",
-        "jpeg": "assets/img/room-bed-pattern-02-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "webp": "assets/img/room-bed-pattern-02-1920.webp",
-        "jpeg": "assets/img/room-bed-pattern-02-1920.jpg",
-        "width": 1920,
-        "height": 1920
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-bed-lamps-01-1920.webp",
-    "alt": "A large double bed between two lit bedside lamps, with a wooden headboard, a wardrobe and towel swans.",
-    "section": "gallery",
-    "group": "Rooms",
-    "width": 1920,
-    "height": 1920,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-bed-lamps-01-640.webp",
-        "jpeg": "assets/img/room-bed-lamps-01-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-bed-lamps-01-1200.webp",
-        "jpeg": "assets/img/room-bed-lamps-01-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "webp": "assets/img/room-bed-lamps-01-1920.webp",
-        "jpeg": "assets/img/room-bed-lamps-01-1920.jpg",
-        "width": 1920,
-        "height": 1920
-      }
-    ]
-  },
-  {
-    "file": "assets/img/room-sofa-bed-01-1920.webp",
-    "alt": "A sofa bed beneath a window, with a wall-mounted television on a wooden shelf and a mirror showing the corridor door.",
-    "section": "gallery",
-    "group": "Rooms",
-    "width": 1920,
-    "height": 1920,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-sofa-bed-01-640.webp",
-        "jpeg": "assets/img/room-sofa-bed-01-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-sofa-bed-01-1200.webp",
-        "jpeg": "assets/img/room-sofa-bed-01-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      },
-      {
-        "webp": "assets/img/room-sofa-bed-01-1920.webp",
-        "jpeg": "assets/img/room-sofa-bed-01-1920.jpg",
-        "width": 1920,
-        "height": 1920
-      }
-    ]
   },
   {
     "file": "assets/img/interior-reception-01-1920.webp",
@@ -1614,8 +677,31 @@
     ]
   },
   {
-    "file": "assets/img/room-compact-02-640.webp",
-    "alt": "Compact Room bedroom corner showing the queen bed, wall-mounted TV and grey window curtains.",
+    "file": "assets/img/room-compact-01-cb6a71d8-1200.webp",
+    "alt": "Compact Room queen bed with wooden headboard, bedside kettle tray, water bottles and Amani mugs.",
+    "section": "rooms",
+    "group": "Rooms",
+    "width": 1200,
+    "height": 800,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-compact-01-cb6a71d8-640.webp",
+        "jpeg": "assets/img/room-compact-01-cb6a71d8-640.jpg",
+        "width": 640,
+        "height": 426
+      },
+      {
+        "webp": "assets/img/room-compact-01-cb6a71d8-1200.webp",
+        "jpeg": "assets/img/room-compact-01-cb6a71d8-1200.jpg",
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-compact-02-e1e62b57-640.webp",
+    "alt": "Compact Room corner view showing the queen bed, wall-mounted TV and grey window curtains.",
     "section": "rooms",
     "group": "Rooms",
     "width": 640,
@@ -1623,16 +709,16 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-compact-02-640.webp",
-        "jpeg": "assets/img/room-compact-02-640.jpg",
+        "webp": "assets/img/room-compact-02-e1e62b57-640.webp",
+        "jpeg": "assets/img/room-compact-02-e1e62b57-640.jpg",
         "width": 640,
         "height": 961
       }
     ]
   },
   {
-    "file": "assets/img/room-compact-03-640.webp",
-    "alt": "Bedside wooden nightstand in Compact Room with electric kettle, Amani mugs, water bottles and remote controls.",
+    "file": "assets/img/room-compact-03-526d25bc-640.webp",
+    "alt": "Bedside wooden nightstand in Compact Room with electric kettle, Amani mugs, water bottles and remotes.",
     "section": "rooms",
     "group": "Rooms",
     "width": 640,
@@ -1640,15 +726,15 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-compact-03-640.webp",
-        "jpeg": "assets/img/room-compact-03-640.jpg",
+        "webp": "assets/img/room-compact-03-526d25bc-640.webp",
+        "jpeg": "assets/img/room-compact-03-526d25bc-640.jpg",
         "width": 640,
         "height": 961
       }
     ]
   },
   {
-    "file": "assets/img/room-compact-04-1200.webp",
+    "file": "assets/img/room-compact-04-f75c9fd9-1200.webp",
     "alt": "Split air-conditioning unit and ceiling fan inside the Compact Room.",
     "section": "rooms",
     "group": "Rooms",
@@ -1657,21 +743,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-compact-04-640.webp",
-        "jpeg": "assets/img/room-compact-04-640.jpg",
+        "webp": "assets/img/room-compact-04-f75c9fd9-640.webp",
+        "jpeg": "assets/img/room-compact-04-f75c9fd9-640.jpg",
         "width": 640,
         "height": 426
       },
       {
-        "webp": "assets/img/room-compact-04-1200.webp",
-        "jpeg": "assets/img/room-compact-04-1200.jpg",
+        "webp": "assets/img/room-compact-04-f75c9fd9-1200.webp",
+        "jpeg": "assets/img/room-compact-04-f75c9fd9-1200.jpg",
         "width": 1200,
         "height": 800
       }
     ]
   },
   {
-    "file": "assets/img/room-2bh-01-1200.webp",
+    "file": "assets/img/room-2bh-01-27940231-1200.webp",
     "alt": "Primary bedroom in the 2BH Homestay with wooden queen bed, fresh white linens, air conditioning, TV and curtained window.",
     "section": "rooms",
     "group": "Rooms",
@@ -1680,21 +766,44 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-2bh-01-640.webp",
-        "jpeg": "assets/img/room-2bh-01-640.jpg",
+        "webp": "assets/img/room-2bh-01-27940231-640.webp",
+        "jpeg": "assets/img/room-2bh-01-27940231-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-2bh-01-1200.webp",
-        "jpeg": "assets/img/room-2bh-01-1200.jpg",
+        "webp": "assets/img/room-2bh-01-27940231-1200.webp",
+        "jpeg": "assets/img/room-2bh-01-27940231-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-2bh-03-1200.webp",
+    "file": "assets/img/room-2bh-02-1dcd44e1-1200.webp",
+    "alt": "Bedroom in the 2BH Homestay with wooden queen bed, rolled towels, air conditioning and sunlit window.",
+    "section": "rooms",
+    "group": "Rooms",
+    "width": 1200,
+    "height": 900,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-2bh-02-1dcd44e1-640.webp",
+        "jpeg": "assets/img/room-2bh-02-1dcd44e1-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/room-2bh-02-1dcd44e1-1200.webp",
+        "jpeg": "assets/img/room-2bh-02-1dcd44e1-1200.jpg",
+        "width": 1200,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-2bh-03-1148d3c5-1200.webp",
     "alt": "Second bedroom in the 2BH Homestay featuring wide wooden bedding, folded towels, vanity alcove and curtained window.",
     "section": "rooms",
     "group": "Rooms",
@@ -1703,21 +812,44 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-2bh-03-640.webp",
-        "jpeg": "assets/img/room-2bh-03-640.jpg",
+        "webp": "assets/img/room-2bh-03-1148d3c5-640.webp",
+        "jpeg": "assets/img/room-2bh-03-1148d3c5-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-2bh-03-1200.webp",
-        "jpeg": "assets/img/room-2bh-03-1200.jpg",
+        "webp": "assets/img/room-2bh-03-1148d3c5-1200.webp",
+        "jpeg": "assets/img/room-2bh-03-1148d3c5-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-deluxe-2nd-01-1200.webp",
+    "file": "assets/img/room-2bh-04-df89b8c6-1200.webp",
+    "alt": "Spacious living and dining lounge in the 2BH Homestay with sofas, dining table and kitchenette counter.",
+    "section": "rooms",
+    "group": "Rooms",
+    "width": 1200,
+    "height": 900,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-2bh-04-df89b8c6-640.webp",
+        "jpeg": "assets/img/room-2bh-04-df89b8c6-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/room-2bh-04-df89b8c6-1200.webp",
+        "jpeg": "assets/img/room-2bh-04-df89b8c6-1200.jpg",
+        "width": 1200,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-deluxe-2nd-01-fdf6e8e9-1200.webp",
     "alt": "Deluxe Room 2nd Floor showing the wooden queen bed with mustard throws, Amani towels, open shelves, chairs, AC and TV.",
     "section": "rooms",
     "group": "Rooms",
@@ -1726,21 +858,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-deluxe-2nd-01-640.webp",
-        "jpeg": "assets/img/room-deluxe-2nd-01-640.jpg",
+        "webp": "assets/img/room-deluxe-2nd-01-fdf6e8e9-640.webp",
+        "jpeg": "assets/img/room-deluxe-2nd-01-fdf6e8e9-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-deluxe-2nd-01-1200.webp",
-        "jpeg": "assets/img/room-deluxe-2nd-01-1200.jpg",
+        "webp": "assets/img/room-deluxe-2nd-01-fdf6e8e9-1200.webp",
+        "jpeg": "assets/img/room-deluxe-2nd-01-fdf6e8e9-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-deluxe-2nd-02-1200.webp",
+    "file": "assets/img/room-deluxe-2nd-02-79ec0f46-1200.webp",
     "alt": "Front view of the queen bed in Deluxe Room 2nd Floor with pillows, mustard blankets, folded towels and bedside water bottles.",
     "section": "rooms",
     "group": "Rooms",
@@ -1749,22 +881,22 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-deluxe-2nd-02-640.webp",
-        "jpeg": "assets/img/room-deluxe-2nd-02-640.jpg",
+        "webp": "assets/img/room-deluxe-2nd-02-79ec0f46-640.webp",
+        "jpeg": "assets/img/room-deluxe-2nd-02-79ec0f46-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-deluxe-2nd-02-1200.webp",
-        "jpeg": "assets/img/room-deluxe-2nd-02-1200.jpg",
+        "webp": "assets/img/room-deluxe-2nd-02-79ec0f46-1200.webp",
+        "jpeg": "assets/img/room-deluxe-2nd-02-79ec0f46-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-deluxe-2nd-03-1200.webp",
-    "alt": "Deluxe Room 2nd Floor bedroom entrance door, wooden storage unit and queen bed.",
+    "file": "assets/img/room-deluxe-2nd-03-63017fff-1200.webp",
+    "alt": "Deluxe Room 2nd Floor entrance doorway, wooden storage unit and queen bed.",
     "section": "rooms",
     "group": "Rooms",
     "width": 1200,
@@ -1772,22 +904,22 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-deluxe-2nd-03-640.webp",
-        "jpeg": "assets/img/room-deluxe-2nd-03-640.jpg",
+        "webp": "assets/img/room-deluxe-2nd-03-63017fff-640.webp",
+        "jpeg": "assets/img/room-deluxe-2nd-03-63017fff-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-deluxe-2nd-03-1200.webp",
-        "jpeg": "assets/img/room-deluxe-2nd-03-1200.jpg",
+        "webp": "assets/img/room-deluxe-2nd-03-63017fff-1200.webp",
+        "jpeg": "assets/img/room-deluxe-2nd-03-63017fff-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-1bh-01-1200.webp",
-    "alt": "Bedroom in the 1BH Homestay with queen bed, towel swans, curtained night window, air conditioning and wooden armchair.",
+    "file": "assets/img/room-1bh-01-d802924d-1200.webp",
+    "alt": "Bedroom in the 1BH Homestay with queen bed, towel swans, curtained window, air conditioning and wooden armchair.",
     "section": "rooms",
     "group": "Rooms",
     "width": 1200,
@@ -1795,21 +927,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-1bh-01-640.webp",
-        "jpeg": "assets/img/room-1bh-01-640.jpg",
+        "webp": "assets/img/room-1bh-01-d802924d-640.webp",
+        "jpeg": "assets/img/room-1bh-01-d802924d-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-1bh-01-1200.webp",
-        "jpeg": "assets/img/room-1bh-01-1200.jpg",
+        "webp": "assets/img/room-1bh-01-d802924d-1200.webp",
+        "jpeg": "assets/img/room-1bh-01-d802924d-1200.jpg",
         "width": 1200,
         "height": 1200
       }
     ]
   },
   {
-    "file": "assets/img/room-1bh-02-1200.webp",
+    "file": "assets/img/room-1bh-02-e32b3dbc-1200.webp",
     "alt": "Queen bed in the 1BH Homestay arranged with decorative towel swans and cushioned pillows.",
     "section": "rooms",
     "group": "Rooms",
@@ -1818,21 +950,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-1bh-02-640.webp",
-        "jpeg": "assets/img/room-1bh-02-640.jpg",
+        "webp": "assets/img/room-1bh-02-e32b3dbc-640.webp",
+        "jpeg": "assets/img/room-1bh-02-e32b3dbc-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-1bh-02-1200.webp",
-        "jpeg": "assets/img/room-1bh-02-1200.jpg",
+        "webp": "assets/img/room-1bh-02-e32b3dbc-1200.webp",
+        "jpeg": "assets/img/room-1bh-02-e32b3dbc-1200.jpg",
         "width": 1200,
         "height": 1200
       }
     ]
   },
   {
-    "file": "assets/img/room-1bh-03-1200.webp",
+    "file": "assets/img/room-1bh-03-e9b26e9c-1200.webp",
     "alt": "Living lounge area of the 1BH Homestay with long sofa seating, wall-mounted TV, air conditioning and shuttered window.",
     "section": "rooms",
     "group": "Rooms",
@@ -1841,21 +973,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-1bh-03-640.webp",
-        "jpeg": "assets/img/room-1bh-03-640.jpg",
+        "webp": "assets/img/room-1bh-03-e9b26e9c-640.webp",
+        "jpeg": "assets/img/room-1bh-03-e9b26e9c-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-1bh-03-1200.webp",
-        "jpeg": "assets/img/room-1bh-03-1200.jpg",
+        "webp": "assets/img/room-1bh-03-e9b26e9c-1200.webp",
+        "jpeg": "assets/img/room-1bh-03-e9b26e9c-1200.jpg",
         "width": 1200,
         "height": 1200
       }
     ]
   },
   {
-    "file": "assets/img/room-1bh-04-1200.webp",
+    "file": "assets/img/room-1bh-04-8d0dca5d-1200.webp",
     "alt": "Mirror vanity shelf inside the 1BH Homestay stocked with electric kettle, Amani mugs and bottled water.",
     "section": "rooms",
     "group": "Rooms",
@@ -1864,21 +996,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-1bh-04-640.webp",
-        "jpeg": "assets/img/room-1bh-04-640.jpg",
+        "webp": "assets/img/room-1bh-04-8d0dca5d-640.webp",
+        "jpeg": "assets/img/room-1bh-04-8d0dca5d-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-1bh-04-1200.webp",
-        "jpeg": "assets/img/room-1bh-04-1200.jpg",
+        "webp": "assets/img/room-1bh-04-8d0dca5d-1200.webp",
+        "jpeg": "assets/img/room-1bh-04-8d0dca5d-1200.jpg",
         "width": 1200,
         "height": 1200
       }
     ]
   },
   {
-    "file": "assets/img/room-1bh-05-1200.webp",
+    "file": "assets/img/room-1bh-05-81cdf7a7-1200.webp",
     "alt": "View through the curtained sliding window of the 1BH Homestay overlooking coastal coconut palms.",
     "section": "rooms",
     "group": "Rooms",
@@ -1887,22 +1019,68 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-1bh-05-640.webp",
-        "jpeg": "assets/img/room-1bh-05-640.jpg",
+        "webp": "assets/img/room-1bh-05-81cdf7a7-640.webp",
+        "jpeg": "assets/img/room-1bh-05-81cdf7a7-640.jpg",
         "width": 640,
         "height": 426
       },
       {
-        "webp": "assets/img/room-1bh-05-1200.webp",
-        "jpeg": "assets/img/room-1bh-05-1200.jpg",
+        "webp": "assets/img/room-1bh-05-81cdf7a7-1200.webp",
+        "jpeg": "assets/img/room-1bh-05-81cdf7a7-1200.jpg",
         "width": 1200,
         "height": 800
       }
     ]
   },
   {
-    "file": "assets/img/room-ac-deluxe-swan-01-1200.webp",
-    "alt": "AC Deluxe Room queen bed with decorative towel swans beside a sunlit window, mirror, TV and split AC unit.",
+    "file": "assets/img/room-ac-first-01-395255e6-1200.webp",
+    "alt": "AC Deluxe Room First Floor showing the queen bed, wall-mounted TV, curtained window, tea table and split AC.",
+    "section": "rooms",
+    "group": "Rooms",
+    "width": 1200,
+    "height": 900,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-ac-first-01-395255e6-640.webp",
+        "jpeg": "assets/img/room-ac-first-01-395255e6-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/room-ac-first-01-395255e6-1200.webp",
+        "jpeg": "assets/img/room-ac-first-01-395255e6-1200.jpg",
+        "width": 1200,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-ac-first-02-01733acf-1200.webp",
+    "alt": "Alternate angle of the queen bed with wooden headboard and fresh white linens in AC Deluxe Room First Floor.",
+    "section": "rooms",
+    "group": "Rooms",
+    "width": 1200,
+    "height": 900,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-ac-first-02-01733acf-640.webp",
+        "jpeg": "assets/img/room-ac-first-02-01733acf-640.jpg",
+        "width": 640,
+        "height": 480
+      },
+      {
+        "webp": "assets/img/room-ac-first-02-01733acf-1200.webp",
+        "jpeg": "assets/img/room-ac-first-02-01733acf-1200.jpg",
+        "width": 1200,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-ac-first-03-f3ca74ea-1200.webp",
+    "alt": "AC Deluxe Room First Floor queen bed with decorative towel swans beside a bright window, mirror, TV and AC.",
     "section": "rooms",
     "group": "Rooms",
     "width": 1200,
@@ -1910,21 +1088,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-ac-deluxe-swan-01-640.webp",
-        "jpeg": "assets/img/room-ac-deluxe-swan-01-640.jpg",
+        "webp": "assets/img/room-ac-first-03-f3ca74ea-640.webp",
+        "jpeg": "assets/img/room-ac-first-03-f3ca74ea-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-ac-deluxe-swan-01-1200.webp",
-        "jpeg": "assets/img/room-ac-deluxe-swan-01-1200.jpg",
+        "webp": "assets/img/room-ac-first-03-f3ca74ea-1200.webp",
+        "jpeg": "assets/img/room-ac-first-03-f3ca74ea-1200.jpg",
         "width": 1200,
         "height": 1200
       }
     ]
   },
   {
-    "file": "assets/img/room-ac-first-floor-04-1200.webp",
+    "file": "assets/img/room-ac-first-04-5806ae65-1200.webp",
     "alt": "Complimentary tea and coffee tray with electric kettle, Amani mug and Bisleri water in AC Deluxe Room First Floor.",
     "section": "rooms",
     "group": "Rooms",
@@ -1933,21 +1111,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-ac-first-floor-04-640.webp",
-        "jpeg": "assets/img/room-ac-first-floor-04-640.jpg",
+        "webp": "assets/img/room-ac-first-04-5806ae65-640.webp",
+        "jpeg": "assets/img/room-ac-first-04-5806ae65-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-ac-first-floor-04-1200.webp",
-        "jpeg": "assets/img/room-ac-first-floor-04-1200.jpg",
+        "webp": "assets/img/room-ac-first-04-5806ae65-1200.webp",
+        "jpeg": "assets/img/room-ac-first-04-5806ae65-1200.jpg",
         "width": 1200,
         "height": 1200
       }
     ]
   },
   {
-    "file": "assets/img/room-sea-facing-01-1200.webp",
+    "file": "assets/img/room-ac-sea-01-04457aae-1200.webp",
     "alt": "AC Deluxe Room Sea Facing queen bed arranged with towel swans beside a sunlit window overlooking coastal palms and the sea.",
     "section": "rooms",
     "group": "Rooms",
@@ -1956,21 +1134,44 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-sea-facing-01-640.webp",
-        "jpeg": "assets/img/room-sea-facing-01-640.jpg",
+        "webp": "assets/img/room-ac-sea-01-04457aae-640.webp",
+        "jpeg": "assets/img/room-ac-sea-01-04457aae-640.jpg",
         "width": 640,
         "height": 360
       },
       {
-        "webp": "assets/img/room-sea-facing-01-1200.webp",
-        "jpeg": "assets/img/room-sea-facing-01-1200.jpg",
+        "webp": "assets/img/room-ac-sea-01-04457aae-1200.webp",
+        "jpeg": "assets/img/room-ac-sea-01-04457aae-1200.jpg",
         "width": 1200,
         "height": 675
       }
     ]
   },
   {
-    "file": "assets/img/room-quadruple-01-1200.webp",
+    "file": "assets/img/room-ac-sea-02-f3ca74ea-1200.webp",
+    "alt": "AC Deluxe Room Sea Facing bed with towel swans beside the window, wall mirror, TV and split AC unit.",
+    "section": "rooms",
+    "group": "Rooms",
+    "width": 1200,
+    "height": 1200,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-ac-sea-02-f3ca74ea-640.webp",
+        "jpeg": "assets/img/room-ac-sea-02-f3ca74ea-640.jpg",
+        "width": 640,
+        "height": 640
+      },
+      {
+        "webp": "assets/img/room-ac-sea-02-f3ca74ea-1200.webp",
+        "jpeg": "assets/img/room-ac-sea-02-f3ca74ea-1200.jpg",
+        "width": 1200,
+        "height": 1200
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-quadruple-01-1371496a-1200.webp",
     "alt": "Quadruple Family Room featuring two wooden queen beds, folded Amani towels, air conditioning and green palm views outside.",
     "section": "rooms",
     "group": "Rooms",
@@ -1979,21 +1180,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-quadruple-01-640.webp",
-        "jpeg": "assets/img/room-quadruple-01-640.jpg",
+        "webp": "assets/img/room-quadruple-01-1371496a-640.webp",
+        "jpeg": "assets/img/room-quadruple-01-1371496a-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-quadruple-01-1200.webp",
-        "jpeg": "assets/img/room-quadruple-01-1200.jpg",
+        "webp": "assets/img/room-quadruple-01-1371496a-1200.webp",
+        "jpeg": "assets/img/room-quadruple-01-1371496a-1200.jpg",
         "width": 1200,
         "height": 1200
       }
     ]
   },
   {
-    "file": "assets/img/room-quadruple-02-1200.webp",
+    "file": "assets/img/room-quadruple-02-1e0be8ca-1200.webp",
     "alt": "Evening view of the two queen beds, shared wooden headboard and curtained window in Quadruple Family Room.",
     "section": "rooms",
     "group": "Rooms",
@@ -2002,21 +1203,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-quadruple-02-640.webp",
-        "jpeg": "assets/img/room-quadruple-02-640.jpg",
+        "webp": "assets/img/room-quadruple-02-1e0be8ca-640.webp",
+        "jpeg": "assets/img/room-quadruple-02-1e0be8ca-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-quadruple-02-1200.webp",
-        "jpeg": "assets/img/room-quadruple-02-1200.jpg",
+        "webp": "assets/img/room-quadruple-02-1e0be8ca-1200.webp",
+        "jpeg": "assets/img/room-quadruple-02-1e0be8ca-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-quadruple-03-1200.webp",
+    "file": "assets/img/room-quadruple-03-5a9012c4-1200.webp",
     "alt": "Clean private bathroom for Quadruple Family Room with patterned wall tiles, washbasin, western toilet and shower area.",
     "section": "rooms",
     "group": "Bathroom",
@@ -2025,21 +1226,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-quadruple-03-640.webp",
-        "jpeg": "assets/img/room-quadruple-03-640.jpg",
+        "webp": "assets/img/room-quadruple-03-5a9012c4-640.webp",
+        "jpeg": "assets/img/room-quadruple-03-5a9012c4-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-quadruple-03-1200.webp",
-        "jpeg": "assets/img/room-quadruple-03-1200.jpg",
+        "webp": "assets/img/room-quadruple-03-5a9012c4-1200.webp",
+        "jpeg": "assets/img/room-quadruple-03-5a9012c4-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-group-01-1200.webp",
+    "file": "assets/img/room-group-01-73d9676c-1200.webp",
     "alt": "Panoramic interior view of the 12-bed Group Stay bunk dormitory with wooden pods, steel ladders and warm LED strip lighting.",
     "section": "rooms",
     "group": "Rooms",
@@ -2048,21 +1249,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-group-01-640.webp",
-        "jpeg": "assets/img/room-group-01-640.jpg",
+        "webp": "assets/img/room-group-01-73d9676c-640.webp",
+        "jpeg": "assets/img/room-group-01-73d9676c-640.jpg",
         "width": 640,
         "height": 480
       },
       {
-        "webp": "assets/img/room-group-01-1200.webp",
-        "jpeg": "assets/img/room-group-01-1200.jpg",
+        "webp": "assets/img/room-group-01-73d9676c-1200.webp",
+        "jpeg": "assets/img/room-group-01-73d9676c-1200.jpg",
         "width": 1200,
         "height": 900
       }
     ]
   },
   {
-    "file": "assets/img/room-group-02-1200.webp",
+    "file": "assets/img/room-group-02-c9b5af81-1200.webp",
     "alt": "Upper and lower wooden bunk beds in the Group Stay dormitory with privacy curtains, access ladder and doorway.",
     "section": "rooms",
     "group": "Rooms",
@@ -2071,21 +1272,21 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-group-02-640.webp",
-        "jpeg": "assets/img/room-group-02-640.jpg",
+        "webp": "assets/img/room-group-02-c9b5af81-640.webp",
+        "jpeg": "assets/img/room-group-02-c9b5af81-640.jpg",
         "width": 640,
         "height": 426
       },
       {
-        "webp": "assets/img/room-group-02-1200.webp",
-        "jpeg": "assets/img/room-group-02-1200.jpg",
+        "webp": "assets/img/room-group-02-c9b5af81-1200.webp",
+        "jpeg": "assets/img/room-group-02-c9b5af81-1200.jpg",
         "width": 1200,
         "height": 800
       }
     ]
   },
   {
-    "file": "assets/img/room-group-03-640.webp",
+    "file": "assets/img/room-group-03-af79d903-640.webp",
     "alt": "Corner two-tier bunk pods in Group Stay with steel safety rails, privacy curtains and illuminated storage lockers.",
     "section": "rooms",
     "group": "Rooms",
@@ -2094,15 +1295,15 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-group-03-640.webp",
-        "jpeg": "assets/img/room-group-03-640.jpg",
+        "webp": "assets/img/room-group-03-af79d903-640.webp",
+        "jpeg": "assets/img/room-group-03-af79d903-640.jpg",
         "width": 640,
         "height": 961
       }
     ]
   },
   {
-    "file": "assets/img/room-group-04-640.webp",
+    "file": "assets/img/room-group-04-9b34d57b-640.webp",
     "alt": "Individual bunk bed pod in Group Stay featuring crisp bedding, power sockets, privacy curtain and numbered wooden lockers.",
     "section": "rooms",
     "group": "Rooms",
@@ -2111,15 +1312,15 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-group-04-640.webp",
-        "jpeg": "assets/img/room-group-04-640.jpg",
+        "webp": "assets/img/room-group-04-9b34d57b-640.webp",
+        "jpeg": "assets/img/room-group-04-9b34d57b-640.jpg",
         "width": 640,
         "height": 961
       }
     ]
   },
   {
-    "file": "assets/img/room-suite-01-1200.webp",
+    "file": "assets/img/room-suite-01-80df96aa-1200.webp",
     "alt": "Suite Room featuring a queen bed with decorative towel swans, warm bedside lamps and a tall wooden wardrobe.",
     "section": "rooms",
     "group": "Rooms",
@@ -2128,22 +1329,22 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-suite-01-640.webp",
-        "jpeg": "assets/img/room-suite-01-640.jpg",
+        "webp": "assets/img/room-suite-01-80df96aa-640.webp",
+        "jpeg": "assets/img/room-suite-01-80df96aa-640.jpg",
         "width": 640,
         "height": 360
       },
       {
-        "webp": "assets/img/room-suite-01-1200.webp",
-        "jpeg": "assets/img/room-suite-01-1200.jpg",
+        "webp": "assets/img/room-suite-01-80df96aa-1200.webp",
+        "jpeg": "assets/img/room-suite-01-80df96aa-1200.jpg",
         "width": 1200,
         "height": 675
       }
     ]
   },
   {
-    "file": "assets/img/room-suite-02-1200.webp",
-    "alt": "Suite Room queen bed with towel swans, dark wood headboard and sunlit curtained window.",
+    "file": "assets/img/room-suite-02-cee27bf7-1200.webp",
+    "alt": "Suite Room lounge daybed beside a palm-view window with wall-mounted TV, console shelf and full-height wooden mirror.",
     "section": "rooms",
     "group": "Rooms",
     "width": 1200,
@@ -2151,16 +1352,39 @@
     "hero_candidate": false,
     "variants": [
       {
-        "webp": "assets/img/room-suite-02-640.webp",
-        "jpeg": "assets/img/room-suite-02-640.jpg",
+        "webp": "assets/img/room-suite-02-cee27bf7-640.webp",
+        "jpeg": "assets/img/room-suite-02-cee27bf7-640.jpg",
         "width": 640,
         "height": 640
       },
       {
-        "webp": "assets/img/room-suite-02-1200.webp",
-        "jpeg": "assets/img/room-suite-02-1200.jpg",
+        "webp": "assets/img/room-suite-02-cee27bf7-1200.webp",
+        "jpeg": "assets/img/room-suite-02-cee27bf7-1200.jpg",
         "width": 1200,
         "height": 1200
+      }
+    ]
+  },
+  {
+    "file": "assets/img/room-suite-03-a66b962a-1200.webp",
+    "alt": "Suite Room seating corner with ironing board, chair, wooden table with kettle and Amani mugs beneath a palm-view window.",
+    "section": "rooms",
+    "group": "Rooms",
+    "width": 1200,
+    "height": 675,
+    "hero_candidate": false,
+    "variants": [
+      {
+        "webp": "assets/img/room-suite-03-a66b962a-640.webp",
+        "jpeg": "assets/img/room-suite-03-a66b962a-640.jpg",
+        "width": 640,
+        "height": 360
+      },
+      {
+        "webp": "assets/img/room-suite-03-a66b962a-1200.webp",
+        "jpeg": "assets/img/room-suite-03-a66b962a-1200.jpg",
+        "width": 1200,
+        "height": 675
       }
     ]
   }

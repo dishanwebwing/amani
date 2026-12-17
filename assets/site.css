@@ -1095,11 +1095,20 @@ html { scroll-padding-top:env(safe-area-inset-top,0px); }
   overflow: hidden;
   overflow: clip;
   aspect-ratio: 3 / 2;
-  background: var(--shell);
+  background: var(--pearl);
 }
 .room-card-media .photo-frame {
   border-radius: 0;
   aspect-ratio: 3 / 2;
+  background: var(--pearl);
+}
+.room-card-media .photo-frame img,
+.room-gallery .photo-frame img,
+[data-page="gallery.html"] #gallery-photos figure:is([data-group="Rooms"], [data-group="Bathrooms"]) .photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 .room-slider-track {
   display: flex;
@@ -1347,6 +1356,7 @@ html { scroll-padding-top:env(safe-area-inset-top,0px); }
 .room-gallery-main .photo-frame {
   aspect-ratio: 3 / 2;
   border-radius: var(--radius);
+  background: var(--pearl);
 }
 .room-gallery-thumbs {
   display: grid;
@@ -1356,6 +1366,7 @@ html { scroll-padding-top:env(safe-area-inset-top,0px); }
 .room-gallery-thumbs .photo-frame {
   aspect-ratio: 3 / 2;
   border-radius: 10px;
+  background: var(--pearl);
 }
 .room-detail-card {
   background: white;
