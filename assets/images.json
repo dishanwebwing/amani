@@ -1079,29 +1079,6 @@
     ]
   },
   {
-    "file": "assets/img/room-ac-first-03-f3ca74ea-1200.webp",
-    "alt": "AC Deluxe Room First Floor queen bed with decorative towel swans beside a bright window, mirror, TV and AC.",
-    "section": "rooms",
-    "group": "Rooms",
-    "width": 1200,
-    "height": 1200,
-    "hero_candidate": false,
-    "variants": [
-      {
-        "webp": "assets/img/room-ac-first-03-f3ca74ea-640.webp",
-        "jpeg": "assets/img/room-ac-first-03-f3ca74ea-640.jpg",
-        "width": 640,
-        "height": 640
-      },
-      {
-        "webp": "assets/img/room-ac-first-03-f3ca74ea-1200.webp",
-        "jpeg": "assets/img/room-ac-first-03-f3ca74ea-1200.jpg",
-        "width": 1200,
-        "height": 1200
-      }
-    ]
-  },
-  {
     "file": "assets/img/room-ac-first-04-5806ae65-1200.webp",
     "alt": "Complimentary tea and coffee tray with electric kettle, Amani mug and Bisleri water in AC Deluxe Room First Floor.",
     "section": "rooms",
