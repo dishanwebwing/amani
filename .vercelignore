@@ -1,6 +1,7 @@
 references/
 qa-screens/
 source-photos/
+assets/image/
 *.heic
 *.HEIC
 *.heif

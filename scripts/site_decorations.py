@@ -20,6 +20,7 @@ ASSET_SIZES = {
 
 SECTIONS = {
     "story-section": ("palm-frond", "seabirds"),
+    "temple-proximity-section": ("orange-starfish", "seashell-trio"),
     "rooms-preview": ("conch-starfish", "tropical-fish"),
     "film-section": ("turquoise-wave",),
     "property-preview": ("hibiscus-leaves",),

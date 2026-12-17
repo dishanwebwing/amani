@@ -104,7 +104,7 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
         for key,anchor,body in [
             ("home-story-photo", '<div class="story-visual" id="story-photo">', photo_grid(config.get("storyPhotos", ["exterior-front-sunny-01"]))),
             ("home-rooms", '<div class="room-grid" id="room-tiles"', '<div class="fallback-photos">' + cards + '</div>'),
-            ("home-property", '<div class="property-preview" id="property-preview-photo"', photo_grid(["exterior-aerial-property-01","exterior-firepit-01","exterior-aerial-night-01","exterior-sign-01","exterior-aerial-beach-01"])),
+            ("home-property", '<div class="property-preview" id="property-preview-photo"', photo_grid(["property-exterior-entrance-01","property-beach-view-01","property-courtyard-gate-01","property-firepit-night-01","property-outdoor-seating-01"])),
             ("home-reels", '<div id="reels-follow">', '<div>' + " ".join(link(r["url"], "Watch on Instagram") for r in config["reels"]) + '</div>'),
             ("home-contact", '<div class="split contact-layout" id="find-us">', contacts(config)),
         ]:
@@ -124,14 +124,17 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
         paragraphs = [line for line in config["story"].splitlines() if line.strip()]
         story = "".join(f'<p{" class=lead" if i == 0 else ""}>{escape(p)}</p>' for i,p in enumerate(paragraphs))
         profiles = [
-            ("Families", "Family Quadruple Room, 1- & 2-bedroom Deluxe Apartments and Deluxe Suite (4 to 5 guests)."),
-            ("Friends and groups", f'Shared Dormitory for up to {ceiling} guests.'),
-            ("Couples", f'Basic, Deluxe, Deluxe Double and Sea View rooms for {floor}.'),
+            ("Families", "Quadruple Family Room, 1BH & 2BH Homestays and Suite Room (4 to 5 guests)."),
+            ("Friends and groups", f'Group Stay for up to {ceiling} guests.'),
+            ("Couples", f'Compact Room, Deluxe Room 2nd Floor, AC Deluxe Room First Floor and AC Deluxe Room Sea Facing for {floor}.'),
             ("Pilgrims", "About 1 km from Murudeshwar Temple, a 13-minute walk."),
             ("On the coast road", "Murudeshwar is on the NH 66 coastal route between Mangaluru and Goa."),
         ]
         story += '<dl class="guest-types">' + "".join(f'<dt>{label}</dt><dd>{line}</dd>' for label,line in profiles) + '</dl>'
         document = fill(document, "story-copy", story)
+        if config.get("map", {}).get("directionsLink"):
+            document = fill(document, "temple-proximity-actions",
+                            f'<a href="{escape(config["map"]["directionsLink"])}" target="_blank" rel="noopener" class="temple-directions-link">Get Directions</a>')
         document = fill(document, "review-summary", f'<span class="rating-number" aria-hidden="true">{rating}</span>'
                         f'<div>{stars(rating, "rating-stars")}<p>{rating} out of {listing["ratingScale"]} on Google, '
                         f'from {count:,} reviews</p><small>{checked}</small></div><a href="#reviews-section">Read what guests say</a>')
@@ -150,7 +153,7 @@ def add_page_features(document, file, config, photos, listing, rooms, places, fa
                          + '</div></section></noscript>'),
                         '  </main>')
     if file in ("gallery.html", "property.html", "rooms.html"):
-        selection = photos if file == "gallery.html" else [p for p in photos if p["section"] + ".html" == file]
+        selection = [p for p in photos if p.get("section") != "temple-proximity"] if file == "gallery.html" else [p for p in photos if p["section"] + ".html" == file]
         fallback = '<noscript><div class="wrap fallback-photos">' + "".join(map(image, selection)) + '</div></noscript>'
         document = fill(document, "fallback-main", fallback, '  </main>')
     time_line = f'Check in is at {config["checkIn"]} and check out is at {config["checkOut"].replace(":00 ", " ")}.'

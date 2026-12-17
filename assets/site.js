@@ -348,12 +348,12 @@ function home() {
   }
   renderStorySlideshow();
   renderRooms();
-  const featured = ["exterior-aerial-property-01", "exterior-firepit-01", "exterior-aerial-night-01",
-    "exterior-sign-01", "exterior-aerial-beach-01"];
+  const featured = ["property-exterior-entrance-01", "property-beach-view-01", "property-courtyard-gate-01",
+    "property-firepit-night-01", "property-outdoor-seating-01"];
   query("#property-preview-photo").innerHTML = featured.map((stem, i) => {
     const photo = byStem(stem);
     if (!photo) return "";
-    const caption = stem === "exterior-firepit-01" ? '<figcaption>The courtyard fire pit at night</figcaption>' : "";
+    const caption = stem === "property-firepit-night-01" ? '<figcaption>The courtyard fire pit at night</figcaption>' : "";
     const sizes = i === 0 ? "(max-width: 640px) 90vw, (max-width: 1380px) 45vw, 620px" :
       "(max-width: 640px) 45vw, (max-width: 1380px) 23vw, 310px";
     return '<figure>' + imageButton(photo, sizes) + caption + '</figure>';
@@ -533,7 +533,7 @@ function gallery() {
   const filters = query("#gallery-filters");
   filters.innerHTML = labels.map((name, i) => '<button class="btn" type="button" aria-pressed="' + (i === 0) + '">' + name + '</button>').join("");
   const grid = query("#gallery-photos");
-  grid.innerHTML = photos.map(photo => '<figure data-group="' + category(photo) + '">' + imageButton(photo) + '</figure>').join("");
+  grid.innerHTML = photos.filter(photo => photo.section !== "temple-proximity").map(photo => '<figure data-group="' + category(photo) + '">' + imageButton(photo) + '</figure>').join("");
   filters.addEventListener("click", event => {
     const selected = event.target.closest("button");
     if (!selected) return;

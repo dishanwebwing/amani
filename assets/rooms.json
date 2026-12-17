@@ -1,10 +1,11 @@
 {
-  "_readme": "Single source of truth for all 9 verified accommodation types from references/Amani Beach Homestay.html. Prices are deliberately omitted.",
+  "_readme": "Single source of truth for all 9 accommodation types. Prices are deliberately omitted.",
   "rateNote": "Contact us for current rates and availability.",
   "rooms": [
     {
       "slug": "basic-room",
       "url": "room-basic-room.html",
+      "folder": "compact-room",
       "expediaId": "326513078",
       "name": "Compact Room",
       "sleeps": 2,
@@ -29,10 +30,38 @@
       ]
     },
     {
+      "slug": "deluxe-apartment-2-bedrooms",
+      "url": "room-deluxe-apartment-2-bedrooms.html",
+      "folder": "2bh-homestay",
+      "expediaId": "property-offer-5",
+      "name": "2BH Homestay",
+      "sleeps": 4,
+      "sizeSqFt": 430,
+      "bedrooms": 2,
+      "beds": "2 Queen Beds and 1 Single Sofa Bed",
+      "amenities": [
+        "Free Wi-Fi",
+        "Parking included"
+      ],
+      "featured": true,
+      "photoConfirmed": true,
+      "images": [
+        "room-deluxe-apartment-2br-01"
+      ],
+      "description": "Our largest 430 sq ft two-bedroom apartment sleeping up to 4 guests with 2 Queen Beds and 1 Single Sofa Bed, air conditioning, curtained windows, free Wi-Fi and included parking.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the 2BH Homestay (2 Bedrooms). Please share the details.",
+      "related": [
+        "deluxe-apartment-1-bedroom",
+        "family-quadruple-room",
+        "deluxe-suite"
+      ]
+    },
+    {
       "slug": "deluxe-room",
       "url": "room-deluxe-room.html",
+      "folder": "deluxe-room-2nd-floor",
       "expediaId": "326512997",
-      "name": "Deluxe Room",
+      "name": "Deluxe Room 2nd Floor",
       "sleeps": 2,
       "sizeSqFt": 165,
       "bedrooms": 1,
@@ -48,7 +77,7 @@
         "room-deluxe-02"
       ],
       "description": "A comfortable 165 sq ft 1-bedroom accommodation for up to 2 guests featuring 1 Queen Bed with fresh white linens, bedside table, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Deluxe Room. Please share the details.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Deluxe Room 2nd Floor. Please share the details.",
       "related": [
         "basic-room",
         "deluxe-double-room",
@@ -56,10 +85,39 @@
       ]
     },
     {
+      "slug": "deluxe-apartment-1-bedroom",
+      "url": "room-deluxe-apartment-1-bedroom.html",
+      "folder": "1bh-homestay",
+      "expediaId": "property-offer-6",
+      "name": "1BH Homestay",
+      "sleeps": 5,
+      "sizeSqFt": 300,
+      "bedrooms": 1,
+      "beds": "1 Queen Bed and 2 Single Sofa Beds",
+      "amenities": [
+        "Free Wi-Fi",
+        "Parking included"
+      ],
+      "featured": false,
+      "photoConfirmed": true,
+      "images": [
+        "room-deluxe-apartment-1br-01",
+        "room-deluxe-apartment-1br-02"
+      ],
+      "description": "A spacious 300 sq ft one-bedroom apartment for up to 5 guests offering 1 Queen Bed and 2 Single Sofa Beds, living space with wall-mounted TV and sofa, free Wi-Fi and included parking.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the 1BH Homestay (1 Bedroom). Please share the details.",
+      "related": [
+        "deluxe-apartment-2-bedrooms",
+        "family-quadruple-room",
+        "deluxe-suite"
+      ]
+    },
+    {
       "slug": "deluxe-double-room",
       "url": "room-deluxe-double-room.html",
+      "folder": "ac-deluxe-room-first-floor",
       "expediaId": "326513120",
-      "name": "Deluxe Double Room",
+      "name": "AC Deluxe Room First Floor",
       "sleeps": 2,
       "sizeSqFt": 156,
       "bedrooms": 1,
@@ -74,7 +132,7 @@
         "room-deluxe-02"
       ],
       "description": "A 156 sq ft 1-bedroom stay for up to 2 guests equipped with 1 Queen Bed, wooden headboard, bedside table, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Deluxe Double Room. Please share the details.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the AC Deluxe Room First Floor. Please share the details.",
       "related": [
         "deluxe-room",
         "deluxe-double-room-sea-view",
@@ -84,8 +142,9 @@
     {
       "slug": "deluxe-double-room-sea-view",
       "url": "room-deluxe-double-room-sea-view.html",
+      "folder": "ac-deluxe-room-sea-facing",
       "expediaId": "326090011",
-      "name": "Deluxe Double Room, Sea View",
+      "name": "AC Deluxe Room Sea Facing",
       "sleeps": 2,
       "sizeSqFt": 145,
       "bedrooms": 1,
@@ -104,7 +163,7 @@
         "room-deluxe-sea-view-04"
       ],
       "description": "A 145 sq ft sea-facing 1-bedroom room for up to 2 guests with 1 Queen Bed, curtained window overlooking the Arabian Sea and palms, wall-mounted TV, private bathroom, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Deluxe Double Room, Sea View. Please share the details.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the AC Deluxe Room Sea Facing. Please share the details.",
       "related": [
         "deluxe-double-room",
         "deluxe-suite",
@@ -114,8 +173,9 @@
     {
       "slug": "family-quadruple-room",
       "url": "room-family-quadruple-room.html",
+      "folder": "quadruple-family-room",
       "expediaId": "326512810",
-      "name": "Family Quadruple Room",
+      "name": "Quadruple Family Room",
       "sleeps": 5,
       "sizeSqFt": 165,
       "bedrooms": 1,
@@ -130,97 +190,19 @@
         "room-family-quadruple-01"
       ],
       "description": "A 165 sq ft family-friendly 1-bedroom layout sleeping up to 5 guests with 2 Queen Beds, air conditioning, ceiling fan, curtained window, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Family Quadruple Room. Please share the details.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Quadruple Family Room. Please share the details.",
       "related": [
         "deluxe-apartment-1-bedroom",
         "deluxe-apartment-2-bedrooms",
         "deluxe-suite"
-      ]
-    },
-    {
-      "slug": "deluxe-apartment-2-bedrooms",
-      "url": "room-deluxe-apartment-2-bedrooms.html",
-      "expediaId": "property-offer-5",
-      "name": "Deluxe Apartment — 2 Bedrooms",
-      "sleeps": 4,
-      "sizeSqFt": 430,
-      "bedrooms": 2,
-      "beds": "2 Queen Beds and 1 Single Sofa Bed",
-      "amenities": [
-        "Free Wi-Fi",
-        "Parking included"
-      ],
-      "featured": true,
-      "photoConfirmed": true,
-      "images": [
-        "room-deluxe-apartment-2br-01"
-      ],
-      "description": "Our largest 430 sq ft two-bedroom apartment sleeping up to 4 guests with 2 Queen Beds and 1 Single Sofa Bed, air conditioning, curtained windows, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Deluxe Apartment (2 Bedrooms). Please share the details.",
-      "related": [
-        "deluxe-apartment-1-bedroom",
-        "family-quadruple-room",
-        "deluxe-suite"
-      ]
-    },
-    {
-      "slug": "deluxe-apartment-1-bedroom",
-      "url": "room-deluxe-apartment-1-bedroom.html",
-      "expediaId": "property-offer-6",
-      "name": "Deluxe Apartment — 1 Bedroom",
-      "sleeps": 5,
-      "sizeSqFt": 300,
-      "bedrooms": 1,
-      "beds": "1 Queen Bed and 2 Single Sofa Beds",
-      "amenities": [
-        "Free Wi-Fi",
-        "Parking included"
-      ],
-      "featured": false,
-      "photoConfirmed": true,
-      "images": [
-        "room-deluxe-apartment-1br-01",
-        "room-deluxe-apartment-1br-02"
-      ],
-      "description": "A spacious 300 sq ft one-bedroom apartment for up to 5 guests offering 1 Queen Bed and 2 Single Sofa Beds, living space with wall-mounted TV and sofa, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Deluxe Apartment (1 Bedroom). Please share the details.",
-      "related": [
-        "deluxe-apartment-2-bedrooms",
-        "family-quadruple-room",
-        "deluxe-suite"
-      ]
-    },
-    {
-      "slug": "deluxe-suite",
-      "url": "room-deluxe-suite.html",
-      "expediaId": "property-offer-7",
-      "name": "Deluxe Suite",
-      "sleeps": 4,
-      "sizeSqFt": 290,
-      "bedrooms": 1,
-      "beds": "1 Queen Bed and 1 Single Sofa Bed",
-      "amenities": [
-        "Free Wi-Fi",
-        "Parking included"
-      ],
-      "featured": false,
-      "photoConfirmed": true,
-      "images": [
-        "room-deluxe-suite-01"
-      ],
-      "description": "A 290 sq ft 1-bedroom suite for up to 4 guests with 1 Queen Bed and 1 Single Sofa Bed, warm bedside lamps, large wardrobe, wooden-look flooring, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Deluxe Suite. Please share the details.",
-      "related": [
-        "deluxe-double-room-sea-view",
-        "deluxe-apartment-1-bedroom",
-        "deluxe-apartment-2-bedrooms"
       ]
     },
     {
       "slug": "shared-dormitory",
       "url": "room-shared-dormitory.html",
+      "folder": "group-stay",
       "expediaId": "property-offer-8",
-      "name": "Shared Dormitory",
+      "name": "Group Stay",
       "sleeps": 10,
       "sizeSqFt": 300,
       "bedrooms": 1,
@@ -235,9 +217,36 @@
         "room-shared-dormitory-01"
       ],
       "description": "A 300 sq ft group bunk room sleeping up to 10 guests with 12 Single Bunk Beds featuring privacy curtains, wooden framing, access ladders, free Wi-Fi and included parking.",
-      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Shared Dormitory. Please share the details.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Group Stay. Please share the details.",
       "related": [
         "family-quadruple-room",
+        "deluxe-apartment-1-bedroom",
+        "deluxe-apartment-2-bedrooms"
+      ]
+    },
+    {
+      "slug": "deluxe-suite",
+      "url": "room-deluxe-suite.html",
+      "folder": "suite-room",
+      "expediaId": "property-offer-7",
+      "name": "Suite Room",
+      "sleeps": 4,
+      "sizeSqFt": 290,
+      "bedrooms": 1,
+      "beds": "1 Queen Bed and 1 Single Sofa Bed",
+      "amenities": [
+        "Free Wi-Fi",
+        "Parking included"
+      ],
+      "featured": false,
+      "photoConfirmed": true,
+      "images": [
+        "room-deluxe-suite-01"
+      ],
+      "description": "A 290 sq ft 1-bedroom suite for up to 4 guests with 1 Queen Bed and 1 Single Sofa Bed, warm bedside lamps, large wardrobe, wooden-look flooring, free Wi-Fi and included parking.",
+      "whatsappMessage": "Hello Amani Beach Home Stay, I would like to check the availability and rates for the Suite Room. Please share the details.",
+      "related": [
+        "deluxe-double-room-sea-view",
         "deluxe-apartment-1-bedroom",
         "deluxe-apartment-2-bedrooms"
       ]
