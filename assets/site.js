@@ -272,9 +272,9 @@ function renderRooms() {
 
 function renderStorySlideshow() {
   const container = query("#story-photo");
-  const stems = Array.isArray(config.storyPhotos) && config.storyPhotos.length === 4
+  const stems = Array.isArray(config.storyPhotos) && config.storyPhotos.length
     ? config.storyPhotos
-    : ["exterior-front-sunny-01", "exterior-aerial-property-01", "exterior-aerial-beach-01", "exterior-firepit-01"];
+    : ["exterior-front-sunny-01", "exterior-aerial-beach-01", "exterior-firepit-01"];
   const slides = stems.map(byStem).filter(Boolean);
   if (!slides.length) { container.hidden = true; return; }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");

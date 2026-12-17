@@ -71,7 +71,6 @@ a:hover { text-decoration-thickness: 2px; }
 .brand { display: inline-flex; align-items: center; padding-block: 4px; line-height: 1; white-space: nowrap; flex-shrink: 0; min-height: 44px; }
 .brand-logo { display: block; width: auto; height: 68px; max-width: none; object-fit: contain; filter: brightness(0) invert(1); transition: height .2s ease; }
 .header.is-floating .brand-logo { height: 54px; }
-.hero-logo { display: block; width: auto; height: clamp(72px, 8.8vw, 104px); margin-bottom: 16px; filter: brightness(0) invert(1) drop-shadow(0 2px 14px rgb(11 31 51 / .75)); }
 .primary-nav { display: flex; align-items: center; gap: clamp(14px, 2.35vw, 34px); font-size: 15px; font-weight: 600; }
 .menu-gallery, .menu-toggle, .header-book { display: none; }
 .header-call a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 18px; border: 1px solid var(--mist); border-radius: var(--pill); font-size: 14px; font-weight: 700; white-space: nowrap; }
@@ -199,7 +198,7 @@ dialog::backdrop { background: rgb(11 31 51 / .86); }
   .mobile-actions a[href^="tel:"] { width: 84px; }
   .mobile-actions a[href^="https://wa.me/"]:not(.btn-book) { width: 104px; }
   .mobile-actions .btn-book { flex: 1; border-color: var(--coral); padding: 5px; }
-  .hero { min-height:clamp(575px,79vh,690px);min-height:clamp(575px,79svh,690px); padding-top: 104px; padding-bottom: 120px; }
+  .hero { min-height:clamp(575px,79vh,690px);min-height:clamp(575px,79svh,690px); padding-bottom: 120px; }
   .hero-facts { bottom: -96px; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px; gap: 4px; }
   .hero-facts > div { padding: 4px 9px; }
   .hero-facts > div:nth-child(2) { border-right: 0; }
